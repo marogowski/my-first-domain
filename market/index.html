@@ -395,7 +395,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     const downPct = clamp(Number(p.downPct != null ? p.downPct : cfg.defaultDownPct || 10), Number(cfg.minDownPct || 0), Number(cfg.maxDownPct || 45));
     let rvMin = Number(cfg.minRvPct != null ? cfg.minRvPct : 1), rvMax = Number(cfg.maxRvPct != null ? cfg.maxRvPct : 40);
     const rvPct = clamp(Number(p.rvPct != null ? p.rvPct : cfg.defaultRvPct || rvMin), rvMin, rvMax);
-    const annual = Number(cfg.ratePct || 9) / 100;
+    const annual = Number(cfg.ratePct ?? 9) / 100;
     const i = annual / 12;
     const feePct = Number(cfg.prepFeePct || 0);
 
@@ -445,7 +445,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     const km = Number(p.kmYear || (cfg.kmOptions && cfg.kmOptions[0]) || 20000);
     const downPct = clamp(Number(p.downPct != null ? p.downPct : cfg.defaultDownPct || 0), 0, Number(cfg.maxDownPct || 30));
     // wartość rezydualna z tabeli (interpolacja liniowa po miesiącach) skorygowana o przebieg
-    const tbl = (cfg.rvTable || [{ term: 24, rvPct: 62 }, { term: 36, rvPct: 52 }, { term: 48, rvPct: 43 }]).slice().sort((a, b) => a.term - b.term);
+    const tbl = ((cfg.rvTable && cfg.rvTable.length) ? cfg.rvTable : [{ term: 24, rvPct: 62 }, { term: 36, rvPct: 52 }, { term: 48, rvPct: 43 }]).slice().sort((a, b) => a.term - b.term);
     let rvPct = tbl[0].rvPct;
     for (let k = 0; k < tbl.length; k++) {
       if (term >= tbl[k].term) rvPct = tbl[k].rvPct;
@@ -455,9 +455,9 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
       }
     }
     const refKm = Number(cfg.refKmYear || 20000);
-    const pen = Number(cfg.rvPenaltyPer10k || 3);
+    const pen = Number(cfg.rvPenaltyPer10k ?? 3);
     rvPct = clamp(rvPct - ((km - refKm) / 10000) * pen, 5, 85);
-    const annual = Number(cfg.ratePct || 9.5) / 100;
+    const annual = Number(cfg.ratePct ?? 9.5) / 100;
     const i = annual / 12;
     const down = r2(base * downPct / 100);
     const rv = r2(base * rvPct / 100);
@@ -483,7 +483,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
       monthlyNet, monthlyGross: grossFromNet(monthlyNet, vc),
       upfrontNet: down, upfrontGross: grossFromNet(down, vc),
       totalNet: r2(down + monthlyNet * term),
-      extraKmNet: Number(cfg.extraKmNet || 0.25),
+      extraKmNet: Number(cfg.extraKmNet ?? 0.25),
       endOfTerm: 'Zwrot pojazdu (bez obowiązku wykupu); opcjonalnie odkup po wartości rynkowej.'
     };
   }
@@ -499,7 +499,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     const isVehicle = offer.assetType === 'vehicle';
     const sel = opts.selected || [];
     const lines = [];
-    let annual = 0;
+    let annual = 0, extraUp = 0;
     (products || []).forEach((pr) => {
       if (sel.indexOf(pr.code) < 0) return;
       if (pr.appliesTo && pr.appliesTo.indexOf(isVehicle ? 'vehicle' : 'asset') < 0) return;
@@ -510,6 +510,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
       if (pr.oneOff) {
         // np. GAP – składka jednorazowa za cały okres; przeliczamy na rok dla porównania
         const years = Math.max(1, (opts.months || 36) / 12);
+        extraUp += prem - prem / years;
         prem = prem / years;
       }
       prem = r2(Math.max(prem, Number(pr.minPremium || 0)));
@@ -517,7 +518,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
       lines.push({ code: pr.code, label: pr.label, annual: prem });
     });
     annual = r2(annual);
-    return { annual, monthly: r2(annual / 12), lines, vat: 'zw', inInstallment: !!opts.inInstallment };
+    return { annual, upfront: r2(annual + extraUp), monthly: r2(annual / 12), lines, vat: 'zw', inInstallment: !!opts.inInstallment };
   }
 
   // ------------------------------------------------------------------ USŁUGI DODATKOWE
@@ -675,7 +676,8 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     return (h >>> 0);
   }
   const uid = (p) => p + '-' + Date.now().toString(36).toUpperCase() + '-' + Math.floor(Math.random() * 1e6).toString(36).toUpperCase();
-  const key = (applicant) => applicant.type === 'consumer' ? V.digits(applicant.pesel) : V.digits(applicant.nip);
+  const nipDigits = (n) => V.digits(n).replace(/^PL/i, '');
+  const key = (applicant) => applicant.type === 'consumer' ? V.digits(applicant.pesel) : nipDigits(applicant.nip);
   const scenarioDigit = (applicant) => {
     const k = key(applicant);
     return applicant.type === 'consumer' ? k[9] : k[8];
@@ -684,7 +686,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
   /** Rejestr przedsiębiorców (GUS BIR / CEIDG / KRS) */
   function registryLookup(nip) {
     if (!V.nip(nip)) return { ok: false, error: 'Nieprawidłowy NIP (suma kontrolna)' };
-    const h = hash(V.digits(nip));
+    const h = hash(nipDigits(nip));
     const forms = ['jdg', 'spzoo', 'sa', 'spk'];
     const form = forms[h % 4];
     const names = ['Transbud', 'Agro-Pol', 'MedTech', 'Logistyka Plus', 'Inwest-Bau', 'Green Energy', 'Precyzja', 'NovaPrint'];
@@ -693,7 +695,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     const start = new Date(); start.setMonth(start.getMonth() - months);
     return {
       ok: true, source: form === 'jdg' ? 'CEIDG' : 'KRS / GUS BIR',
-      nip: V.digits(nip), name, legalForm: form,
+      nip: nipDigits(nip), name, legalForm: form,
       regon: String(100000000 + (h % 899999999)).slice(0, 9),
       address: { street: 'ul. Przemysłowa ' + (1 + h % 120), postcode: (10 + h % 89) + '-' + String(100 + h % 899), city: ['Warszawa', 'Kraków', 'Poznań', 'Gdańsk', 'Wrocław', 'Łódź'][h % 6] },
       startDate: start.toISOString().slice(0, 10), monthsActive: months,
@@ -1363,13 +1365,13 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
   // ------------------------------------------------------------------ katalog
   const BADGE = { history: ['Udokumentowana historia', 'ok'], inspection: ['Raport z inspekcji', 'i'], warranty: ['Gwarancja', 'acc'], firstOwner: ['1. właściciel', 'ok'], new: ['Nowy', 'acc'] };
   const fromCache = {};
-  function fromM(o) { const k = o.id + JSON.stringify(o.modes) + o.priceNet; if (!(k in fromCache)) fromCache[k] = C.fromMonthly(o); return fromCache[k]; }
+  function fromM(o) { const k = o.id + JSON.stringify(o.modes) + o.priceNet + '|' + o.vat + '|' + o.priceGross; if (!(k in fromCache)) fromCache[k] = C.fromMonthly(o); return fromCache[k]; }
 
   function filtered() {
     const f = S.f, q = f.q.trim().toLowerCase();
     let list = S.data.offers.filter((o) => {
       if (S.route.query.ulubione && S.ui.fav.indexOf(o.id) < 0) return false;
-      if (o.status === 'sold') return false;
+      if (o.status === 'sold' || o.status === 'hidden') return false;
       if (q && (o.title + ' ' + o.make + ' ' + o.model + ' ' + o.body + ' ' + o.location).toLowerCase().indexOf(q) < 0) return false;
       if (f.cat.length && f.cat.indexOf(o.category) < 0) return false;
       if (f.cond.length && f.cond.indexOf(o.condition) < 0) return false;
@@ -1393,8 +1395,8 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
 
   function facet(key, label, values, labels) {
     const counts = {};
-    S.data.offers.forEach((o) => { if (o.status === 'sold') return; const v = key === 'mode' ? null : o[key === 'cat' ? 'category' : key === 'cond' ? 'condition' : key === 'partner' ? 'partnerId' : key]; if (v != null) counts[v] = (counts[v] || 0) + 1; });
-    if (key === 'mode') S.data.offers.forEach((o) => MODE_ORDER.forEach((m) => { if (o.status !== 'sold' && o.modes[m] && o.modes[m].enabled) counts[m] = (counts[m] || 0) + 1; }));
+    S.data.offers.forEach((o) => { if (o.status === 'sold' || o.status === 'hidden') return; const v = key === 'mode' ? null : o[key === 'cat' ? 'category' : key === 'cond' ? 'condition' : key === 'partner' ? 'partnerId' : key]; if (v != null) counts[v] = (counts[v] || 0) + 1; });
+    if (key === 'mode') S.data.offers.forEach((o) => MODE_ORDER.forEach((m) => { if (o.status !== 'sold' && o.status !== 'hidden' && o.modes[m] && o.modes[m].enabled) counts[m] = (counts[m] || 0) + 1; }));
     return `<h4>${label}</h4>` + values.filter((v) => counts[v]).map((v) => `<label class="ck"><input type="checkbox" data-a="fck" data-k="${key}" value="${esc(v)}" ${S.f[key].indexOf(v) >= 0 ? 'checked' : ''}>${esc(labels ? labels[v] : v)}<span class="n">${counts[v]}</span></label>`).join('');
   }
 
@@ -1491,8 +1493,8 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     else if (st.mode === 'ltr' && q.services.some((s) => s.key === 'ins')) insNote = 'Ubezpieczenie OC/AC/NNW jest wliczone w ratę najmu (stała składka przez cały okres).';
     else if (st.ins.type === 'static') {
       const prods = S.data.insuranceProducts.filter((p) => o.insurance.static.indexOf(p.code) >= 0);
-      const r = C.calcStaticInsurance(o, prods, { selected: st.ins.selected, deductiblePct: st.ins.deductiblePct, months: q.term || 36 });
-      if (r.annual > 0) ins = { kind: 'static', annual: r.annual, monthly: r.monthly, lines: r.lines };
+      const r = C.calcStaticInsurance(o, prods, { selected: st.ins.selected.concat(prods.filter((p) => p.mandatory && o.assetType === 'vehicle').map((p) => p.code)), deductiblePct: st.ins.deductiblePct, months: q.term || 36 });
+      if (r.annual > 0) ins = { kind: 'static', annual: r.annual, upfront: r.upfront, monthly: r.monthly, lines: r.lines };
     } else if (st.ins.type === 'dynamic' && st.ins.dyn.chosen) {
       const ch = st.ins.dyn.chosen;
       ins = { kind: 'dynamic', annual: ch.annualPremium, monthly: ch.monthly, lines: ch.covers.map((c) => ({ label: c.label, annual: c.premium })), insurer: ch.insurer.name, quoteId: ch.quoteId };
@@ -1501,8 +1503,8 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     const svcAllowed = S.data.services.filter((s) => o.services.indexOf(s.code) >= 0 && s.appliesTo.indexOf(o.assetType) >= 0);
     const sv = C.calcServices(svcAllowed, st.svc);
     const r2 = C.r2;
-    let upNet = q.upfrontNet + sv.oneOffNet + (ins && !inInst ? ins.annual : 0);
-    let upGross = q.upfrontGross + sv.oneOffGross + (ins && !inInst ? ins.annual : 0);
+    let upNet = q.upfrontNet + sv.oneOffNet + (ins && !inInst ? (ins.upfront || ins.annual) : 0);
+    let upGross = q.upfrontGross + sv.oneOffGross + (ins && !inInst ? (ins.upfront || ins.annual) : 0);
     let payNow = upGross;
     if (st.mode === 'purchase' && st.params.payOption === 'reservation') payNow = q.reservationFee;
     return {
@@ -1515,7 +1517,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
 
   function viewDetail(id) {
     const o = offerById(id);
-    if (!o) return page('home', `<div class="wrap"><div class="empty" style="margin:40px 0"><h2>Oferta niedostępna</h2><a class="btn" href="#/">Wróć do ofert</a></div></div>`);
+    if (!o || o.status === 'sold' || o.status === 'hidden') return page('home', `<div class="wrap"><div class="empty" style="margin:40px 0"><h2>Oferta niedostępna</h2><a class="btn" href="#/">Wróć do ofert</a></div></div>`);
     const st = cfgState(o);
     const p = partner(o.partnerId);
     const unit = o.mileageUnit === 'mth' ? 'mth' : 'km';
@@ -1577,7 +1579,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
       <div class="lbl">Roczny limit ${o.mileageUnit === 'mth' ? 'motogodzin (przeliczenie)' : 'kilometrów'}</div><div class="opts" style="margin:6px 0 10px">${c.kmOptions.map((t) => `<button class="opt ${pr.kmYear === t ? 'on' : ''}" data-a="prmopt" data-k="kmYear" data-v="${t}">${num(t)}</button>`).join('')}</div>
       ${rng('Opłata wstępna', 'downPct', 0, c.maxDownPct, 1, pr.downPct, (v) => v + '%')}
       <div class="sec-t">Usługi w racie najmu</div>${Object.keys(c.servicePrices).map((k) => { const s = c.servicePrices[k]; const on = s.mandatory || pr.ltrServices.indexOf(k) >= 0; return `<label class="line-ck"><input type="checkbox" data-a="ltrsvc" value="${k}" ${on ? 'checked' : ''} ${s.mandatory ? 'disabled' : ''}><span>${esc(s.label)}${s.mandatory ? '<small>w standardzie</small>' : ''}</span><span class="pr">${zl(s.monthlyNet)}/m</span></label>`; }).join('')}
-      <div class="note">Najem długoterminowy: bez wykupu, stała rata z usługami. Nadprzebieg rozliczany wg stawki ${zl2(c.extraKmNet || 0.25)}/km netto.</div>`;
+      <div class="note">Najem długoterminowy: bez wykupu, stała rata z usługami. Nadprzebieg rozliczany wg stawki ${zl2(c.extraKmNet ?? 0.25)}/km netto.</div>`;
     } else if (st.mode === 'str') {
       const end = new Date(new Date(pr.start).getTime() + pr.days * 864e5).toISOString().slice(0, 10);
       ctl = `<div class="f2"><div class="field"><label for="strStart">Odbiór</label><input id="strStart" class="inp" type="date" value="${esc(pr.start)}" data-a="prmdate" data-k="start"></div><div class="field"><label>Zwrot</label><input class="inp" type="date" value="${end}" disabled></div></div>
@@ -1741,6 +1743,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
   // ------------------------------------------------------------------ checkout
   const TEST = { good: '90010112318', mid: '90010112370', bad: '90010112394', kycFail: '90010112387', nip: '5260200017', nipMid: '5260200075', nipBad: '5260200098' };
   function startCheckout(o) {
+    if (!o || o.status === 'sold' || o.status === 'hidden') return;
     const st = cfgState(o);
     S.co = { step: 0, offerId: o.id, mode: st.mode, params: clone(st.params), cfg: clone(st), applicant: { type: isB2B() ? 'company' : 'consumer', email: '', phone: '', firstName: '', lastName: '', pesel: '', idDoc: '', street: '', postcode: '', city: '', monthlyIncome: '', employment: 'umowa_o_prace', nip: '', companyName: '', regon: '', annualRevenue: '' }, consents: { terms: false, rodo: false, bik: false, marketing: false }, errors: {}, kyc: null, registry: null, credit: null, decision: null, esign: null, payment: null, policy: null, orderId: null, busy: false, progress: [] };
     location.hash = '#/checkout';
@@ -1971,6 +1974,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
       return page('admin', `<div class="wrap" style="max-width:440px;margin:60px auto"><div class="panel"><h2>Panel operatora</h2><p class="muted small">${CONFIG.apiBase ? 'Podaj token administracyjny (ADMIN_TOKEN z konfiguracji serwera).' : 'Wersja demonstracyjna – PIN: <b>admin</b>'}</p><div class="field"><label for="pin">${CONFIG.apiBase ? 'Token' : 'PIN'}</label><input id="pin" class="inp" type="password" data-a="pinEnter"></div><button class="btn block" data-a="login" data-testid="login">Zaloguj</button></div></div>`);
     }
     S.admin.tab = tab || S.admin.tab;
+    if (!ADM_TABS.some((t) => t[0] === S.admin.tab)) S.admin.tab = 'dash';
     if (['dash', 'orders'].indexOf(S.admin.tab) >= 0) S.admin.orders = await api('admin.orders.list');
     if (S.admin.tab === 'integrations') S.admin.log = await api('admin.log');
     if (['insurance', 'services', 'partners'].indexOf(S.admin.tab) >= 0 && !S.admin.cat) S.admin.cat = clone({ services: S.data.services, insuranceProducts: S.data.insuranceProducts, partners: S.data.partners });
@@ -2152,6 +2156,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     async coNext() {
       const k = stepKey();
       if (k === 'data' && !validateData()) { viewCheckout(); const e = $('.inp.err') || $('.ferr'); if (e) e.scrollIntoView({ block: 'center' }); return; }
+      if (k === 'data') { const sig = JSON.stringify(S.co.applicant); if (S.co.dataSig !== sig) { S.co.dataSig = sig; S.co.kyc = S.co.credit = S.co.decision = null; S.co.progress = []; } }
       S.co.step++; window.scrollTo(0, 0); viewCheckout();
       if (stepKey() === 'dec' && !S.co.decision) runDecision();
     },
@@ -2238,7 +2243,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     fnum(el) { S.f[el.dataset.k] = el.value; clearTimeout(I._t); I._t = setTimeout(() => { const pos = el.dataset.k; viewHome(); const n = $(`[data-k="${pos}"]`); if (n) { n.focus(); n.setSelectionRange && n.type !== 'number' && n.setSelectionRange(n.value.length, n.value.length); } }, 500); },
     sort(el) { S.ui.sort = el.value; saveUi(); viewHome(); },
     prm(el) { const o = curOffer(); const st = cfgState(o); st.params[el.dataset.k] = Number(el.value); const b = $('#rv-' + el.dataset.k); if (b) { const base = (o.vat === 'marza' || o.vat === 'zw') ? o.priceGross : o.priceNet; const v = Number(el.value); b.textContent = el.dataset.k === 'days' ? v + ' ' + (v === 1 ? 'doba' : v < 5 ? 'doby' : 'dób') : el.dataset.k === 'downPct' && st.mode === 'ltr' ? v + '%' : v + '% · ' + zl(base * v / 100); } refreshCfg(o); if (el.dataset.k === 'days') { const ret = $$('#ctl input[type=date]')[1]; if (ret) ret.value = new Date(new Date(st.params.start).getTime() + st.params.days * 864e5).toISOString().slice(0, 10); } },
-    prmdate(el) { const o = curOffer(); const st = cfgState(o); st.params.start = el.value; refreshCfg(o, true); },
+    prmdate(el) { const o = curOffer(); const st = cfgState(o); if (!el.value || isNaN(new Date(el.value))) { el.value = st.params.start; return; } st.params.start = el.value; refreshCfg(o, true); },
     ltrsvc(el) { const o = curOffer(); const st = cfgState(o); const a = st.params.ltrServices; const i = a.indexOf(el.value); if (el.checked && i < 0) a.push(el.value); if (!el.checked && i >= 0) a.splice(i, 1); refreshCfg(o, true); },
     insck(el) { const o = curOffer(); const st = cfgState(o); const a = st.ins.selected; const i = a.indexOf(el.value); if (el.checked && i < 0) a.push(el.value); if (!el.checked && i >= 0) a.splice(i, 1); refreshCfg(o); },
     insded(el) { const o = curOffer(); const st = cfgState(o); st.ins.deductiblePct = Number(el.value); refreshCfg(o, true); },
@@ -2253,7 +2258,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     ed(el) {
       const o = S.admin.edit; const p = el.dataset.p; const v = parseT(el);
       setPath(o, p, v);
-      if (p === 'priceNet' || p === 'vat') { if (o.vat !== 'marza') o.priceGross = C.grossFromNet(Number(o.priceNet), o.vat); const g = $('[data-p="priceGross"]'); if (g) g.value = o.priceGross; }
+      if (p === 'priceNet' || p === 'vat') { o.priceGross = o.vat !== 'marza' ? C.grossFromNet(Number(o.priceNet), o.vat) : Number(o.priceNet); const g = $('[data-p="priceGross"]'); if (g) g.value = o.priceGross; }
       if (p === 'priceGross') { if (o.vat !== 'marza') { o.priceNet = C.netFromGross(Number(o.priceGross), o.vat); } else o.priceNet = Number(o.priceGross); const n = $('[data-p="priceNet"]'); if (n) n.value = o.priceNet; }
       if (p === 'assetType' && o.modes.ltr) { o.modes.ltr.servicePrices = SEED.modes(o.assetType).ltr.servicePrices; }
       if (el.dataset.t === 'b' && /\.enabled$/.test(p) || p === 'assetType') { viewAdmin('offers'); return; }
@@ -2302,7 +2307,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     const h = location.hash.replace(/^#/, '') || '/';
     const [path, qs] = h.split('?');
     const parts = path.split('/').filter(Boolean);
-    const query = {}; (qs || '').split('&').filter(Boolean).forEach((kv) => { const [k, v] = kv.split('='); query[decodeURIComponent(k)] = decodeURIComponent(v || ''); });
+    const query = {}; (qs || '').split('&').filter(Boolean).forEach((kv) => { const [k, v] = kv.split('='); const dec = (x) => { try { return decodeURIComponent(x); } catch (e) { return x; } }; query[dec(k)] = dec(v || ''); });
     let r = { name: 'home', query };
     if (parts[0] === 'oferta') r = { name: 'detail', id: parts[1], query };
     else if (parts[0] === 'checkout') r = { name: 'checkout', query };

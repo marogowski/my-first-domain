@@ -192,7 +192,7 @@ function pvAnn(a,n,i){return i===0?a*n:a*(1-(1+i)**-n)/i;}
 function compute(p){
   const V=p.V,n=p.n,i=p.rate/1200,vr=p.vat/100,cit=p.cit/100,EL=p.el*12,tr=p.tr/100;
   const car=p.type==='car',L=car?LIMITS[p.emis]:Infinity,ded=car&&p.mixed?0.5:1,f75=car&&p.mixed?0.75:1;
-  const H=Math.min(15,Math.max(p.el,Math.ceil(n/12)+Math.ceil(1/tr),Math.ceil(p.nl/12)+1,Math.ceil(p.ns/12)+1));
+  const H=Math.max(p.el,Math.ceil(n/12)+Math.ceil(1/tr),Math.ceil(p.nl/12)+1,Math.ceil(p.ns/12)+1);
   const T=H*12;
   const Bc=V*(1+vr*(1-ded)), rc=Math.min(1,L/Bc);
   const down=V*p.down/100,F=V-down,RVa=V*p.rv/100;
@@ -222,7 +222,7 @@ function compute(p){
     const nd=t=>(fee[t]+(t===n?RVa:0))*vr*(1-ded);
     for(let t=0;t<=n;t++){const g=fee[t]+(t===n?RVa:0);r.vatP[t]+=g*vr;r.vatD[t]+=g*vr*ded;}
     // tax
-    for(let t=0;t<=n;t++){const ndf=fee[t]*vr*(1-ded);r.kupF[t]+=fee[t]+ndf;r.kup[t]+=((cap[t]+ndf)*rc+r.int[t])*f75;}
+    for(let t=0;t<=n;t++){const ndf=fee[t]*vr*(1-ded);r.kupF[t]+=fee[t]+ndf;r.kup[t]+=((cap[t]+ndf)*rc+r.int[t])*f75;r.limPerm=(r.limPerm||0)+(cap[t]+ndf)*(1-rc);}
     const Bb=RVa*(1+vr*(1-ded)); r.Bb=Bb; const dTb=depArr(Bb,Bb*tr/12,n+1);
     for(let t=0;t<=T;t++){r.kupF[t]+=dTb[t];r.kup[t]+=dTb[t];}
     // UoR criteria
@@ -288,7 +288,7 @@ const pct=x=>(x*100).toLocaleString('pl-PL',{maximumFractionDigits:1})+'%';
 let cur='lo',O=null,P=null;
 function setForm(p){for(const k of ids){const e=$(k);if(e.type==='checkbox')e.checked=!!p[k];else e.value=p[k];}}
 function read(){const p={};for(const k of ids){const e=$(k);p[k]=e.type==='checkbox'?e.checked:(e.tagName==='SELECT'?e.value:Math.max(0,parseFloat(e.value)||0));}
- p.n=Math.max(6,Math.round(p.n));p.ns=Math.min(12,Math.max(1,Math.round(p.ns)));p.nl=Math.max(13,Math.round(p.nl));p.el=Math.max(2,Math.round(p.el));p.tr=Math.max(2.5,p.tr);p.V=Math.max(1000,p.V);return p;}
+ p.n=Math.min(120,Math.max(6,Math.round(p.n)));p.ns=Math.min(12,Math.max(1,Math.round(p.ns)));p.nl=Math.min(120,Math.max(13,Math.round(p.nl)));p.el=Math.max(2,Math.round(p.el));p.tr=Math.max(2.5,p.tr);p.V=Math.max(1000,p.V);return p;}
 function save(p){try{localStorage.setItem('lk-params',JSON.stringify(p))}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem('lk-params'));if(s&&s.V)return {...PRE.m,...s}}catch(e){}return PRE.m;}
 
@@ -341,7 +341,7 @@ function ent(k){
  if(k==='lo'){const ndf=x=>x*vr*(1-d);
   if(!pv)E.push(['Przyjęcie przedmiotu (PV opłat = wartość netto)','010 Środki trwałe','240 Zobowiązania z tyt. leasingu',V],['Faktura opłaty wstępnej – VAT naliczony','221 VAT naliczony','240 Zobowiązania z tyt. leasingu',r.down*vr*d],['Zapłata opłaty wstępnej','240 Zobowiązania z tyt. leasingu','130 Rachunek bankowy',r.down+r.down*vr*d],['Rata 1 – kapitał','240 Zobowiązania z tyt. leasingu','130 Rachunek bankowy',s.cap[1]],['Rata 1 – odsetki','751 Koszty finansowe','130 Rachunek bankowy',s.int[1]],['Rata 1 – VAT odliczany','221 VAT naliczony','130 Rachunek bankowy',s.pmt*vr*d],['Amortyzacja bilansowa – miesięcznie','400 Amortyzacja','071 Umorzenie ŚT',r.depB]);
   else E.push(['Opłata wstępna – rozliczenie w czasie','640 RMK czynne','202 Rozrachunki z finansującym',r.rmk],['VAT od opłaty wstępnej','221 VAT naliczony','202 Rozrachunki z finansującym',r.down*vr*d],['Rata 1 – koszt (netto + VAT nieodliczony)','402 Usługi obce','202 Rozrachunki z finansującym',s.pmt+ndf(s.pmt)],['VAT od raty 1','221 VAT naliczony','202 Rozrachunki z finansującym',s.pmt*vr*d],['Rozliczenie RMK – miesięcznie','402 Usługi obce','640 RMK czynne',r.rmk/P.n]);
-  if(d<1&&!pv)E.push(['VAT nieodliczony od raty 1 – koszt','402 Usługi obce','130 Rachunek bankowy',ndf(s.pmt)]);
+  if(d<1&&!pv)E.push(['VAT nieodliczony od opłaty wstępnej – koszt','402 Usługi obce','130 Rachunek bankowy',ndf(r.down)],['VAT nieodliczony od raty 1 – koszt','402 Usługi obce','130 Rachunek bankowy',ndf(s.pmt)]);
   E.push(['Podatek odroczony – koniec roku 1',dtl[0],dtl[1],Math.abs(dt)]);
   F.push(['Zakup przedmiotu – środek trwały finansującego (amortyzacja podatkowa)','010 Środki trwałe','202 Rozrachunki z dostawcami',V],['Faktura: rata 1 netto','200 Rozrachunki z odbiorcami','700 Przychody z leasingu',s.pmt],['VAT należny od raty','200 Rozrachunki z odbiorcami','222 VAT należny',s.pmt*vr],['Amortyzacja podatkowa – miesięcznie','400 Amortyzacja','071 Umorzenie ŚT',V*P.tr/1200]);
  }
@@ -373,7 +373,7 @@ function summary(){
  const R=O.R,best=[...FORMS].filter(f=>f.k!=='nk'&&f.k!=='nd').sort((a,b)=>R[b.k].tot.pvS-R[a.k].tot.pvS);
  const a=R[best[0].k],b=R[best[best.length-1].k],h=R.lo.years.findIndex(o=>o.cumK>=R.lo.tot.kup*0.5)+1,hf=R.lf.years.findIndex(o=>o.cumK>=R.lf.tot.kup*0.5)+1;
  $('finding').textContent=`${best[0].n} daje najwyższą wartość bieżącą tarczy podatkowej: ${fmt(a.tot.pvS)} zł wobec ${fmt(b.tot.pvS)} zł (${best[best.length-1].n.toLowerCase()}).`;
- $('subfind').textContent=`Połowę KUP leasing operacyjny rozlicza do końca roku ${h}, leasing finansowy – do końca roku ${hf}. Księgowo obie umowy ${R.lo.cls.uor?'trafiają do bilansu korzystającego':'różnią się – LO pozostaje poza bilansem dzięki uproszczeniu'}.`+(O.car&&O.L<Infinity?` Limit ${fmt(O.L)} zł trwale wyłącza z KUP ${fmt(R.lo.tot.perm)} zł w LO i ${fmt(R.lf.tot.perm)} zł w LF.`:'');
+ $('subfind').textContent=`Połowę KUP leasing operacyjny rozlicza do końca roku ${h}, leasing finansowy – do końca roku ${hf}. Księgowo obie umowy ${R.lo.cls.uor?'trafiają do bilansu korzystającego':'różnią się – LO pozostaje poza bilansem'+(P.simp?' dzięki uproszczeniu':' (nie spełnia warunków art. 3 ust. 4 UoR)')}.`+(O.car&&O.L<Infinity?` Limit ${fmt(O.L)} zł trwale wyłącza z KUP ${fmt(R.lo.limPerm)} zł w LO i ${fmt(R.lf.tot.perm)} zł w LF.`:'');
  $('legend').innerHTML=FORMS.map(f=>`<span><i style="background:${COL[f.k]}"></i>${f.s}</span>`).join('')+'<span>– skumulowane KUP, zł</span>';
 }
 function tabs(){$('tabs').innerHTML=FORMS.map(f=>`<button role="tab" aria-selected="${f.k===cur}" aria-pressed="${f.k===cur}" data-k="${f.k}">${f.n}</button>`).join('');}
