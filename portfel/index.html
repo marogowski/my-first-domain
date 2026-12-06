@@ -106,12 +106,12 @@ function profile(p){
  const rows=[];let bal=fin,cum=0;
  for(let k=1;k<=n;k++){
   const int=bal*r;let pay,end;
-  if(p.mode==='sheet'){if(P<=bal){pay=P;end=bal-(pay-int)}else{pay=bal;end=0}}
+  if(p.mode==='sheet'){if(P<=bal+int){pay=P;end=bal-(pay-int)}else{pay=bal+int;end=0}}
   else{pay=k<n?P:P+R;end=k<n?bal-(pay-int):0}
   cum+=int;rows.push({k,bal,pay,int,pr:pay-int,end,cum});bal=end}
  const f=[-fin,...rows.map(x=>x.pay)],npv=x=>f.reduce((s,v,i)=>s+v/Math.pow(1+x,i),0);
  let lo=-.2,hi=.2,irr=NaN;if(npv(lo)*npv(hi)<0){for(let i=0;i<200;i++){const m=(lo+hi)/2;if(npv(lo)*npv(m)<=0)hi=m;else lo=m}irr=(lo+hi)/2*12*100}
- return{rows,fin,R,P,irr,totInt:cum,last:rows[n-1].pay}
+ return{rows,fin,R,P,irr,totInt:cum,last:(rows.filter(x=>x.pay>0).pop()||rows[n-1]).pay}
 }
 /* Portfel (zakładka Potfolio): saldo na koniec miesiąca t = Σ liczba umów(c) × saldo początkowe profilu w okresie t−c+1 */
 function salesCounts(){return S.smode==='annual'?Array.from({length:NS},(_,i)=>Math.floor((S.annual[Math.floor(i/12)]||0)/12/S.V+1e-9)):S.sales.slice(0,NS)}
@@ -156,7 +156,7 @@ function buildIn(){
  <div id="ann">${[0,1,2,3,4].map(i=>`<div class="fld"><label for="ta${i}">Sprzedaż Y${i+1}</label><div class="ctl"><input id="ta${i}" type="text" inputmode="decimal" autocomplete="off"><span class="u">zł rocznie</span></div></div>`).join('')}</div>
  <div class="fld"><label for="sm">Miesiąc początku sprzedaży</label><input id="sm" type="month"></div>`;
  FL.forEach(f=>{const t=$('#t-'+f.k),r=$('#r-'+f.k);t.value=fmtIn(S[f.k],f.dec);if(r)r.value=S[f.k];
-  t.addEventListener('input',()=>{const v=parse(t.value);if(!isNaN(v)){S[f.k]=clamp(v,lim(f));if(r)r.value=S[f.k];update()}});
+  t.addEventListener('input',()=>{const v=parse(t.value);if(!isNaN(v)){S[f.k]=clamp(v,lim(f));if(r)r.value=S[f.k];update(f.k==='V')}});
   t.addEventListener('blur',()=>{t.value=fmtIn(S[f.k],f.dec)});t.addEventListener('focus',()=>t.select());
   if(r)r.addEventListener('input',()=>{S[f.k]=clamp(+r.value,lim(f));t.value=fmtIn(S[f.k],f.dec);update()})});
  document.querySelectorAll('#mode button').forEach(b=>b.onclick=()=>{S.mode=b.dataset.m;update()});
@@ -206,7 +206,7 @@ function chartSvg(){
  if(mode==='inc'){segs=R.map(x=>{let pos=0,neg=0;return COMP.map(([k,l,c])=>{const v=x[k];let y0,y1;if(v>=0){y0=pos;pos+=v;y1=pos}else{y0=neg;neg+=v;y1=neg}return{y0,y1,c,t:`${l}: ${f0(v)}`}})});line=R.map(x=>x.inc)}
  else{const k=mode==='ptf'?'bal':'sales';segs=R.map(x=>[{y0:0,y1:x[k],c:'#1D5C87',t:f0(x[k])}])}
  let mn=0,mx=0;segs.forEach(b=>b.forEach(s=>{mn=Math.min(mn,s.y0,s.y1);mx=Math.max(mx,s.y0,s.y1)}));if(line)line.forEach(v=>{mn=Math.min(mn,v);mx=Math.max(mx,v)});
- let st=Math.pow(10,Math.floor(Math.log10(((mx-mn)||1)/4)));const m=((mx-mn)||1)/4/st;st*=m>5?10:m>2?5:m>1?2:1;mn=Math.floor(mn/st)*st;mx=Math.ceil(mx/st)*st;
+ let st=Math.pow(10,Math.floor(Math.log10(((mx-mn)||1)/4)));const m=((mx-mn)||1)/4/st;st*=m>5?10:m>2?5:m>1?2:1;mn=Math.floor(mn/st)*st;mx=Math.ceil(mx/st)*st;if(mx<=mn)mx=mn+st;
  const y=v=>T+ph*(1-(v-mn)/(mx-mn)),bw=pw/n,w=Math.max(bw*.7,1.5);let g='';
  for(let v=mn;v<=mx+1e-9;v+=st)g+=`<line x1="${Lm}" x2="${W-8}" y1="${y(v)}" y2="${y(v)}" stroke="var(--ln)"/><text x="${Lm-6}" y="${y(v)+4}" text-anchor="end">${f0(v)}</text>`;
  const step=Math.ceil(n/12);
@@ -257,7 +257,7 @@ function renderTab(){
   $('#fillb').onclick=()=>{const v=parse($('#fillv').value);setAll(new Array(NS).fill(isNaN(v)||v<0?0:Math.round(v)))};
   $('#defb').onclick=()=>setAll(SALES0.slice());
   $('#pastb').onclick=()=>{const b=$('#pastebox');b.hidden=!b.hidden};
-  $('#pastok').onclick=()=>{const nums=$('#pastet').value.split(/[\s;]+/).map(parse).filter(v=>!isNaN(v));if(!nums.length){$('#pastm').textContent='Nie znaleziono liczb.';return}
+  $('#pastok').onclick=()=>{const pt=$('#pastet').value,nums=pt.split(/[\t\r\n;]/.test(pt)?/[\t\r\n;]+/:/[\s;]+/).map(parse).filter(v=>!isNaN(v));if(!nums.length){$('#pastm').textContent='Nie znaleziono liczb.';return}
    const a=new Array(NS).fill(0);nums.slice(0,NS).forEach((v,i)=>a[i]=Math.max(0,Math.round(v)));setAll(a)}
  }
 }
@@ -269,8 +269,8 @@ function copyTable(id){
 }
 build();
 </script>
-<script data-goatcounter="https://kod-serwisu.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<!-- GoatCounter: wstaw własny kod i odkomentuj:
+<script data-goatcounter="https://TWOJ-KOD.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script> -->
 
 <script>
 /* i18n PL/EN/FR: tłumaczenie interfejsu w przeglądarce (słowniki fraz) */
