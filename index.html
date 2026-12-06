@@ -100,7 +100,7 @@ p{margin:0 0 12px;max-width:62ch}
 
   <section>
    <h2 data-en="Tools" data-fr="Outils">Narzędzia</h2>
-   <a class="app" href="narzedzia/analiza-leasing/#pl" target="_blank" rel="noopener" data-base="narzedzia/analiza-leasing/">
+   <a class="app" href="narzedzia/analiza-leasing/" target="_blank" rel="noopener" data-nolang>
     <h3 data-pl="Analiza spółek leasingowych 2024–2025" data-en="Leasing Companies Analysis 2024–2025" data-fr="Analyse des sociétés de leasing 2024–2025">Analiza spółek leasingowych 2024–2025</h3>
     <p data-pl="ROA, ROE, marża odsetkowa, C/I i koszt ryzyka dziesięciu największych leasingodawców w Polsce – dane ze sprawozdań finansowych złożonych w KRS." data-en="ROA, ROE, net interest margin, cost/income and cost of risk of the ten largest Polish lessors – based on financial statements filed with the National Court Register (KRS)." data-fr="ROA, ROE, marge d’intérêt, coefficient d’exploitation et coût du risque des dix principaux bailleurs polonais – à partir des états financiers déposés au KRS.">ROA, ROE, marża odsetkowa, C/I i koszt ryzyka dziesięciu największych leasingodawców w Polsce – dane ze sprawozdań finansowych złożonych w KRS.</p>
      <span class="btn" data-pl="Otwórz analizę" data-en="Open the analysis" data-fr="Ouvrir l’analyse">Otwórz analizę</span>
@@ -135,16 +135,16 @@ p{margin:0 0 12px;max-width:62ch}
     <p data-en="E-commerce platform for new, used and ex-lease vehicles and equipment: purchase, short- and long-term rental, operating and finance lease. Installment calculator, static and dynamic insurance, additional services, fully online application (identity verification, credit check, decision, e-signature, payment) and an operator panel for pricing." data-fr="Plateforme e-commerce de véhicules et d’équipements neufs, d’occasion et issus de leasing : achat, location courte et longue durée, leasing opérationnel et financier. Simulateur de loyers, assurance statique et dynamique, services additionnels, demande entièrement en ligne (vérification d’identité, contrôle de crédit, décision, signature électronique, paiement) et panneau opérateur pour la tarification.">Platforma e-commerce dla nowych, używanych i poleasingowych pojazdów oraz maszyn: zakup, najem krótko- i długoterminowy, leasing operacyjny i finansowy. Kalkulator rat, ubezpieczenie statyczne i dynamiczne, usługi dodatkowe, wniosek w pełni online (weryfikacja tożsamości, BIK, decyzja, e-podpis, płatność) oraz panel operatora do ustalania cen.</p>
     <span class="btn" data-en="Open the platform" data-fr="Ouvrir la plateforme">Otwórz platformę</span>
    </a>
-   <p class="sm" data-en="The applications open in a new tab and their interfaces are available in Polish, English and French. A CSV file loaded into the KPI Dashboard is processed locally in the browser." data-fr="Les applications s’ouvrent dans un nouvel onglet et leur interface est disponible en polonais, en anglais et en français. Un fichier CSV chargé dans le tableau de bord KPI est traité localement dans le navigateur.">Aplikacje otwierają się w nowej karcie, a ich interfejs jest dostępny po polsku, angielsku i francusku. Plik CSV wczytany w Panelu KPI jest przetwarzany lokalnie w przeglądarce.</p>
+   <p class="sm" data-en="The applications open in a new tab and their interfaces are available in Polish, English and French (except the leasing companies analysis, which is in Polish only). A CSV file loaded into the KPI Dashboard is processed locally in the browser." data-fr="Les applications s’ouvrent dans un nouvel onglet et leur interface est disponible en polonais, en anglais et en français (sauf l’analyse des sociétés de leasing, uniquement en polonais). Un fichier CSV chargé dans le tableau de bord KPI est traité localement dans le navigateur.">Aplikacje otwierają się w nowej karcie, a ich interfejs jest dostępny po polsku, angielsku i francusku (z wyjątkiem analizy spółek leasingowych, dostępnej tylko po polsku). Plik CSV wczytany w Panelu KPI jest przetwarzany lokalnie w przeglądarce.</p>
   </section>
  </main>
  <footer class="legal"><p data-en="© 2026 Mariusz Rogowski. All rights reserved. Copying, reproducing or distributing the content and materials on this website (including texts, the photo and the tools) requires the prior consent of the website owner." data-fr="© 2026 Mariusz Rogowski. Tous droits réservés. La copie, la reproduction ou la diffusion du contenu et des documents de ce site (y compris les textes, la photo et les outils) nécessitent l’accord préalable du propriétaire du site.">© 2026 Mariusz Rogowski. Wszelkie prawa zastrzeżone. Kopiowanie, powielanie i rozpowszechnianie treści oraz materiałów zamieszczonych na tej stronie (w tym tekstów, zdjęcia i narzędzi) wymaga uprzedniej zgody właściciela strony.</p></footer>
 </div>
 <script>
 (function(){
-var els=document.querySelectorAll('[data-en]'),btns=document.querySelectorAll('.lang button'),links=document.querySelectorAll('a.app'),T={pl:document.title,en:'Mariusz Rogowski \u2013 Head of Finance',fr:'Mariusz Rogowski \u2013 Head of Finance'};
+var els=document.querySelectorAll('[data-en]'),btns=document.querySelectorAll('.lang button'),links=document.querySelectorAll('a.app:not([data-nolang])'),T={pl:document.title,en:'Mariusz Rogowski \u2013 Head of Finance',fr:'Mariusz Rogowski \u2013 Head of Finance'};
 els.forEach(function(e){e.setAttribute('data-pl',e.textContent)});
-links.forEach(function(a){a.setAttribute('data-base',a.getAttribute('href'))});
+links.forEach(function(a){if(!a.hasAttribute('data-base'))a.setAttribute('data-base',a.getAttribute('href').split('#')[0])});
 function set(l,keep){els.forEach(function(e){var v=e.getAttribute('data-'+l);e.textContent=v!==null?v:e.getAttribute('data-pl')});
  links.forEach(function(a){var b=a.getAttribute('data-base');a.setAttribute('href',l==='pl'?b:b+'#'+l)});
  document.documentElement.lang=l;document.title=T[l];
@@ -157,7 +157,7 @@ var l=(h==='pl'||h==='en'||h==='fr')?h:(s==='pl'||s==='en'||s==='fr')?s:(nl.inde
 if(l!=='pl')set(l,true);
 })();
 </script>
-<script data-goatcounter="https://kod-serwisu.goatcounter.com/count"
-        async src="//gc.zgo.at/count.js"></script>
+<!-- GoatCounter: wstaw własny kod i odkomentuj:
+<script data-goatcounter="https://TWOJ-KOD.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script> -->
 </body>
 </html>
