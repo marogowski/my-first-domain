@@ -59,6 +59,10 @@ nav a:hover,nav a:focus-visible{color:var(--ink);border-color:var(--rose);outlin
 .inp .sep{grid-column:1/-1;font-weight:600;font-size:14px;color:var(--ink);margin-top:10px;border-top:1px solid var(--line);padding-top:10px}
 .chk{grid-column:1/-1;display:flex;gap:8px;align-items:center;font-size:14px;color:var(--mute)}
 .chk input{width:20px;height:20px;accent-color:var(--rose)}
+.hz{max-width:560px}
+.hz input{max-width:108px;justify-self:end}
+.lead2 td{font-weight:600;color:var(--ink)}
+.win{color:var(--good)!important;font-weight:600}
 .presets{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
 button{font:500 14px Inter,sans-serif;background:transparent;color:var(--ink);border:1px solid #5a4562;border-radius:999px;padding:9px 14px;cursor:pointer;min-height:40px}
 button:hover{border-color:var(--rose)}
@@ -100,7 +104,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <body>
 <header class="band" style="padding-bottom:18px"><div class="wrap top">
 <div><h1>Leasing, raty i najem w Polsce: prawo i rozliczenia</h1>
-<p class="lead">Kompendium przepisów cywilnych, handlowych, podatkowych, bilansowych i rachunkowych oraz kalkulator, który rozlicza tę samą transakcję w pięciu formach finansowania – po stronie bilansowej (UoR/KSR 5, MSSF 16) i podatkowej (CIT/PIT, VAT).</p></div>
+<p class="lead">Kompendium przepisów cywilnych, handlowych, podatkowych, bilansowych i rachunkowych oraz kalkulator, który rozlicza tę samą transakcję w pięciu formach finansowania (leasing finansowy i operacyjny, sprzedaż na raty, kredyt, najem) – po stronie bilansowej (UoR/KSR 5, MSSF 16) i podatkowej (CIT/PIT, VAT).</p></div>
 <div class="stamp">Stan prawny: 1 grudnia 2026 r.<br>Perspektywa: korzystający, z księgowaniami obu stron</div>
 </div></header>
 <nav><div class="wrap"><a href="#kalkulator">Kalkulator</a><a href="#roznice">Różnice</a><a href="#kwalifikacja">Testy kwalifikacji</a><a href="#przepisy">Przepisy</a><a href="#aktualizacje">Aktualizacje 2026</a></div></nav>
@@ -116,16 +120,18 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <label for="type">Rodzaj przedmiotu</label><select id="type"><option value="m">Maszyna / urządzenie</option><option value="car">Samochód osobowy</option></select>
 <label for="emis">Emisja CO₂ (auto)</label><select id="emis"><option value="std">≥ 50 g/km – limit 100 tys.</option><option value="low">&lt; 50 g/km – limit 150 tys.</option><option value="ev">Elektryczny/wodór – 225 tys.</option></select>
 <div class="chk"><input id="mixed" type="checkbox"><label for="mixed">Użytek mieszany (VAT 50%, KUP 75%)</label></div>
+<div class="chk"><input id="i75" type="checkbox"><label for="i75">Odsetki w LF, ratach i kredycie: 75% w KUP (wariant ostrożny; domyślnie 100%)</label></div>
 <div class="sep">Leasing i sprzedaż na raty</div>
 <label for="n">Okres, miesiące</label><input id="n" type="number" min="6" max="120">
 <label for="rate">Oprocentowanie roczne, %</label><input id="rate" type="number" step="0.1" min="0">
 <label for="down">Opłata wstępna / zaliczka, %</label><input id="down" type="number" step="1" min="0" max="50">
 <label for="rv">Wykup (wartość końcowa), %</label><input id="rv" type="number" step="0.5" min="0" max="50">
-<div class="sep">Najem</div>
-<label for="ns">Najem krótki, miesiące</label><input id="ns" type="number" min="1" max="12">
-<label for="rs">Czynsz krótki, % wartości / mies.</label><input id="rs" type="number" step="0.1" min="0">
-<label for="nl">Najem długi, miesiące</label><input id="nl" type="number" min="13" max="120">
-<label for="rl">Czynsz długi, % wartości / mies.</label><input id="rl" type="number" step="0.1" min="0">
+<div class="sep">Kredyt bankowy (wkład własny = opłata wstępna)</div>
+<label for="kn">Okres kredytu, miesiące</label><input id="kn" type="number" min="6" max="240">
+<label for="kr">Oprocentowanie kredytu, %</label><input id="kr" type="number" step="0.1" min="0">
+<div class="sep">Najem długoterminowy</div>
+<label for="nl">Okres najmu, miesiące</label><input id="nl" type="number" min="13" max="120">
+<label for="rl">Czynsz, % wartości / mies.</label><input id="rl" type="number" step="0.1" min="0">
 <div class="sep">Założenia</div>
 <label for="el">Ekonomiczna użyteczność, lata</label><input id="el" type="number" min="2" max="15">
 <label for="tr">Stawka amortyzacji podatkowej, %</label><input id="tr" type="number" min="2.5" max="100" step="0.5">
@@ -142,7 +148,19 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Skumulowane koszty uzyskania przychodów w kolejnych latach"></svg></div>
 <h3>Porównanie pięciu form – ta sama transakcja</h3>
 <div class="scroll"><table id="sum"></table></div>
-<p class="note">Wartość bieżąca liczona stopą umowną. „Koszt po podatku” = PV płatności netto + VAT nieodliczony − tarcza podatkowa. Najem nie daje własności, więc jego koszt nie jest porównywalny 1:1 z formami kończącymi się nabyciem.</p>
+<p class="note">Wartość bieżąca liczona stopą umowną. „Koszt po podatku” = PV płatności netto + VAT nieodliczony − tarcza podatkowa. Najem nie daje własności, więc jego koszt nie jest porównywalny 1:1 z formami kończącymi się nabyciem. Kredyt: VAT od zakupu i wkład własny ze środków własnych, bez prowizji bankowej.</p>
+<h3 id="okres">Opłacalność w okresie analizy</h3>
+<form class="inp hz" id="fh" onsubmit="return false">
+<label for="ah">Okres analizy, lata</label><input id="ah" type="number" min="1" max="15">
+<label for="wacc">Stopa dyskontowa (WACC), %</label><input id="wacc" type="number" step="0.1" min="0">
+<label for="mv">Spadek wartości rynkowej, % rocznie</label><input id="mv" type="number" step="1" min="0" max="60">
+</form>
+<p class="find" id="hfind" style="margin-top:14px"></p>
+<div class="scroll"><table id="htab"></table></div>
+<p class="note">Założenie: na koniec okresu przedmiot jest sprzedawany po wartości rynkowej (netto), pozostały dług spłacany, a od nadwyżki ceny nad podatkową wartością nieumorzoną płacony CIT. Przy samochodzie wartość nieumorzona jest kosztem tylko w proporcji limitu do wartości początkowej. W leasingu operacyjnym przed końcem umowy przyjęto przedterminowy wykup po saldzie kapitału. Najem: pozostałe raty umowy po podatku doliczone jako zobowiązanie nieodwołalne, brak przedmiotu na koniec. Pominięto VAT przy sprzedaży i korekty VAT, a w PIT – zasady sprzedaży po wykupie na cele prywatne.</p>
+<h3>KUP w kolejnych latach</h3>
+<div class="scroll"><table id="ytab"></table></div>
+
 </div>
 </div>
 
@@ -171,8 +189,8 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <div class="card"><h3>UoR – leasing finansowy w księgach</h3><p class="note"><span class="art">art. 3 ust. 4 UoR</span> – wystarczy jeden warunek:</p>
 <ol><li>przeniesienie własności po zakończeniu umowy,</li><li>prawo nabycia po cenie niższej od wartości rynkowej z dnia nabycia,</li><li>okres umowy ≥ ¾ ekonomicznej użyteczności,</li><li>zdyskontowana suma opłat (z wartością końcową) &gt; 90% wartości rynkowej,</li><li>przyrzeczenie kolejnej umowy / przedłużenia na korzystniejszych warunkach,</li><li>wypowiedzenie, przy którym koszty i straty finansującego pokrywa korzystający,</li><li>przedmiot dostosowany do indywidualnych potrzeb korzystającego.</li></ol>
 <p class="note" style="margin-top:8px">Uproszczenie <span class="art">art. 3 ust. 6</span>: jednostki poniżej dwóch z trzech progów (z wyłączeniem m.in. jednostek zainteresowania publicznego) mogą kwalifikować umowy wg przepisów podatkowych, jeśli nie zniekształca to obrazu sytuacji.</p></div>
-<div class="card"><h3>MSSF 16 – korzystający</h3><ul><li>Leasing = prawo do kontroli użytkowania zidentyfikowanego składnika przez okres w zamian za wynagrodzenie (par. 9, B9–B31).</li><li>Jeden model: aktywo z tytułu prawa do użytkowania + zobowiązanie (par. 22–28).</li><li>Zwolnienia z wyboru: leasing krótkoterminowy ≤ 12 m-cy bez opcji kupna oraz aktywa niskiej wartości (par. 5–8).</li><li>Opcja kupna „wystarczająco pewna” → amortyzacja przez okres użyteczności, nie okres umowy.</li><li>Finansujący nadal dzieli na leasing finansowy i operacyjny (par. 61–66); leasing zwrotny par. 98–103.</li><li>Sprzedaż na raty → MSR 16 (rzeczowe aktywa trwałe), nie MSSF 16.</li></ul></div>
-<div class="card"><h3>VAT – dostawa czy usługa</h3><ul><li><span class="art">art. 7 ust. 1 pkt 2</span>: wydanie towarów na podstawie umowy leasingu, najmu lub sprzedaży ratalnej, gdy umowa przewiduje przeniesienie własności z zapłatą ostatniej raty – dostawa towarów; doprecyzowanie dla leasingu w <span class="art">art. 7 ust. 9</span>.</li><li>Pozostały leasing i najem – usługa (<span class="art">art. 8 ust. 1</span>), obowiązek podatkowy z upływem terminu płatności (<span class="art">art. 19a ust. 5 pkt 4</span>).</li><li>TSUE C-164/16 Mercedes-Benz Financial Services UK: opcja wykupu przesądza o dostawie, gdy jej wykonanie jest jedynym racjonalnym ekonomicznie wyborem.</li><li>Część odsetkowa leasingu finansowego – w praktyce jako usługa finansowa zwolniona (<span class="art">art. 43 ust. 1 pkt 38</span>), zależnie od konstrukcji umowy.</li></ul></div>
+<div class="card"><h3>MSSF 16 – korzystający</h3><ul><li>Leasing = prawo do kontroli użytkowania zidentyfikowanego składnika przez okres w zamian za wynagrodzenie (par. 9, B9–B31).</li><li>Jeden model: aktywo z tytułu prawa do użytkowania + zobowiązanie (par. 22–28).</li><li>Zwolnienia z wyboru: leasing krótkoterminowy ≤ 12 m-cy bez opcji kupna oraz aktywa niskiej wartości (par. 5–8).</li><li>Opcja kupna „wystarczająco pewna” → amortyzacja przez okres użyteczności, nie okres umowy.</li><li>Finansujący nadal dzieli na leasing finansowy i operacyjny (par. 61–66); leasing zwrotny par. 98–103.</li><li>Sprzedaż na raty i zakup na kredyt → MSR 16 (rzeczowe aktywa trwałe) i MSSF 9 (zobowiązanie), nie MSSF 16.</li></ul></div>
+<div class="card"><h3>VAT – dostawa czy usługa</h3><ul><li><span class="art">art. 7 ust. 1 pkt 2</span>: wydanie towarów na podstawie umowy leasingu, najmu lub sprzedaży ratalnej, gdy umowa przewiduje przeniesienie własności z zapłatą ostatniej raty – dostawa towarów; doprecyzowanie dla leasingu w <span class="art">art. 7 ust. 9</span>.</li><li>Pozostały leasing i najem – usługa (<span class="art">art. 8 ust. 1</span>), obowiązek podatkowy z upływem terminu płatności (<span class="art">art. 19a ust. 5 pkt 4</span>).</li><li>TSUE C-164/16 Mercedes-Benz Financial Services UK: opcja wykupu przesądza o dostawie, gdy jej wykonanie jest jedynym racjonalnym ekonomicznie wyborem.</li><li>Leasing finansowy: podstawą opodatkowania dostawy jest suma opłat – kapitał i odsetki (<span class="art">art. 29a</span>); VAT wykazuje się na fakturze przy wydaniu. Zakup za gotówkę lub na kredyt: VAT tylko od ceny, odsetki bankowe zwolnione (<span class="art">art. 43 ust. 1 pkt 38</span>).</li></ul></div>
 <div class="card"><h3>Samochód osobowy od 2026 r.</h3><ul><li>Limit wartości: 225 tys. zł (elektryczne, wodorowe), 150 tys. zł (emisja &lt; 50 g CO₂/km), 100 tys. zł (pozostałe) – <span class="art">art. 16 ust. 1 pkt 4 i 49a CIT</span>, <span class="art">art. 23 ust. 1 pkt 4 i 47a PIT</span>.</li><li>Leasing operacyjny: limit proporcjonalny tylko do części kapitałowej opłat (<span class="art">art. 16 ust. 5c</span>); najem – do całego czynszu.</li><li>Według stanowiska MF nowe limity stosuje się od 2026 r. także do umów leasingu i najmu zawartych wcześniej, chyba że auto było w ewidencji środków trwałych przed 1.01.2026.</li><li>Użytek mieszany: 75% kosztów używania (w tym opłat leasingowych) w KUP i 50% odliczenia VAT (<span class="art">art. 86a VAT</span>).</li></ul></div>
 </div>
 </div></section>
@@ -195,7 +213,7 @@ const FORMS=[
  {k:'lf',n:'Leasing finansowy',s:'LF'},
  {k:'lo',n:'Leasing operacyjny',s:'LO'},
  {k:'raty',n:'Sprzedaż na raty',s:'Raty'},
- {k:'nk',n:'Najem krótkoterminowy',s:'Najem ≤12 m'},
+ {k:'kr',n:'Kredyt bankowy',s:'Kredyt'},
  {k:'nd',n:'Najem długoterminowy',s:'Najem długi'}];
 const LIMITS={ev:225000,low:150000,std:100000};
 function annuity(F,n,i,RV){
@@ -207,8 +225,8 @@ function annuity(F,n,i,RV){
 function pvAnn(a,n,i){return i===0?a*n:a*(1-(1+i)**-n)/i;}
 function compute(p){
   const V=p.V,n=p.n,i=p.rate/1200,vr=p.vat/100,cit=p.cit/100,EL=p.el*12,tr=p.tr/100;
-  const car=p.type==='car',L=car?LIMITS[p.emis]:Infinity,ded=car&&p.mixed?0.5:1,f75=car&&p.mixed?0.75:1;
-  const H=Math.max(p.el,Math.ceil(n/12)+Math.ceil(1/tr),Math.ceil(p.nl/12)+1,Math.ceil(p.ns/12)+1);
+  const car=p.type==='car',L=car?LIMITS[p.emis]:Infinity,ded=car&&p.mixed?0.5:1,f75=car&&p.mixed?0.75:1,fi=car&&p.mixed&&p.i75?0.75:1;
+  const H=Math.max(p.el,Math.ceil(n/12)+Math.ceil(1/tr),Math.ceil(p.nl/12)+1,Math.ceil(p.kn/12)+1);
   const T=H*12;
   const Bc=V*(1+vr*(1-ded)), rc=Math.min(1,L/Bc);
   const down=V*p.down/100,F=V-down,RVa=V*p.rv/100;
@@ -219,15 +237,17 @@ function compute(p){
   const dep=(arr,B,m,t0,f=1)=>{let c=0;for(let t=t0;t<=T&&c<B-1e-6;t++){const d=Math.min(m,B-c);arr[t]+=d*f;c+=d;}};
   const depArr=(B,m,t0)=>{const a=z();dep(a,B,m,t0);return a;};
   // ---- LF and RATY (ownership-like) ----
-  for(const k of ['lf','raty']){
-    const rv=k==='lf'?RVa:0, s=annuity(F,n,i,rv), r=mk();
-    r.sched=s; r.down=down; r.RV=rv; r.F=F;
-    r.cash[0]+=down; for(let t=1;t<=n;t++){r.cash[t]+=s.pmt;r.int[t]=s.int[t];} r.cash[n]+=rv;
-    const vV=V*vr; r.vatP[0]+=vV; r.vatD[0]+=vV*ded; const B=V+vV*(1-ded); r.B=B;
+  for(const k of ['lf','raty','kr']){
+    const kn=k==='kr'?p.kn:n, ki=k==='kr'?p.kr/1200:i;
+    const rv=k==='lf'?RVa:0, s=annuity(F,kn,ki,rv), r=mk();
+    r.sched=s; r.down=down; r.RV=rv; r.F=F; r.kn=kn;
+    r.cash[0]+=down; for(let t=1;t<=kn;t++){r.cash[t]+=s.pmt;r.int[t]=s.int[t];} r.cash[kn]+=rv;
+    const base=k==='lf'?down+s.pmt*kn+rv:V; r.vatBase=base; // LF: dostawa – VAT od sumy opłat (kapitał + odsetki)
+    const vV=base*vr; r.vV=vV; r.vatP[0]+=vV; r.vatD[0]+=vV*ded; const B=V+vV*(1-ded); r.B=B;
     const dT=depArr(B,B*tr/12,1), dB=depArr(B,B/EL,1), rl=Math.min(1,L/B); r.rl=rl;
-    for(let t=0;t<=T;t++){r.kupF[t]+=dT[t]+r.int[t];r.kup[t]+=dT[t]*rl+r.int[t];r.bil[t]+=dB[t]+r.int[t];r.ifrs[t]=r.bil[t];}
-    let cd=0; for(let t=0;t<=T;t++){cd+=dB[t];r.asset[t]=B-cd;r.liab[t]=t<n?s.bal[t]:0;}
-    r.depB=B/EL; r.depT=B*tr/12; r.cls={uor:true,ifrs:true}; R[k]=r;
+    for(let t=0;t<=T;t++){r.kupF[t]+=dT[t]+r.int[t];r.kup[t]+=dT[t]*rl+r.int[t]*fi;r.bil[t]+=dB[t]+r.int[t];r.ifrs[t]=r.bil[t];}
+    let cd=0; for(let t=0;t<=T;t++){cd+=dB[t];r.asset[t]=B-cd;r.liab[t]=t<kn?s.bal[t]:0;}
+    r.dTax=dT; r.depB=B/EL; r.depT=B*tr/12; r.cls={uor:true,ifrs:true}; R[k]=r;
   }
   // ---- LO ----
   {
@@ -239,7 +259,7 @@ function compute(p){
     for(let t=0;t<=n;t++){const g=fee[t]+(t===n?RVa:0);r.vatP[t]+=g*vr;r.vatD[t]+=g*vr*ded;}
     // tax
     for(let t=0;t<=n;t++){const ndf=fee[t]*vr*(1-ded);r.kupF[t]+=fee[t]+ndf;r.kup[t]+=((cap[t]+ndf)*rc+r.int[t])*f75;r.limPerm=(r.limPerm||0)+(cap[t]+ndf)*(1-rc);}
-    const Bb=RVa*(1+vr*(1-ded)); r.Bb=Bb; const dTb=depArr(Bb,Bb*tr/12,n+1);
+    const Bb=RVa*(1+vr*(1-ded)); r.Bb=Bb; const dTb=depArr(Bb,Bb*tr/12,n+1); r.dTb=dTb;
     for(let t=0;t<=T;t++){r.kupF[t]+=dTb[t];r.kup[t]+=dTb[t];}
     // UoR criteria
     const pvMin=V-RVa*(1+i)**-n;
@@ -262,7 +282,7 @@ function compute(p){
     R.lo=r;
   }
   // ---- NAJEM ----
-  for(const [k,nt,rp] of [['nk',p.ns,p.rs],['nd',p.nl,p.rl]]){
+  for(const [k,nt,rp] of [['nd',p.nl,p.rl]]){
     const a=V*rp/100,r=mk(),ndv=a*vr*(1-ded); r.rent=a; r.nt=nt;
     for(let t=1;t<=nt;t++){r.cash[t]+=a;r.vatP[t]+=a*vr;r.vatD[t]+=a*vr*ded;r.kupF[t]+=a+ndv;r.kup[t]+=(a+ndv)*rc*f75;}
     const PV=pvAnn(a,nt,i); r.PV=PV;
@@ -288,23 +308,43 @@ function compute(p){
     }
     r.tot={cash:tc,kup:tk,bil:tb,vatN:tn,pvS,pvC,perm:r.years[H-1].perm};
   }
-  return {R,H,T,i,cit,car,L,ded,f75,rc,Bc,down,F,RVa,V};
+  return {R,H,T,i,cit,car,L,ded,f75,rc,Bc,down,F,RVa,V,n};
+}
+// Ocena w okresie analizy: przedmiot sprzedany na koniec okresu po wartości rynkowej, dług spłacony, podatek od sprzedaży
+function horizon(o,p){
+  const h=Math.min(o.T,Math.max(12,Math.round(p.ah*12))),d=p.wacc/1200,DF=t=>(1+d)**-t,cit=o.cit,V=o.V,L=o.L;
+  const MV=V*(1-p.mv/100)**(h/12),out={h,MV};
+  for(const f of FORMS){const r=o.R[f.k],x={k:f.k};let pc=0,ps=0,kc=0;
+    for(let t=0;t<=h;t++){const nc=r.cash[t]+r.vatP[t]-r.vatD[t];pc+=nc*DF(t);ps+=r.kup[t]*cit*DF(t);kc+=r.kup[t];}
+    x.kup=kc;x.pvCash=pc;x.pvShield=ps;x.MV=0;x.debt=0;x.kupExit=0;x.exitTax=0;x.rest=0;
+    if(f.k==='nd'){let rest=0;for(let t=h+1;t<=o.T;t++){rest+=(r.cash[t]+r.vatP[t]-r.vatD[t]-r.kup[t]*cit)*DF(t);}x.rest=rest;}
+    else{
+      x.MV=MV;
+      if(f.k==='lo'){ if(h>=o.n){let c=0;for(let t=0;t<=h;t++)c+=r.dTb[t];x.kupExit=Math.max(0,r.Bb-c);x.debt=0;}
+        else{x.debt=r.sched.bal[h];x.kupExit=x.debt*Math.min(1,L/x.debt);} }
+      else{let c=0;for(let t=0;t<=h;t++)c+=r.dTax[t];x.kupExit=Math.max(0,r.B-c)*r.rl;x.debt=h<r.kn?r.sched.bal[h]:0;}
+      x.exitTax=cit*(MV-x.kupExit);
+    }
+    x.exitNet=x.MV-x.debt-x.exitTax;
+    x.net=pc-ps-x.exitNet*DF(h)+x.rest;
+    out[f.k]=x;}
+  return out;
 }
 // ===== CALC END =====
 {
-const COL={lf:'#ff8fa3',lo:'#c9b8ff',raty:'#7fd1c7',nk:'#f3d58c',nd:'#8f7aa8'};
+const COL={lf:'#ff8fa3',lo:'#c9b8ff',raty:'#7fd1c7',kr:'#f3d58c',nd:'#8f7aa8'};
 const PRE={
- m:{V:300000,type:'m',emis:'std',mixed:false,n:36,rate:8,down:10,rv:1,ns:6,rs:3.5,nl:48,rl:1.9,el:8,tr:20,cit:19,vat:23,simp:false},
- car:{V:180000,type:'car',emis:'std',mixed:true,n:36,rate:8.5,down:10,rv:1,ns:6,rs:3.5,nl:48,rl:1.9,el:6,tr:20,cit:19,vat:23,simp:false},
- ev:{V:240000,type:'car',emis:'ev',mixed:false,n:48,rate:8,down:10,rv:1,ns:6,rs:3.2,nl:48,rl:1.8,el:6,tr:20,cit:19,vat:23,simp:false}};
-const ids=['V','type','emis','mixed','n','rate','down','rv','ns','rs','nl','rl','el','tr','cit','vat','simp'];
+ m:{V:300000,type:'m',emis:'std',mixed:false,i75:false,n:36,rate:8,down:10,rv:1,kn:36,kr:7.5,nl:48,rl:1.9,el:8,tr:20,cit:19,vat:23,simp:false,ah:3,wacc:8,mv:12},
+ car:{V:180000,type:'car',emis:'std',mixed:true,i75:false,n:36,rate:8.5,down:10,rv:1,kn:36,kr:8,nl:48,rl:1.9,el:6,tr:20,cit:19,vat:23,simp:false,ah:3,wacc:8,mv:15},
+ ev:{V:240000,type:'car',emis:'ev',mixed:false,i75:false,n:48,rate:8,down:10,rv:1,kn:48,kr:7.5,nl:48,rl:1.8,el:6,tr:20,cit:19,vat:23,simp:false,ah:4,wacc:8,mv:18}};
+const ids=['V','type','emis','mixed','i75','n','rate','down','rv','kn','kr','nl','rl','el','tr','cit','vat','simp','ah','wacc','mv'];
 const $=id=>document.getElementById(id);
 const fmt=x=>(Math.round(x)||0).toLocaleString('pl-PL');
 const pct=x=>(x*100).toLocaleString('pl-PL',{maximumFractionDigits:1})+'%';
-let cur='lo',O=null,P=null;
+let cur='lo',O=null,P=null,HZ=null;
 function setForm(p){for(const k of ids){const e=$(k);if(e.type==='checkbox')e.checked=!!p[k];else e.value=p[k];}}
 function read(){const p={};for(const k of ids){const e=$(k);p[k]=e.type==='checkbox'?e.checked:(e.tagName==='SELECT'?e.value:Math.max(0,parseFloat(e.value)||0));}
- p.n=Math.min(120,Math.max(6,Math.round(p.n)));p.ns=Math.min(12,Math.max(1,Math.round(p.ns)));p.nl=Math.min(120,Math.max(13,Math.round(p.nl)));p.el=Math.max(2,Math.round(p.el));p.tr=Math.max(2.5,p.tr);p.V=Math.max(1000,p.V);return p;}
+ p.n=Math.min(120,Math.max(6,Math.round(p.n)));p.kn=Math.min(240,Math.max(6,Math.round(p.kn)));p.nl=Math.min(120,Math.max(13,Math.round(p.nl)));p.el=Math.max(2,Math.round(p.el));p.tr=Math.max(2.5,p.tr);p.V=Math.max(1000,p.V);return p;}
 function save(p){try{localStorage.setItem('lk-params',JSON.stringify(p))}catch(e){}}
 function load(){try{const s=JSON.parse(localStorage.getItem('lk-params'));if(s&&s.V)return {...PRE.m,...s}}catch(e){}return PRE.m;}
 
@@ -322,19 +362,20 @@ function draw(){
   const on=f.k===cur;g+=`<path class="ln" d="${d}" fill="none" stroke="${COL[f.k]}" stroke-width="${on?3.5:1.8}"${f.k==="raty"&&!on?` stroke-dasharray="6 5"`:""} opacity="${on?1:.75}"/>`;}
  const rc=O.R[cur],lp=rc.years.findIndex(o=>o.cumK>=rc.years[Y-1].cumK*0.5)+1;
  if(lp>0)g+=`<circle cx="${x(lp)}" cy="${y(rc.years[lp-1].cumK)}" r="5" fill="${COL[cur]}"/>`;
+ if(HZ){const xa=x(HZ.h/12);g+=`<line x1="${xa}" x2="${xa}" y1="${m.t}" y2="${m.t+ih}" stroke="#ff8fa3" stroke-dasharray="4 4"/><text x="${xa+(xa>W-120?-6:6)}" y="${m.t+14}" text-anchor="${xa>W-120?'end':'start'}">okres analizy</text>`;}
  s.innerHTML=g;
 }
 const ro=new ResizeObserver(draw);ro.observe($('fig'));
 
 function cls(k,r){
  const b=[];const lim=O.car&&O.L<Infinity;
- const tax={lf:'CIT: leasing finansowy (art. 17f)',lo:'CIT: leasing operacyjny (art. 17b)',raty:'CIT: własny środek trwały',nk:'CIT: najem (art. 17l)',nd:r.taxLO?'CIT: „leasing” w rozumieniu art. 17a–17b (szeroka definicja)':'CIT: najem (art. 17l)'}[k];
+ const tax={lf:'CIT: leasing finansowy (art. 17f)',lo:'CIT: leasing operacyjny (art. 17b)',raty:'CIT: własny środek trwały',kr:'CIT: własny środek trwały, odsetki KUP po zapłacie',nd:r.taxLO?'CIT: „leasing” w rozumieniu art. 17a–17b (szeroka definicja)':'CIT: najem (art. 17l)'}[k];
  b.push([tax,'']);
  b.push([r.cls.uor?'UoR: aktywo + zobowiązanie':'UoR: koszt okresu (poza bilansem)',r.cls.uor?'y':'w']);
- b.push([k==='raty'?'MSSF: MSR 16 (własność)':r.cls.ifrs?'MSSF 16: prawo do użytkowania':'MSSF 16: zwolnienie ≤12 m-cy',r.cls.ifrs?'y':'w']);
- b.push([{lf:'VAT: dostawa, całość na starcie',raty:'VAT: dostawa przy wydaniu',lo:'VAT: usługa, od każdej raty',nk:'VAT: usługa, od czynszu',nd:'VAT: usługa, od czynszu'}[k],'']);
+ b.push([k==='raty'?'MSSF: MSR 16 (własność)':k==='kr'?'MSSF: MSR 16 + MSSF 9 (kredyt)':r.cls.ifrs?'MSSF 16: prawo do użytkowania':'MSSF 16: zwolnienie ≤12 m-cy',r.cls.ifrs?'y':'w']);
+ b.push([{lf:'VAT: dostawa – od sumy rat (kapitał + odsetki) na starcie',raty:'VAT: dostawa od ceny; wyodrębnione odsetki – zw.',lo:'VAT: usługa, od każdej raty',kr:'VAT: dostawa od sprzedawcy, kredyt poza VAT (zw.)',nd:'VAT: usługa, od czynszu'}[k],'']);
  if(k==='lo'){const t=r.taxOK;b.push([t.term&&t.sum?`Warunki 17b spełnione (min. ${t.minN} m-cy)`:`Uwaga: warunki 17b niespełnione (min. ${t.minN} m-cy, suma opłat ≥ wartość)`,t.term&&t.sum?'y':'w']);}
- if(lim)b.push([`Limit auta ${fmt(O.L)} zł → ${pct(O.rc)} części kapitałowej/czynszu w KUP`,'w']);
+ if(lim)b.push([['lf','raty','kr'].includes(k)?`Limit auta ${fmt(O.L)} zł → amortyzacja w KUP do ${pct(Math.min(1,r.rl))}; odsetki bez limitu`:`Limit auta ${fmt(O.L)} zł → ${pct(O.rc)} części kapitałowej/czynszu w KUP`,'w']);
  return b.map(([t,c])=>`<span class="badge ${c}">${t}</span>`).join('');
 }
 function critTxt(k,r){
@@ -348,11 +389,18 @@ function ent(k){
  const s=r.sched,dt=y1.dt,dtl=dt>=0?['642 Aktywa z tyt. odroczonego podatku','870 Podatek dochodowy']:['870 Podatek dochodowy','840 Rezerwa z tyt. odroczonego podatku'];
  const pv=k==='lo'&&!r.cls.uor;
  if(k==='lf'||k==='raty'){const z=k==='lf'?'240 Zobowiązania z tyt. leasingu':'202 Rozrachunki z dostawcą (raty)',vV=V*vr;
-  E.push(['Przyjęcie przedmiotu (wartość netto + VAT nieodliczony)','010 Środki trwałe',z,r.B],['VAT naliczony od całej wartości','221 VAT naliczony',z,vV*d],
-  [k==='lf'?'Zapłata opłaty wstępnej i VAT z faktury':'Zapłata zaliczki i VAT',z,'130 Rachunek bankowy',r.down+vV],['Rata 1 – część kapitałowa',z,'130 Rachunek bankowy',s.cap[1]],['Rata 1 – odsetki (VAT zw.)','751 Koszty finansowe','130 Rachunek bankowy',s.int[1]],
+  E.push(['Przyjęcie przedmiotu (wartość netto + VAT nieodliczony)','010 Środki trwałe',z,r.B],[k==='lf'?'VAT naliczony od sumy opłat (kapitał + odsetki)':'VAT naliczony od ceny','221 VAT naliczony',z,vV*d],
+  [k==='lf'?'Zapłata opłaty wstępnej i VAT z faktury':'Zapłata zaliczki i VAT',z,'130 Rachunek bankowy',r.down+vV],['Rata 1 – część kapitałowa',z,'130 Rachunek bankowy',s.cap[1]],['Rata 1 – odsetki (VAT ujęty na fakturze początkowej)','751 Koszty finansowe','130 Rachunek bankowy',s.int[1]],
   ['Amortyzacja bilansowa – miesięcznie','400 Amortyzacja','071 Umorzenie ŚT',r.depB],['Podatek odroczony – koniec roku 1',dtl[0],dtl[1],Math.abs(dt)]);
-  if(k==='lf')F.push(['Zakup przedmiotu od dostawcy','300 Rozliczenie zakupu','202 Rozrachunki z dostawcami',V],['Wydanie korzystającemu – należność leasingowa','246 Należności z tyt. leasingu','300 Rozliczenie zakupu',V],['Faktura: VAT należny od całej wartości','246 Należności z tyt. leasingu','222 VAT należny',vV],['Wpływ opłaty wstępnej i VAT','130 Rachunek bankowy','246 Należności z tyt. leasingu',r.down+vV],['Rata 1 – kapitał','130 Rachunek bankowy','246 Należności z tyt. leasingu',s.cap[1]],['Rata 1 – odsetki','130 Rachunek bankowy','750 Przychody finansowe',s.int[1]]);
+  if(k==='lf')F.push(['Zakup przedmiotu od dostawcy','300 Rozliczenie zakupu','202 Rozrachunki z dostawcami',V],['Wydanie korzystającemu – należność leasingowa','246 Należności z tyt. leasingu','300 Rozliczenie zakupu',V],['Faktura: VAT należny od sumy opłat (kapitał + odsetki)','246 Należności z tyt. leasingu','222 VAT należny',vV],['Wpływ opłaty wstępnej i VAT','130 Rachunek bankowy','246 Należności z tyt. leasingu',r.down+vV],['Rata 1 – kapitał','130 Rachunek bankowy','246 Należności z tyt. leasingu',s.cap[1]],['Rata 1 – odsetki','130 Rachunek bankowy','750 Przychody finansowe',s.int[1]]);
   else F.push(['Sprzedaż – cena gotówkowa','200 Rozrachunki z odbiorcami','700 Przychody ze sprzedaży',V],['VAT należny przy wydaniu','200 Rozrachunki z odbiorcami','222 VAT należny',vV],['Wpływ zaliczki i VAT','130 Rachunek bankowy','200 Rozrachunki z odbiorcami',r.down+vV],['Rata 1 – kapitał','130 Rachunek bankowy','200 Rozrachunki z odbiorcami',s.cap[1]],['Rata 1 – odsetki','130 Rachunek bankowy','750 Przychody finansowe',s.int[1]]);
+ }
+ if(k==='kr'){const vV=V*vr;
+  E.push(['Przyjęcie przedmiotu (cena netto + VAT nieodliczony)','010 Środki trwałe','202 Rozrachunki z dostawcą',r.B],['VAT naliczony z faktury zakupu','221 VAT naliczony','202 Rozrachunki z dostawcą',vV*d],
+  ['Wypłata kredytu bezpośrednio do sprzedawcy','202 Rozrachunki z dostawcą','134 Kredyty bankowe',r.F],['Zapłata wkładu własnego i VAT ze środków własnych','202 Rozrachunki z dostawcą','130 Rachunek bankowy',r.down+vV],
+  ['Rata 1 – spłata kapitału','134 Kredyty bankowe','130 Rachunek bankowy',s.cap[1]],['Rata 1 – odsetki','751 Koszty finansowe','130 Rachunek bankowy',s.int[1]],
+  ['Amortyzacja bilansowa – miesięcznie','400 Amortyzacja','071 Umorzenie ŚT',r.depB],['Podatek odroczony – koniec roku 1',dtl[0],dtl[1],Math.abs(dt)]);
+  F.push(['Uruchomienie kredytu (przelew do sprzedawcy)','Należności kredytowe (MSSF 9, zamortyzowany koszt)','Rachunek nostro / środki banku',r.F],['Rata 1 – spłata kapitału','Rachunek klienta','Należności kredytowe',s.cap[1]],['Rata 1 – odsetki (efektywna stopa procentowa)','Rachunek klienta','Przychody odsetkowe',s.int[1]]);
  }
  if(k==='lo'){const ndf=x=>x*vr*(1-d);
   if(!pv)E.push(['Przyjęcie przedmiotu (PV opłat = wartość netto)','010 Środki trwałe','240 Zobowiązania z tyt. leasingu',V],['Faktura opłaty wstępnej – VAT naliczony','221 VAT naliczony','240 Zobowiązania z tyt. leasingu',r.down*vr*d],['Zapłata opłaty wstępnej','240 Zobowiązania z tyt. leasingu','130 Rachunek bankowy',r.down+r.down*vr*d],['Rata 1 – kapitał','240 Zobowiązania z tyt. leasingu','130 Rachunek bankowy',s.cap[1]],['Rata 1 – odsetki','751 Koszty finansowe','130 Rachunek bankowy',s.int[1]],['Rata 1 – VAT odliczany','221 VAT naliczony','130 Rachunek bankowy',s.pmt*vr*d],['Amortyzacja bilansowa – miesięcznie','400 Amortyzacja','071 Umorzenie ŚT',r.depB]);
@@ -361,7 +409,7 @@ function ent(k){
   E.push(['Podatek odroczony – koniec roku 1',dtl[0],dtl[1],Math.abs(dt)]);
   F.push(['Zakup przedmiotu – środek trwały finansującego (amortyzacja podatkowa)','010 Środki trwałe','202 Rozrachunki z dostawcami',V],['Faktura: rata 1 netto','200 Rozrachunki z odbiorcami','700 Przychody z leasingu',s.pmt],['VAT należny od raty','200 Rozrachunki z odbiorcami','222 VAT należny',s.pmt*vr],['Amortyzacja podatkowa – miesięcznie','400 Amortyzacja','071 Umorzenie ŚT',V*P.tr/1200]);
  }
- if(k==='nk'||k==='nd'){const a=r.rent,ndv=a*vr*(1-d);
+ if(k==='nd'){const a=r.rent,ndv=a*vr*(1-d);
   if(r.cls.uor){const ss=r.sched;E.push(['Przyjęcie przedmiotu (PV czynszów)','010 Środki trwałe','240 Zobowiązania z tyt. leasingu',r.PV],['Czynsz 1 – część kapitałowa','240 Zobowiązania z tyt. leasingu','130 Rachunek bankowy',ss.cap[1]],['Czynsz 1 – odsetki','751 Koszty finansowe','130 Rachunek bankowy',ss.int[1]],['VAT naliczony od czynszu','221 VAT naliczony','130 Rachunek bankowy',a*vr*d],['Amortyzacja – miesięcznie (przez okres umowy)','400 Amortyzacja','071 Umorzenie ŚT',r.depB]);}
   else E.push(['Czynsz za miesiąc 1 (netto + VAT nieodliczony)','402 Usługi obce','202 Rozrachunki z wynajmującym',a+ndv],['VAT naliczony od czynszu','221 VAT naliczony','202 Rozrachunki z wynajmującym',a*vr*d]);
   if(Math.abs(dt)>0.5)E.push(['Podatek odroczony – koniec roku 1',dtl[0],dtl[1],Math.abs(dt)]);
@@ -381,41 +429,62 @@ function detail(){
  <div class="scroll"><table><thead><tr><th>Okres</th><th class="n">Płatności netto</th><th class="n">VAT zapłacony</th><th class="n">VAT nieodliczony</th><th class="n">Koszt bilansowy (UoR)</th><th class="n">KUP</th><th class="n">NKUP trwałe</th><th class="n">Różnica przejściowa narast.</th><th class="n">Aktywo (+) / rezerwa (−) CIT</th><th class="n">Aktywo w bilansie</th><th class="n">Zobowiązanie</th></tr></thead><tbody>${yr}
  <tr class="hl"><td>Razem</td><td class="n">${fmt(r.tot.cash)}</td><td class="n">${fmt(r.years.reduce((a,o)=>a+o.vat,0))}</td><td class="n">${fmt(r.tot.vatN)}</td><td class="n">${fmt(r.tot.bil)}</td><td class="n">${fmt(r.tot.kup)}</td><td class="n">${fmt(r.tot.perm)}</td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
  <p class="note">Różnica przejściowa = narastający koszt bilansowy − narastające KUP przed limitami; po zakończeniu umowy i amortyzacji wygasa do zera. NKUP trwałe wynikają z limitów samochodowych i reguły 75%. Rok 1 obejmuje wydanie przedmiotu (miesiąc 0).</p>
- <div class="two"><div><h3>Księgowania – korzystający</h3>${tbl(E)}</div><div><h3>Księgowania – ${cur==='raty'?'sprzedawca':cur==='lo'||cur==='lf'?'finansujący':'wynajmujący'}</h3>${tbl(F)}${cur==='lo'?'<p class="note">Jeżeli finansujący kwalifikuje umowę w księgach jako leasing finansowy (art. 3 ust. 4 UoR, KSR 5), ujmuje należność leasingową (246) jak przy LF, a amortyzację prowadzi wyłącznie w ewidencji podatkowej – powstaje podatek odroczony po jego stronie.</p>':''}</div></div>`;
+ <div class="two"><div><h3>Księgowania – ${cur==="kr"?"kredytobiorca":"korzystający"}</h3>${tbl(E)}</div><div><h3>Księgowania – ${cur==='raty'?'sprzedawca':cur==='kr'?'bank':cur==='lo'||cur==='lf'?'finansujący':'wynajmujący'}</h3>${tbl(F)}${cur==='lo'?'<p class="note">Jeżeli finansujący kwalifikuje umowę w księgach jako leasing finansowy (art. 3 ust. 4 UoR, KSR 5), ujmuje należność leasingową (246) jak przy LF, a amortyzację prowadzi wyłącznie w ewidencji podatkowej – powstaje podatek odroczony po jego stronie.</p>':''}</div></div>`;
 }
 function summary(){
- const rows=FORMS.map(f=>{const r=O.R[f.k],t=r.tot;return `<tr><td><span class="sw" style="background:${COL[f.k]}"></span>${f.n}</td><td class="n">${fmt(t.cash)}</td><td class="n">${fmt(t.vatN)}</td><td class="n">${fmt(t.kup)}</td><td class="n">${fmt(t.perm)}</td><td class="n">${fmt(t.pvS)}</td><td class="n">${fmt(t.pvC)}</td><td>${r.cls.uor?'w bilansie':'koszt'}</td><td>${f.k==='raty'?'MSR 16':r.cls.ifrs?'w bilansie':'koszt'}</td></tr>`}).join('');
+ const rows=FORMS.map(f=>{const r=O.R[f.k],t=r.tot;return `<tr><td><span class="sw" style="background:${COL[f.k]}"></span>${f.n}</td><td class="n">${fmt(t.cash)}</td><td class="n">${fmt(t.vatN)}</td><td class="n">${fmt(t.kup)}</td><td class="n">${fmt(t.perm)}</td><td class="n">${fmt(t.pvS)}</td><td class="n">${fmt(t.pvC)}</td><td>${r.cls.uor?'w bilansie':'koszt'}</td><td>${f.k==='raty'||f.k==='kr'?'MSR 16':r.cls.ifrs?'w bilansie':'koszt'}</td></tr>`}).join('');
  $('sum').innerHTML=`<thead><tr><th>Forma</th><th class="n">Płatności netto</th><th class="n">VAT nieodl.</th><th class="n">KUP łącznie</th><th class="n">NKUP trwałe</th><th class="n">PV tarczy</th><th class="n">Koszt po podatku (PV)</th><th>UoR</th><th>MSSF</th></tr></thead><tbody>${rows}</tbody>`;
- const R=O.R,best=[...FORMS].filter(f=>f.k!=='nk'&&f.k!=='nd').sort((a,b)=>R[b.k].tot.pvS-R[a.k].tot.pvS);
+ const R=O.R,best=[...FORMS].filter(f=>f.k!=='nd').sort((a,b)=>R[b.k].tot.pvS-R[a.k].tot.pvS);
  const a=R[best[0].k],b=R[best[best.length-1].k],h=R.lo.years.findIndex(o=>o.cumK>=R.lo.tot.kup*0.5)+1,hf=R.lf.years.findIndex(o=>o.cumK>=R.lf.tot.kup*0.5)+1;
  $('finding').textContent=`${best[0].n} daje najwyższą wartość bieżącą tarczy podatkowej: ${fmt(a.tot.pvS)} zł wobec ${fmt(b.tot.pvS)} zł (${best[best.length-1].n.toLowerCase()}).`;
  $('subfind').textContent=`Połowę KUP leasing operacyjny rozlicza do końca roku ${h}, leasing finansowy – do końca roku ${hf}. Księgowo obie umowy ${R.lo.cls.uor?'trafiają do bilansu korzystającego':'różnią się – LO pozostaje poza bilansem'+(P.simp?' dzięki uproszczeniu':' (nie spełnia warunków art. 3 ust. 4 UoR)')}.`+(O.car&&O.L<Infinity?` Limit ${fmt(O.L)} zł trwale wyłącza z KUP ${fmt(R.lo.limPerm)} zł w LO i ${fmt(R.lf.tot.perm)} zł w LF.`:'');
  $('legend').innerHTML=FORMS.map(f=>`<span><i style="background:${COL[f.k]}"></i>${f.s}</span>`).join('')+'<span>– skumulowane KUP, zł</span>';
 }
+
+function horiz(){
+ const h=HZ,F=FORMS,best=[...F].sort((a,b)=>h[a.k].net-h[b.k].net),y=h.h/12;
+ const row=(lab,fn,cls='')=>`<tr class="${cls}"><td>${lab}</td>${F.map(f=>`<td class="n${cls==='lead2'&&f.k===best[0].k?' win':''}">${fn(h[f.k],f)}</td>`).join('')}</tr>`;
+ $('htab').innerHTML=`<thead><tr><th>Po ${y} ${y===1?'roku':'latach'} (PV na dziś, zł)</th>${F.map(f=>`<th class="n"><span class="sw" style="background:${COL[f.k]}"></span>${f.s}</th>`).join('')}</tr></thead><tbody>
+ ${row('KUP w okresie (nominalnie)',x=>fmt(x.kup))}
+ ${row('Wydatki netto + VAT nieodliczony',x=>fmt(x.pvCash))}
+ ${row('− tarcza podatkowa w okresie',x=>fmt(x.pvShield))}
+ ${row('+ pozostałe raty najmu po podatku',x=>x.rest?fmt(x.rest):'–')}
+ ${row('Wartość rynkowa przedmiotu na koniec',x=>x.MV?fmt(x.MV):'–')}
+ ${row('− dług do spłaty na koniec',x=>x.MV?fmt(x.debt):'–')}
+ ${row('KUP przy sprzedaży (wartość nieumorzona)',x=>x.MV?fmt(x.kupExit):'–')}
+ ${row('− CIT od sprzedaży',x=>x.MV?fmt(x.exitTax):'–')}
+ ${row('Koszt netto w okresie',x=>fmt(x.net),'lead2')}
+ ${row('Ranking',x=>best.findIndex(b=>b.k===x.k)+1)}</tbody>`;
+ const lo=h.lo,lf=h.lf;
+ $('hfind').textContent=`W horyzoncie ${y} ${y===1?'roku':'lat'} najtańszy jest ${best[0].n.toLowerCase()} (${fmt(h[best[0].k].net)} zł). Leasing operacyjny daje w tym okresie ${lo.kup>=lf.kup?'o '+fmt(lo.kup-lf.kup)+' zł wyższe':'o '+fmt(lf.kup-lo.kup)+' zł niższe'} KUP niż finansowy, a przy sprzedaży płaci ${lo.exitTax>=lf.exitTax?'o '+fmt(lo.exitTax-lf.exitTax)+' zł wyższy':'o '+fmt(lf.exitTax-lo.exitTax)+' zł niższy'} CIT; per saldo ${lo.net<=lf.net?'LO jest tańszy o '+fmt(lf.net-lo.net):'LF jest tańszy o '+fmt(lo.net-lf.net)} zł.`;
+ const Y=O.H,cr=(()=>{for(let j=0;j<Y;j++){if(O.R.lf.years[j].cumK>O.R.lo.years[j].cumK)return j+1;}return 0})();
+ $('ytab').innerHTML=`<thead><tr><th>Forma</th>${O.R.lf.years.map(o=>`<th class="n">Rok ${o.y}</th>`).join('')}</tr></thead><tbody>${F.map(f=>`<tr><td><span class="sw" style="background:${COL[f.k]}"></span>${f.s}</td>${O.R[f.k].years.map(o=>`<td class="n">${fmt(o.kup)}<br><span class="note">Σ ${fmt(o.cumK)}</span></td>`).join('')}</tr>`).join('')}</tbody>`+
+ `<caption class="note" style="caption-side:bottom;text-align:left;padding-top:6px">${cr?`Skumulowane KUP leasingu finansowego przewyższają operacyjny dopiero w roku ${cr}.`:'Skumulowane KUP leasingu operacyjnego są wyższe w całym horyzoncie.'}</caption>`;
+}
 function tabs(){$('tabs').innerHTML=FORMS.map(f=>`<button role="tab" aria-selected="${f.k===cur}" aria-pressed="${f.k===cur}" data-k="${f.k}">${f.n}</button>`).join('');}
-function run(){P=read();save(P);$('emis').disabled=$('mixed').disabled=P.type!=='car';O=compute(P);summary();tabs();detail();draw();}
-$('f').addEventListener('input',run);
+function run(){P=read();save(P);$('emis').disabled=$('mixed').disabled=P.type!=='car';$('i75').disabled=!(P.type==='car'&&P.mixed);O=compute(P);if(P.ah>O.H){P.ah=O.H;$('ah').value=O.H;}$('ah').max=O.H;HZ=horizon(O,P);summary();horiz();tabs();detail();draw();}
+$('f').addEventListener('input',run);$('fh').addEventListener('input',run);
 $('tabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;cur=b.dataset.k;tabs();detail();draw();});
 document.querySelector('.presets').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('.presets button').forEach(x=>x.classList.toggle('on',x===b));setForm(PRE[b.dataset.pre]);run();});
 
 // ---- matrix ----
 const MX=[
-['Podstawa w KC','art. 709¹–709¹⁸ (umowa nazwana; KC nie dzieli leasingu na finansowy i operacyjny)','art. 709¹–709¹⁸; „operacyjny” to kategoria podatkowa','art. 535 i n., sprzedaż na raty art. 583–588, zastrzeżenie własności art. 589–591','art. 659–692 (najem); dzierżawa art. 693–709','art. 659–692; najem nieruchomości > 1 roku wymaga formy pisemnej, inaczej czas nieoznaczony (art. 660)'],
-['Forma umowy','pisemna pod rygorem nieważności (art. 709²)','pisemna pod rygorem nieważności (art. 709²)','dowolna; z konsumentem – wymogi ustawy o kredycie konsumenckim','dowolna (ruchomości)','dowolna (ruchomości), praktycznie pisemna'],
-['Własność w trakcie','finansujący','finansujący','kupujący od wydania; przy zastrzeżeniu – sprzedawca do zapłaty ceny','wynajmujący','wynajmujący'],
-['Ryzyko utraty / wady','ryzyko przypadkowej utraty na korzystającym (art. 709¹²); za wady odpowiada zbywca, finansujący przekazuje uprawnienia','jak w LF','ryzyko przechodzi z wydaniem (art. 548); rękojmia sprzedawcy (art. 556 i n.)','wynajmujący utrzymuje rzecz w stanie przydatnym (art. 662), odpowiada za wady (art. 664)','jak najem; często pakiet serwisowy w czynszu'],
-['Koniec umowy','przeniesienie własności / wykup','zwrot lub wykup (opcja)','własność bez dodatkowej czynności','zwrot rzeczy','zwrot rzeczy'],
-['VAT','dostawa towarów: VAT od całej wartości przy wydaniu (art. 7 ust. 1 pkt 2, ust. 9); odsetki – w praktyce zwolnione','usługa: VAT od każdej opłaty (art. 8 ust. 1, art. 19a ust. 5 pkt 4)','dostawa: VAT od ceny przy wydaniu','usługa: VAT od czynszu','usługa: VAT od czynszu'],
-['PCC','nie (czynność objęta VAT)','nie','2% od sprzedaży ruchomości, gdy sprzedawca nie działa jako podatnik VAT (np. osoba prywatna)','nie podlega','nie podlega'],
-['Kto amortyzuje podatkowo','korzystający (art. 17f)','finansujący (art. 17b)','kupujący (właściciel)','wynajmujący','wynajmujący (gdy umowa spełnia 17b – formalnie „leasing” podatkowy)'],
-['KUP korzystającego','amortyzacja + odsetki','całe opłaty w podstawowym okresie, w tym opłata wstępna; po wykupie amortyzacja','amortyzacja + odsetki zapłacone (art. 16 ust. 1 pkt 11)','czynsz','czynsz'],
-['Samochód osobowy 2026','amortyzacja do limitu 100/150/225 tys. zł; odsetki bez limitu','limit proporcjonalny tylko do części kapitałowej (art. 16 ust. 1 pkt 49a, ust. 5c); 75% przy użytku mieszanym','jak LF','limit proporcjonalny do całego czynszu; 75% przy użytku mieszanym','jak najem krótki'],
-['Bilans UoR – korzystający','aktywo + zobowiązanie (art. 3 ust. 4)','zwykle też leasing finansowy w księgach (wykup poniżej rynku, PV opłat > 90%) – chyba że art. 3 ust. 6','aktywo + zobowiązanie wobec sprzedawcy','koszt okresu','koszt, chyba że spełnia art. 3 ust. 4 (okres ≥ ¾ użyteczności, PV > 90%)'],
-['MSSF – korzystający','MSSF 16: prawo do użytkowania + zobowiązanie','MSSF 16: jak LF; opcja wystarczająco pewna → amortyzacja przez okres użyteczności','MSR 16; komponent finansowania wyodrębniony','MSSF 16: zwolnienie ≤ 12 m-cy (wybór dla klasy aktywów)','MSSF 16: prawo do użytkowania + zobowiązanie'],
-['Finansujący / zbywca – bilans','należność leasingowa, przychód odsetkowy','UoR/MSSF 16: zwykle należność (LF), mimo amortyzacji podatkowej → podatek odroczony','przychód ze sprzedaży + przychód finansowy rozłożony w czasie','środek trwały + przychód z najmu','jak najem, chyba że kwalifikacja finansowa u wynajmującego'],
-['Podatek odroczony korzystającego','różne stawki amortyzacji bilansowej i podatkowej','największe różnice: w księgach amortyzacja + odsetki, w podatkach raty','jak LF','brak','brak lub (przy kwalifikacji bilansowej) różnice jak w LO'],
-['Konsument','ustawa o kredycie konsumenckim, gdy umowa przewiduje obowiązek nabycia; CCD2 rozszerzy zakres','jak LF','kredyt konsumencki (sprzedaż ratalna)','co do zasady poza ustawą','CCD2: objęcie najmu z obowiązkiem lub opcją nabycia – po uchwaleniu nowej ustawy'],
-['Upadłość i restrukturyzacja','klauzule rozwiązania na wypadek upadłości nieważne (art. 83 PU); wypowiedzenie po otwarciu restrukturyzacji wymaga zgody nadzorcy (art. 256 PR)','jak LF','zastrzeżenie własności skuteczne wobec wierzycieli przy dacie pewnej (art. 590 KC)','art. 256 PR dotyczy także najmu','jak najem krótki']];
+['Podstawa w KC','art. 709¹–709¹⁸ (umowa nazwana; KC nie dzieli leasingu na finansowy i operacyjny)','art. 709¹–709¹⁸; „operacyjny” to kategoria podatkowa','art. 535 i n., sprzedaż na raty art. 583–588, zastrzeżenie własności art. 589–591','umowa kredytu: Prawo bankowe art. 69–70; umowa sprzedaży z dostawcą (KC art. 535 i n.); pożyczka KC art. 720–724 przy finansowaniu pozabankowym','art. 659–692; najem nieruchomości > 1 roku wymaga formy pisemnej, inaczej czas nieoznaczony (art. 660)'],
+['Forma umowy','pisemna pod rygorem nieważności (art. 709²)','pisemna pod rygorem nieważności (art. 709²)','dowolna; z konsumentem – wymogi ustawy o kredycie konsumenckim','kredyt – forma pisemna (art. 69 ust. 2 Prawa bankowego); zabezpieczenia: przewłaszczenie, zastaw rejestrowy, weksel','dowolna (ruchomości), praktycznie pisemna'],
+['Własność w trakcie','finansujący','finansujący','kupujący od wydania; przy zastrzeżeniu – sprzedawca do zapłaty ceny','kupujący od wydania; bank ma zabezpieczenie (przewłaszczenie lub zastaw)','wynajmujący'],
+['Ryzyko utraty / wady','ryzyko przypadkowej utraty na korzystającym (art. 709¹²); za wady odpowiada zbywca, finansujący przekazuje uprawnienia','jak w LF','ryzyko przechodzi z wydaniem (art. 548); rękojmia sprzedawcy (art. 556 i n.)','kupujący (art. 548); rękojmia sprzedawcy; bank nie odpowiada za rzecz','jak najem; często pakiet serwisowy w czynszu'],
+['Koniec umowy','przeniesienie własności / wykup','zwrot lub wykup (opcja)','własność bez dodatkowej czynności','spłata kredytu, zwolnienie zabezpieczeń','zwrot rzeczy'],
+['VAT','dostawa towarów (art. 7 ust. 1 pkt 2, ust. 9): VAT od sumy opłat – kapitał i odsetki (art. 29a) – na fakturze przy wydaniu; przy użytku mieszanym nieodliczony VAT od odsetek podwyższa wartość początkową','usługa: VAT od każdej opłaty (art. 8 ust. 1, art. 19a ust. 5 pkt 4); łączny VAT jak w LF, ale rozłożony w czasie','dostawa: VAT od ceny przy wydaniu; odsetki za wyodrębniony kredyt kupiecki – zw. (art. 43 ust. 1 pkt 38), w innym razie VAT od całej ceny ratalnej','dostawa od sprzedawcy: VAT od ceny przy wydaniu; odsetki i prowizja kredytu – usługa zwolniona (art. 43 ust. 1 pkt 38)','usługa: VAT od czynszu'],
+['PCC','nie (czynność objęta VAT)','nie','2% od sprzedaży ruchomości, gdy sprzedawca nie działa jako podatnik VAT (np. osoba prywatna)','umowa kredytu bankowego nie podlega PCC; pożyczka pozabankowa – PCC, chyba że objęta VAT/zwolniona','nie podlega'],
+['Kto amortyzuje podatkowo','korzystający (art. 17f)','finansujący (art. 17b)','kupujący (właściciel)','kredytobiorca (właściciel)','wynajmujący (gdy umowa spełnia 17b – formalnie „leasing” podatkowy)'],
+['KUP korzystającego','amortyzacja + odsetki','całe opłaty w podstawowym okresie, w tym opłata wstępna; po wykupie amortyzacja','amortyzacja + odsetki zapłacone (art. 16 ust. 1 pkt 11)','amortyzacja + odsetki zapłacone; prowizja bankowa – KUP (rozliczana w czasie lub jednorazowo wg praktyki)','czynsz'],
+['Samochód osobowy 2026','amortyzacja do limitu 100/150/225 tys. zł (wartość z VAT nieodliczonym od całej faktury); odsetki bez limitu wartości, przy użytku mieszanym 100% albo 75% – kwestia sporna','limit proporcjonalny tylko do części kapitałowej (art. 16 ust. 1 pkt 49a, ust. 5c); 75% przy użytku mieszanym','jak LF','amortyzacja do limitu 100/150/225 tys. zł; odsetki od kredytu bez limitu','limit proporcjonalny do całego czynszu; 75% przy użytku mieszanym'],
+['Bilans UoR – korzystający','aktywo + zobowiązanie (art. 3 ust. 4)','zwykle też leasing finansowy w księgach (wykup poniżej rynku, PV opłat > 90%) – chyba że art. 3 ust. 6','aktywo + zobowiązanie wobec sprzedawcy','środek trwały + zobowiązanie kredytowe; prowizja w efektywnej stopie (jednostki stosujące zamortyzowany koszt)','koszt, chyba że spełnia art. 3 ust. 4 (okres ≥ ¾ użyteczności, PV > 90%)'],
+['MSSF – korzystający','MSSF 16: prawo do użytkowania + zobowiązanie','MSSF 16: jak LF; opcja wystarczająco pewna → amortyzacja przez okres użyteczności','MSR 16; komponent finansowania wyodrębniony','MSR 16 (aktywo) + MSSF 9 (zobowiązanie w zamortyzowanym koszcie, EIR)','MSSF 16: prawo do użytkowania + zobowiązanie'],
+['Finansujący / zbywca – bilans','należność leasingowa, przychód odsetkowy','UoR/MSSF 16: zwykle należność (LF), mimo amortyzacji podatkowej → podatek odroczony','przychód ze sprzedaży + przychód finansowy rozłożony w czasie','bank: należność kredytowa wg MSSF 9 (EIR, odpisy ECL); sprzedawca – przychód ze sprzedaży jednorazowo','jak najem, chyba że kwalifikacja finansowa u wynajmującego'],
+['Podatek odroczony korzystającego','różne stawki amortyzacji bilansowej i podatkowej','największe różnice: w księgach amortyzacja + odsetki, w podatkach raty','jak LF','jak LF – różne stawki amortyzacji bilansowej i podatkowej','brak lub (przy kwalifikacji bilansowej) różnice jak w LO'],
+['Konsument','ustawa o kredycie konsumenckim, gdy umowa przewiduje obowiązek nabycia; CCD2 rozszerzy zakres','jak LF','kredyt konsumencki (sprzedaż ratalna)','kredyt konsumencki (ustawa z 2011 r.), kredyt powyżej limitu kwotowego – Prawo bankowe','CCD2: objęcie najmu z obowiązkiem lub opcją nabycia – po uchwaleniu nowej ustawy'],
+['Upadłość i restrukturyzacja','klauzule rozwiązania na wypadek upadłości nieważne (art. 83 PU); wypowiedzenie po otwarciu restrukturyzacji wymaga zgody nadzorcy (art. 256 PR)','jak LF','zastrzeżenie własności skuteczne wobec wierzycieli przy dacie pewnej (art. 590 KC)','przy przewłaszczeniu lub zastawie bank ma prawo do odrębnego zaspokojenia z przedmiotu','art. 256 PR dotyczy także najmu']];
 $('mx').innerHTML=`<thead><tr><th>Kryterium</th>${FORMS.map(f=>`<th><span class="sw" style="background:${COL[f.k]}"></span>${f.n}</th>`).join('')}</tr></thead><tbody>${MX.map(r=>`<tr>${r.map((c,j)=>j?`<td>${c}</td>`:`<th scope="row">${c}</th>`).join('')}</tr>`).join('')}</tbody>`;
 
 // ---- law ----
@@ -428,6 +497,7 @@ const LAW=[
 ['art. 709¹⁵–709¹⁸','wypowiedzenie przy zwłoce z zapłatą, zwrot rzeczy po zakończeniu, odpowiednie stosowanie przepisów'],
 ['art. 535–602','sprzedaż; raty art. 583–588 (odstąpienie, natychmiastowa wymagalność); zastrzeżenie własności art. 589–591'],
 ['art. 659–709','najem (659–692) i dzierżawa (693–709)'],
+['art. 720–724','pożyczka – finansowanie pozabankowe (forma dokumentowa powyżej 1000 zł)'],
 ['część ogólna zobowiązań','odsetki (art. 359, 481), przelew wierzytelności (art. 509 i n.), przedawnienie (art. 118), odpowiedzialność kontraktowa (art. 471), klauzule abuzywne (art. 385¹)']]],
 ['Prawo handlowe i obrót gospodarczy',[
 ['KSH','reprezentacja spółek, umowy z członkami zarządu (art. 210, 379), zgody organów na czynności (art. 17, 228, 393)'],
@@ -447,7 +517,7 @@ const LAW=[
 ['VAT art. 7 ust. 1 pkt 2, ust. 9','leasing z przeniesieniem własności i sprzedaż ratalna jako dostawa towarów'],
 ['VAT art. 8 ust. 1','leasing operacyjny i najem jako świadczenie usług'],
 ['VAT art. 19a, 29a','obowiązek podatkowy (przy najmie i leasingu – termin płatności), podstawa opodatkowania'],
-['VAT art. 43 ust. 1 pkt 38','zwolnienie usług kredytowych – odsetki w leasingu finansowym'],
+['VAT art. 43 ust. 1 pkt 38','zwolnienie usług kredytowych – odsetki od kredytu bankowego i wyodrębnionego kredytu kupieckiego; nie dotyczy odsetek w leasingu finansowym, które wchodzą do podstawy opodatkowania dostawy'],
 ['VAT art. 86, 86a, 90','odliczenie, ograniczenie do 50% dla samochodów osobowych, proporcja'],
 ['Ustawa o PCC','sprzedaż i pożyczki opodatkowane, gdy czynność nie jest objęta VAT (wyłączenie art. 2 pkt 4); cesje i umowy towarzyszące'],
 ['KSeF','obowiązkowe e-faktury od 2026 r. – faktury leasingowe i ratalne w KSeF']]],
@@ -458,9 +528,10 @@ const LAW=[
 ['KSR nr 5 „Leasing, najem i dzierżawa”','klasyfikacja, ujęcie u korzystającego i finansującego, leasing zwrotny, ujawnienia; aktualizacja ogłoszona w Dz. Urz. MF z 2018 r. poz. 77'],
 ['KSR nr 2 „Podatek dochodowy”','podatek odroczony z różnic między ujęciem bilansowym a podatkowym leasingu'],
 ['MSSF 16 „Leasing”','model prawa do użytkowania, zwolnienia, modyfikacje, leasing zwrotny, ujęcie u finansującego'],
-['MSR 16, MSSF 15','sprzedaż na raty u kupującego (MSR 16) i sprzedającego (MSSF 15 – istotny komponent finansowania)']]],
+['MSR 16, MSSF 15','sprzedaż na raty u kupującego (MSR 16) i sprzedającego (MSSF 15 – istotny komponent finansowania)'],
+['MSSF 9','zobowiązanie kredytowe w zamortyzowanym koszcie (efektywna stopa procentowa, prowizje), u banku – odpisy ECL']]],
 ['Regulacje rynku i nadzór',[
-['Prawo bankowe','spółki leasingowe w grupach bankowych: tajemnica bankowa, outsourcing, wymogi konsolidowane'],
+['Prawo bankowe','umowa kredytu (art. 69), zdolność kredytowa (art. 70), tajemnica bankowa; spółki leasingowe w grupach bankowych – wymogi konsolidowane'],
 ['Ustawa AML (2018)','identyfikacja klienta i beneficjenta rzeczywistego, monitorowanie transakcji'],
 ['Ustawa o kredycie konsumenckim (2011)','leasing konsumencki objęty, gdy umowa przewiduje obowiązek nabycia; projekt nowej ustawy (CCD2) w toku'],
 ['Ustawa o ochronie konkurencji i konsumentów','praktyki naruszające zbiorowe interesy konsumentów, klauzule niedozwolone'],
@@ -476,11 +547,11 @@ const UPD=[
 ['Limity samochodowe 2026','Lista źródeł wymienia 150 tys. zł i 225 tys. zł. Od 1.01.2026 obowiązują trzy progi: 225 tys. zł (EV, wodór), 150 tys. zł (emisja poniżej 50 g CO₂/km), 100 tys. zł (pozostałe). Według MF dotyczą także trwających leasingów i najmu, chyba że auto było w ewidencji ŚT przed 2026 r.'],
 ['Numeracja rozdziału 4a CIT','Art. 17g nie dotyczy amortyzacji u korzystającego. Leasing finansowy to art. 17f, art. 17g i 17h regulują przeniesienie własności, a art. 17c i 17d – przeniesienie własności po leasingu operacyjnym. Grunty to art. 17i, nie 17d.'],
 ['PIT','Rozdział 4a ustawy o PIT zaczyna się od art. 23a; poszczególne przepisy są odpowiednikami art. 17a–17l CIT. Teksty jednolite: CIT Dz.U. 2026 poz. 554, PIT Dz.U. 2026 poz. 592.'],
-['VAT','Lista pomija art. 7 ust. 9 oraz zwolnienie odsetek z art. 43 ust. 1 pkt 38. Leasing operacyjny to usługa z art. 8 ust. 1, a obowiązek podatkowy przy racie powstaje z upływem terminu płatności (art. 19a ust. 5 pkt 4). Od 2026 r. faktury wystawia się w KSeF.'],
+['VAT','Lista pomija art. 7 ust. 9 i art. 29a: w leasingu finansowym podstawą jest suma opłat (kapitał i odsetki), więc VAT – i przy aucie VAT nieodliczony – jest wyższy niż przy zakupie za gotówkę lub na kredyt. Leasing operacyjny to usługa z art. 8 ust. 1, a obowiązek podatkowy przy racie powstaje z upływem terminu płatności (art. 19a ust. 5 pkt 4). Od 2026 r. faktury wystawia się w KSeF.'],
 ['UoR','Do art. 3 ust. 4–5 należy dodać art. 3 ust. 6 – uproszczenie, które pozwala mniejszym jednostkom ująć leasing w księgach według zasad podatkowych. To ono decyduje, czy leasing operacyjny trafi do bilansu korzystającego.'],
 ['Kredyt konsumencki – CCD2','Dyrektywa 2023/2225 ma być stosowana od 20.11.2026. Polska nie uchwaliła jeszcze nowej ustawy, więc obowiązuje ustawa z 2011 r., która obejmuje leasing tylko przy obowiązku nabycia. Projekt rozszerza definicję na leasing i najem z opcją nabycia.'],
 ['Prawo handlowe','Lista nie obejmuje prawa handlowego, choć o to prosiłeś. Dodano: KSH, ustawę o przeciwdziałaniu nadmiernym opóźnieniom, art. 83 Prawa upadłościowego, art. 256 Prawa restrukturyzacyjnego i typowe zabezpieczenia.'],
-['Sprzedaż na raty i najem','Lista koncentruje się na leasingu. Dodano: KC art. 583–591 i 659–709, PCC przy sprzedaży poza VAT, MSR 16 i MSSF 15 oraz zwolnienie krótkoterminowe w MSSF 16.']];
+['Sprzedaż na raty, kredyt i najem','Lista koncentruje się na leasingu. Dodano: KC art. 583–591, 659–709 i 720–724, Prawo bankowe art. 69–70, PCC przy sprzedaży i pożyczce poza VAT, MSR 16, MSSF 9 i MSSF 15.']];
 $('upd').innerHTML=UPD.map(([h,t])=>`<div class="card fix"><h3>${h}</h3><p>${t}</p></div>`).join('');
 
 setForm(load());
