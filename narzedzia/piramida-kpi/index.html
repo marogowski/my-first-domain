@@ -1,1 +1,223 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Piramida KPI leasingowych – 10 spółek</title>
+<meta name="description" content="30 KPI spółki leasingowej – sprzedaż, obsługa umowy, finanse i operacje – z definicjami, zależnościami i wskazaniem, które z dziesięciu największych leasingodawców w Polsce je raportują.">
+<style>
+:root{--fg:#1a1a1a;--mu:#5f6368;--bg:#fff;--panel:#f7f7f5;--ln:#e3e3e0;--ac:#2563eb;
+--fin:#e9e0f7;--fin-s:#7c5cc4;--sal:#dde9fb;--sal-s:#3b73d4;--ops:#dcf1e1;--ops-s:#2f8a4a;--op:#fbe5d6;--op-s:#c46a2b;--warn:#b45309}
+@media (prefers-color-scheme:dark){:root{--fg:#ececec;--mu:#a0a4ab;--bg:#161616;--panel:#202020;--ln:#333;--ac:#60a5fa;
+--fin:#352a4d;--fin-s:#a78bfa;--sal:#1f3352;--sal-s:#6ea3f5;--ops:#1f3b28;--ops-s:#5cc27c;--op:#43301f;--op-s:#f0a36a}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--fg);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+main{max-width:1240px;margin:0 auto;padding:24px 20px 56px}
+h1{font:400 32px/1.2 Georgia,"Times New Roman",serif;margin:0 0 6px}
+h2{font-size:19px;font-weight:600;margin:40px 0 10px}
+h3{font-size:15px;font-weight:600;margin:22px 0 6px}
+.meta{color:var(--mu);font-size:13px;margin:0 0 18px}
+.lead{font-size:18px;max-width:62em;margin:0 0 10px}
+.note{color:var(--mu);font-size:13px;max-width:62em}
+a{color:inherit}
+.controls{display:flex;flex-wrap:wrap;gap:12px;align-items:center;font-size:13px;color:var(--mu);margin:16px 0 8px}
+select{font:inherit;font-size:13px;padding:6px 10px;border:1px solid var(--ln);border-radius:8px;background:var(--panel);color:var(--fg)}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--mu);align-items:center}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-1px;border:1px solid}
+.legend svg{vertical-align:middle;margin-right:4px}
+.wrap{overflow-x:auto;border:1px solid var(--ln);border-radius:10px;background:var(--bg)}
+#pyr{display:block;min-width:1180px;width:100%;height:auto}
+#pyr .box rect{stroke-width:1.2;cursor:pointer}
+#pyr .box text{font-size:19px;fill:var(--fg);pointer-events:none}
+#pyr .box .t{font-weight:600}
+#pyr .box .c{fill:var(--mu);font-size:17px}
+#pyr .box.dim{opacity:.28}
+#pyr .box.sel rect{stroke-width:3}
+#pyr .box.rep rect{stroke-width:3}
+#pyr .edge path{fill:none;stroke:var(--mu);stroke-width:1.4}
+#pyr .edge.d path{stroke-dasharray:6 5}
+#pyr .edge.hi path{stroke:var(--ac);stroke-width:2.6}
+#pyr .edge.lo{opacity:.15}
+#pyr .elab{font-size:17px;fill:var(--mu)}
+.detail{margin-top:12px;background:var(--panel);border:1px solid var(--ln);border-radius:10px;padding:14px 16px;min-height:64px}
+.detail h3{margin:0 0 6px;font-size:17px}
+.detail dl{display:grid;grid-template-columns:minmax(120px,max-content) 1fr;gap:4px 16px;margin:0;font-size:14px}
+.detail dt{color:var(--mu)}
+.detail dd{margin:0}
+.chip{display:inline-block;padding:1px 8px;border-radius:999px;font-size:12px;margin:2px 4px 2px 0;border:1px solid var(--ln)}
+.chip.f{background:var(--panel);font-weight:600}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--ln);text-align:left;vertical-align:top}
+th{color:var(--mu);font-weight:600}
+.mx td,.mx th{text-align:center;white-space:nowrap}
+.mx td:first-child,.mx th:first-child{text-align:left;position:sticky;left:0;background:var(--bg)}
+.mx td.f{font-weight:700}
+.mx td.p{color:var(--mu)}
+.mx td.n{color:var(--ln)}
+.mx tr.cur td{background:var(--panel)}
+.tag{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px;border:1px solid}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.tabs button{font:inherit;font-size:13px;padding:6px 12px;border:1px solid var(--ln);border-radius:999px;background:var(--bg);color:var(--fg);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--fg);color:var(--bg)}
+footer{margin-top:44px;color:var(--mu);font-size:13px;border-top:1px solid var(--ln);padding-top:12px}
+</style>
+</head>
+<body>
+<main>
+<h1>Piramida KPI leasingowych</h1>
+<p class="meta">30 KPI · 10 spółek: PKO Leasing, EFL, Erste Leasing, mLeasing, ING Lease, Pekao Leasing, Millennium Leasing, BNP Paribas Leasing Services, Alior Leasing, Volkswagen FS Polska · stan na 8.12.2026</p>
+<p class="lead">ROE rozkłada się na ROA i dźwignię, ROA na marżę, dochody pozaodsetkowe, C/I i koszt ryzyka, a te na KPI sprzedaży, obsługi umowy i operacji. Wszystkie spółki raportują wolumen sprzedaży i zatrudnienie. ROE, C/I i koszt ryzyka podaje mniej więcej połowa z nich, a KPI procesowych obsługi umowy nie ujawnia żadna.</p>
+<p class="note">Kliknij KPI, aby zobaczyć definicję, zależności i wartości raportowane przez spółki. Wybór spółki podświetla KPI, które ona ujawnia.</p>
 
+<section id="piramida">
+<h2>Piramida zależności</h2>
+<div class="controls">
+  <label for="co">Spółka</label>
+  <select id="co"><option value="">wszystkie</option></select>
+  <div class="legend" id="legend"></div>
+</div>
+<div class="wrap"><svg id="pyr" role="img" aria-label="Piramida 30 KPI leasingowych z zależnościami"></svg></div>
+<div class="detail" id="detail" aria-live="polite"><span class="note">Wybierz KPI na piramidzie.</span></div>
+</section>
+
+<section id="lista">
+<h2>Lista KPI z definicjami i zależnościami</h2>
+<div class="tabs" id="tabs"></div>
+<div class="wrap"><table id="list"><thead><tr><th>#</th><th>KPI</th><th>Definicja / wzór</th><th>Zależy od</th><th>Wpływa na</th></tr></thead><tbody></tbody></table></div>
+<p class="note">Śr. = średnia z początku i końca roku; A = średnie aktywa; N = średnie należności leasingowe i z pożyczek.</p>
+</section>
+
+<section id="macierz">
+<h2>Które spółki raportują KPI</h2>
+<p class="note">● – spółka podaje wartość KPI w sprawozdaniu zarządu lub nocie sprawozdania finansowego za 2025 r. (wartość w podpowiedzi po najechaniu); ○ – opisuje KPI lub podaje dane, z których da się go policzyć; – – brak.</p>
+<div class="wrap"><table class="mx" id="mx"><thead></thead><tbody></tbody></table></div>
+<ul class="note">
+<li>ROE: PKO podaje ROE netto 48,0% bez definicji, a Pekao liczy ROE od kapitału bez bieżącego zysku. Wartości nie są porównywalne z ROE w <a href="../analiza-leasing/">analizie spółek leasingowych</a>.</li>
+<li>C/I: mLeasing podaje C/I przed rezerwami, ING – przed zmianą odpisów.</li>
+<li>Stage 3 / NPL: spółki na MSSF ujawniają ekspozycje i odpisy według koszyków w notach (MSSF 7). BNP Paribas Leasing Services raportuje według ustawy o rachunkowości.</li>
+<li>Czas decyzji: dla PKO, Erste i mLeasing to deklaracje ze stron ofertowych, dla ING – cel automatyzacji decyzji ze sprawozdania zarządu.</li>
+<li>Sprzedaż / FTE, dochód odsetkowy / FTE i koszty osobowe / pracownika są policzone w <a href="../analiza-leasing/#efektywnosc">analizie spółek leasingowych</a>; spółki ich nie publikują.</li>
+</ul>
+</section>
+
+<footer>Źródła: sprawozdania zarządów z działalności i roczne sprawozdania finansowe za 2025 r. z <a href="https://rdf-przegladarka.ms.gov.pl/" target="_blank" rel="noopener">Repozytorium Dokumentów Finansowych KRS</a> (Volkswagen FS Polska także vwfs.pl), strony ofertowe spółek, dane Związku Polskiego Leasingu. Opracowanie własne; materiał ma charakter analityczny i nie stanowi rekomendacji.</footer>
+</main>
+
+<script>
+(function(){
+const AREAS={F:{n:'Finanse',fill:'--fin',st:'--fin-s'},S:{n:'Sprzedaż',fill:'--sal',st:'--sal-s'},O:{n:'Obsługa umowy',fill:'--ops',st:'--ops-s'},P:{n:'Operacje',fill:'--op',st:'--op-s'}};
+const CO=['PKO','EFL','Erste','mLeasing','ING','Pekao','Millennium','BNP','Alior','VWFS'];
+const CON={PKO:'PKO Leasing',EFL:'EFL',Erste:'Erste Leasing',mLeasing:'mLeasing',ING:'ING Lease',Pekao:'Pekao Leasing',Millennium:'Millennium Leasing',BNP:'BNP Paribas Leasing Services',Alior:'Alior Leasing',VWFS:'Volkswagen FS Polska'};
+// id, short name, formula (box), definition, depends, affects, matrix: 10 cells "f:value" | "p" | "n" | "f"
+const K=[
+['F1','ROE','zysk netto / śr. kapitał = ROA × A/E','Rentowność kapitału własnego: zysk netto do średniego kapitału własnego. Iloczyn ROA i dźwigni A/E.','F2, F3','wierzchołek piramidy',['f:48,0% (ROE netto)','f:13,2%','n','n','f:9,12%','f:24,4%','f:3,5%','f:25,8%','n','n']],
+['F2','ROA','[dochody/A − koszty/A − CoR] × (1 − t)','Rentowność aktywów: zysk netto do średnich aktywów. Zależy od marży dochodów, kosztów działania, kosztu ryzyka i stopy podatku.','F4, F5, F6, F7','F1',['n','f:1,2%','n','n','n','n','n','f:0,45%','n','n']],
+['F3','Kapitał / aktywa (A/E)','kapitał / aktywa; dług / kapitał','Kapitał własny do aktywów, dług do kapitału, adekwatność kapitałowa. Odwrotność dźwigni A/E, która mnoży ROA do ROE.','F9 (wzrost portfela), dywidendy','F1, F8',['p','f:dług/kapitał 8,7; adekwatność 18,9%','p','p','p','f:2,97%','p','f:equity ratio 1,97','p','p']],
+['F4','Marża odsetkowa','(przych. − koszty odsetk.) / śr. N','Wynik odsetkowy do średnich należności = rentowność portfela − koszt finansowania × udział długu.','S5, S7, F8','F2, P3',['p','p','p','p','f:Net Product Spread 0,74%','p','p','f:dochodowość aktywów 1,75%','p','p']],
+['F5','Dochody pozaodsetkowe','(prowizje + ubezp. + pozostałe) / N','Wynik prowizyjny, przychody z ubezpieczeń i pozostałe dochody operacyjne do średnich należności.','O6, O9, S6 (prowizje dla pośredników)','F2, mianownik F6',['p','p','p','p','p','p','p','n','p','p']],
+['F6','C/I','koszty działania / dochody razem','Koszty działania (osobowe, rzeczowe, amortyzacja) do dochodów razem.','P1, P4, P3, koszty rzeczowe','F2',['f:45,6% (cel ~45%)','n','n','f:34,1% (przed rezerwami)','f:41,0%','n','n','n','f:52%','n']],
+['F7','Koszt ryzyka (CoR)','odpisy ECL / śr. N ≈ PD × LGD','Odpisy netto z tytułu oczekiwanych strat kredytowych do średnich należności.','O7, O8, O1','F2',['f:0,5%','p','p','f:88,4 mln zł','p','p','f:0,62%','f:0,14%','f:0,99%','p']],
+['F8','Koszt finansowania','koszt długu; pokrycie odsetek; płynność','Koszt długu; pokrycie odsetek = (wynik brutto + odsetki) / odsetki; wskaźniki płynności.','rating grupy, mix walut i stóp, F3','F4',['p','f:płynność 1,2','p','p','p','f:pokrycie odsetek 1,21','p','f:płynność szybka 0,95','p','p']],
+['F9','Dynamika portfela','N₋₁ + sprzedaż − spłaty − zakończenia','Zmiana portfela należności: portfel z poprzedniego roku + nowa sprzedaż − spłaty − zakończenia − spisania.','S1, O9, F7','F3, wolumen dochodów',['f:cel > 42 mld zł','p','f:+5,5%','p','f:+3,4%','p','f:+3,7%','f:liczba umów','p','p']],
+['S1','Wolumen sprzedaży','leasing + pożyczka + najem, netto','Wartość netto przedmiotów sfinansowanych leasingiem, pożyczką i najmem w roku.','S2 × S3','F9, S4, P2',['f:13 752,6 mln zł','f:7 702,5 mln zł','f:8 565,9 mln zł','f:7 606,9 mln zł','f:ok. 6,5 mld zł','f:7 838,8 mln zł','f:3 860,9 mln zł','f:3 253 mln zł','f:3 370,2 mln zł','f:11 343,0 mln zł']],
+['S2','Liczba nowych umów','wnioski × O1 × O3','Liczba uruchomionych umów = wnioski × wskaźnik akceptacji × konwersja.','O1, O3, S6, S8','S1',['f','f','f','f','n','f','f','f','f','f']],
+['S3','Średnia wartość umowy','S1 / S2','Wolumen sprzedaży do liczby nowych umów.','S5 (mix przedmiotów, segment)','S1, koszt obsługi na umowę',['f:189 tys. zł','f:165 tys. zł','p','p','n','p','p','f:164 tys. zł','p','p']],
+['S4','Udział w rynku','S1 / rynek wg ZPL','Wolumen sprzedaży do wartości rynku według Związku Polskiego Leasingu.','S1','pozycja konkurencyjna, cele strategiczne',['f:> 13%','f:8,9%','n','n','n','n','f:3,8%','f:2,7%','p','f:44,6% sprzedaży marek VW']],
+['S5','Mix i pricing','przedmiot, produkt, waluta, segment','Struktura nowej sprzedaży według przedmiotu, produktu (leasing / pożyczka / najem), waluty i segmentu klienta; spread nowej produkcji.','S7, strategia, rynek','F4, F7, S3',['f','f','f','f','p','f','p','f','f','f']],
+['S6','Kanały i penetracja grupy','bank, dealerzy, sieć, B2B, captive','Udział banku, dealerów i vendorów, sieci własnej i współpracowników B2B; penetracja klientów banku lub marki (captive).','sieć, współpraca z bankiem','S2, F5 (koszt prowizji)',['f:135 oddziałów, captive','f:sieć własna + przedstawiciele','p','p','p','f:48 oddziałów, bank, PZU','f:sieć B2B','p','p','p']],
+['S7','Parametry umowy','okres, opłata wstępna, wykup','Średni okres umowy, opłata wstępna, depozyt, wartość wykupu.','polityka produktowa i ryzyka','S5, F7, O9',['n','f:47 mies., opłata 18,4%, depozyt 11,3%','p','n','n','f:ok. 45 mies.','n','n','n','n']],
+['S8','NPS i satysfakcja','promotorzy − krytycy','Net Promoter Score; deklaracja ponownego wyboru.','O2, O5, reklamacje','S2 (powtórna sprzedaż)',['n','f:NPS 69','p','n','n','n','p','n','p','n']],
+['O1','Akceptacja wniosków','decyzje pozytywne / wnioski','Wskaźnik akceptacji: decyzje pozytywne do złożonych wniosków.','polityka ryzyka, scoring','S2 (↑), O7 i F7 (↑ ryzyko)',['n','n','n','n','n','n','n','n','n','n']],
+['O2','Czas decyzji','wniosek → decyzja; % automat.','Czas od wniosku do decyzji kredytowej; udział decyzji automatycznych.','O5, procedura uproszczona','O3, S8',['p','n','p','p','p','n','n','n','n','n']],
+['O3','Konwersja i uruchomienie','uruchomione / decyzje; czas wypłaty','Umowy uruchomione do decyzji pozytywnych; czas od podpisu do płatności dla dostawcy.','O2, dokumentacja, dostawcy','S2',['n','n','n','n','n','n','p','p','n','n']],
+['O4','Portfel umów i klientów','liczba umów / klientów','Liczba aktywnych umów i klientów w portfelu.','S2, O9','O6 (baza cross-sell), koszt obsługi',['n','n','n','n','f:38,8 tys. klientów','n','f:65 832 umowy','f:77 984 umowy','n','n']],
+['O5','Digitalizacja','% umów zdalnie; % klientów w e-BOK','Udział umów podpisanych zdalnie; udział klientów korzystających z e-BOK.','inwestycje IT','O2, P2, S8',['p','p','p','p','p','n','f:55,4% umów cyfrowo, 97% w e-BOK','n','p','n']],
+['O6','Ubezpieczenia i opłaty','penetracja ubezp.; przychód / umowę','Umowy z ubezpieczeniem przez leasingodawcę do wszystkich umów; przychód z ubezpieczeń i opłat na umowę.','O4, S6','F5',['f:prowizje ubezp. 89 mln zł','p','p','n','n','n','p','n','p','f:przychody z ubezp. 194 mln zł']],
+['O7','Stage 3 / NPL','koszyk 3 / N brutto; pokrycie','Należności w koszyku 3 do należności brutto; pokrycie odpisami.','O1, O8, koniunktura','F7',['f','f','f','f','f','f','f','p','f','f']],
+['O8','Windykacja i odzyski','odzyski / default; cure rate','Odzyski i sprzedaż przedmiotów do ekspozycji w defaulcie; odsetek umów wracających do spłaty.','proces windykacji, rynek wtórny','O7, F7 (LGD)',['p','p','p','p','p','p','p','p','p','p']],
+['O9','Zakończenia i remarketing','przedterminowe; wynik na RV','Przedterminowe zakończenia do portfela; wynik na sprzedaży przedmiotów i wartości końcowej (RV).','S7, rynek wtórny','F9, F5',['f:sprzedaż aut poleasingowych','n','n','n','n','n','n','p','p','f:odpisy RV 128 mln zł']],
+['P1','Zatrudnienie (FTE)','śr. etaty + osoby na B2B','Średnia liczba etatów; z osobami na B2B – FTE razem.','wolumen, P2','P3, F6',['f:1 261 osób','f:472,5 (przeciętne)','f:339 osób','f:338 FTE','f:209 osób','f:388 osób','f:174,1 FTE + 227 B2B','f:19 osób','f:464 osoby','f:435 etatów']],
+['P2','Sprzedaż / FTE','S1 / śr. FTE','Wolumen sprzedaży do średniego zatrudnienia (FTE razem).','O5, automatyzacja','P1',['n','n','n','n','n','n','n','n','n','n']],
+['P3','Dochód odsetkowy / FTE','NII / śr. FTE','Wynik odsetkowy do średniego zatrudnienia (FTE razem).','F4, P1','F6',['n','n','n','n','n','n','n','n','n','n']],
+['P4','Koszty osobowe / pracownika','bez osób na B2B','Koszty osobowe do średniej liczby pracowników (bez współpracowników B2B).','rynek pracy, struktura zatrudnienia','F6',['n','n','n','p','n','n','n','n','n','n']]
+];
+const KPI={};K.forEach(k=>KPI[k[0]]={id:k[0],a:k[0][0],name:k[1],box:k[2],def:k[3],dep:k[4],aff:k[5],m:k[6]});
+// layout
+const W=230,col=i=>-260+260*i;
+const TIER={F1:[563,1,340],F3:[-35,2,300],F2:[1170,2,360],F9:[0,3,230],F4:[635,3,260],F5:[1035,3,240],F6:[1415,3,260],F7:[1815,3,240]};
+[['O9',0,4],['S1',1,4],['S4',2,4],['S5',3,4],['F8',4,4],['O6',5,4],['P3',6,4],['P4',7,4],['O7',8,4],['S2',1,5],['S3',2,5],['S7',3,5],['O4',5,5],['P1',6,5],['P2',7,5],['O8',8,5],['S6',0,6],['O1',1,6],['O3',2,6],['O2',3,6],['O5',4,6],['S8',5,6]].forEach(([id,c,t])=>TIER[id]=[col(c),t,W]);
+const LH=23,CW=10.3,POS={};let VH=0;
+function boxLines(k,w,co){const per=Math.floor((w-16)/CW);const L=[];wrapText(k.id+' '+k.name,per-2).forEach(s=>L.push(['t',s]));wrapText(k.box,per).forEach(s=>L.push(['',s]));wrapText(third(k,co),Math.floor(per*1.1)).forEach(s=>L.push(['c',s]));return L}
+function layout(co){const th={};for(const id in TIER){const[x,t,w]=TIER[id];th[t]=Math.max(th[t]||0,boxLines(KPI[id],w,co).length*LH+22)}let y=230;const ty={};for(let t=1;t<=6;t++){ty[t]=y;y+=th[t]+90}VH=y-90+80-200;for(const id in TIER){const[x,t,w]=TIER[id];POS[id]=[x,ty[t],w,th[t]]}svg.setAttribute('viewBox',`${X0} ${Y0} ${VW} ${VH}`)}
+// edges: from,to,dashed,fromSide,toSide,label
+const EDGES=[['F3','F1'],['F2','F1'],['F9','F3'],['F4','F2'],['F5','F2'],['F6','F2'],['F7','F2'],['S1','F9'],['S5','F4'],['F8','F4'],['O6','F5'],['P3','F6'],['P4','F6'],['O7','F7'],['S2','S1'],['S3','S1'],['P1','P3'],['O1','S2'],['O3','S2'],['O9','F9',0,'top','left'],['S1','S4',0,'right','left'],
+['S7','S5',1],['O4','O6',1],['O8','O7',1],['S6','S2',1],['S8','S2',1],['P2','P1',1,'left','right'],['O2','O3',1,'left','right'],['O5','O2',1,'left','right'],['O5','P2',1],['O1','O7',1,'custom','','akceptacja ↑ → ryzyko ↑']];
+const NS='http://www.w3.org/2000/svg';const svg=document.getElementById('pyr');
+const X0=-290,Y0=200,VW=2390;
+const el=(t,a,p)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e};
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const defs=el('defs',{},svg);
+const mk=(id,c)=>{const m=el('marker',{id,viewBox:'0 0 10 10',refX:9,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0,0L10,5L0,10z',fill:c},m)};
+const gE=el('g',{},svg),gB=el('g',{},svg);
+const side=(id,s)=>{const[x,y,w,h]=POS[id];return s==='top'?[x+w/2,y]:s==='bottom'?[x+w/2,y+h]:s==='left'?[x,y+h/2]:[x+w,y+h/2]};
+const edgeEls=[];
+function drawEdges(){gE.replaceChildren();defs.replaceChildren();mk('ah',css('--mu'));mk('ahh',css('--ac'));edgeEls.length=0;
+ for(const e of EDGES){const[f,t,d,fs,ts,lab]=e;let p;
+  if(fs==='custom'){const[a,b]=side(f,'bottom');const[x,y,w,h]=POS[t];const ty=y+h/2,tx=x+w;p=`M${a},${b} V${b+40} H${tx+40} V${ty} H${tx}`;}
+  else if(fs==='left'||fs==='right'){const[a,b]=side(f,fs),[c,dd]=side(t,ts);p=`M${a},${b} H${c}`;}
+  else if(fs==='top'&&ts==='left'){const[a,b]=side(f,'top'),[c,dd]=side(t,'left');p=`M${a},${b} V${dd} H${c}`;}
+  else{const[a,b]=side(f,'top'),[c,dd]=side(t,'bottom');const m=(b+dd)/2;p=a===c?`M${a},${b} V${dd}`:`M${a},${b} V${m} H${c} V${dd}`;}
+  const g=el('g',{class:'edge'+(d?' d':'')},gE);const path=el('path',{d:p,'marker-end':'url(#ah)'},g);
+  if(lab){const[a,b]=side(f,'bottom');const tx=el('text',{x:a+130,y:b+32,class:'elab'},g);tx.textContent=lab;}
+  edgeEls.push({f,t,g,path});}}
+const boxEls={};
+function wrapText(txt,max){const words=txt.split(' ');const lines=[];let cur='';for(const w of words){if((cur+' '+w).trim().length>max){if(cur)lines.push(cur);cur=w}else cur=(cur+' '+w).trim()}if(cur)lines.push(cur);return lines}
+function reporters(k){return CO.filter((c,i)=>k.m[i][0]==='f')}
+function third(k,co){if(co){const v=k.m[CO.indexOf(co)];return v[0]==='f'?('● '+(v.slice(2)||'raportuje')):v==='p'?'○ opis lub dane':'– nie raportuje'}
+ const r=reporters(k);if(k.id==='P2'||k.id==='P3'||k.id==='P4')return 'liczone w analizie';if(!r.length)return k.m.some(v=>v==='p')?'tylko opis lub dane w SF':'nie ujawnia żadna spółka';return r.length===10?'raportują wszystkie':'raportują: '+r.join(', ')}
+function drawBoxes(co){gB.replaceChildren();
+ for(const id in POS){const k=KPI[id],A=AREAS[k.a],[x,y,w,h]=POS[id];
+  const g=el('g',{class:'box',tabindex:0,role:'button','aria-label':id+' '+k.name},gB);boxEls[id]=g;
+  el('rect',{x,y,width:w,height:h,rx:10,fill:css(A.fill),stroke:css(A.st)},g);
+  const L=boxLines(k,w,co);let ty=y+(h-L.length*LH)/2+17;
+  for(const[c,s] of L){const t=el('text',{x:x+w/2,y:ty,'text-anchor':'middle',class:c},g);t.textContent=s;ty+=LH}
+  if(co){const v=k.m[CO.indexOf(co)];if(v[0]==='f')g.classList.add('rep');else if(v!=='p')g.classList.add('dim')}
+  g.addEventListener('click',()=>select(id));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();select(id)}});}}
+let cur=null;
+function select(id){cur=id;for(const b in boxEls)boxEls[b].classList.toggle('sel',b===id);
+ for(const e of edgeEls){const on=e.f===id||e.t===id;e.g.classList.toggle('hi',on);e.g.classList.toggle('lo',!on);e.path.setAttribute('marker-end',on?'url(#ahh)':'url(#ah)')}
+ const k=KPI[id],d=document.getElementById('detail');d.replaceChildren();
+ const h=document.createElement('h3');h.textContent=id+' '+k.name+' · '+AREAS[k.a].n;d.append(h);
+ const dl=document.createElement('dl');const add=(a,b)=>{const dt=document.createElement('dt');dt.textContent=a;const dd=document.createElement('dd');if(typeof b==='string')dd.textContent=b;else dd.append(b);dl.append(dt,dd)};
+ add('Definicja',k.def);add('Wzór',k.box);add('Zależy od',k.dep);add('Wpływa na',k.aff);
+ const box=document.createElement('div');CO.forEach((c,i)=>{const v=k.m[i];if(v==='n')return;const s=document.createElement('span');s.className='chip'+(v[0]==='f'?' f':'');s.textContent=(v[0]==='f'?'● ':'○ ')+c+(v.length>2?': '+v.slice(2):'');box.append(s)});
+ if(!box.children.length)box.textContent=(id==='P2'||id==='P3'||id==='P4')?'Spółki nie publikują – wartości w analizie spółek leasingowych (sekcja Zatrudnienie i efektywność).':'Żadna spółka nie ujawnia tego KPI.';
+ add('Spółki',box);d.append(dl);
+ document.querySelectorAll('#mx tbody tr').forEach(tr=>tr.classList.toggle('cur',tr.dataset.id===id));}
+// legend
+const lg=document.getElementById('legend');
+for(const a in AREAS){const s=document.createElement('span');const i=document.createElement('i');i.style.background=`var(${AREAS[a].fill})`;i.style.borderColor=`var(${AREAS[a].st})`;s.append(i,AREAS[a].n);lg.append(s)}
+lg.insertAdjacentHTML('beforeend','<span><svg width="34" height="10"><line x1="0" y1="5" x2="30" y2="5" stroke="currentColor" stroke-width="1.5"/><path d="M28,1L34,5L28,9z" fill="currentColor"/></svg>składnik wzoru</span><span><svg width="34" height="10"><line x1="0" y1="5" x2="30" y2="5" stroke="currentColor" stroke-width="1.5" stroke-dasharray="5 4"/><path d="M28,1L34,5L28,9z" fill="currentColor"/></svg>wpływ przyczynowy</span>');
+const sel=document.getElementById('co');CO.forEach(c=>{const o=document.createElement('option');o.value=c;o.textContent=CON[c];sel.append(o)});
+sel.addEventListener('change',redraw);
+function redraw(){layout(sel.value);drawEdges();drawBoxes(sel.value);if(cur)select(cur)}
+redraw();
+try{matchMedia('(prefers-color-scheme: dark)').addEventListener('change',redraw)}catch(e){}
+// list with tabs
+const tabs=document.getElementById('tabs'),tb=document.querySelector('#list tbody');let area='all';
+const drawList=()=>{tb.replaceChildren();K.forEach(r=>{const k=KPI[r[0]];if(area!=='all'&&k.a!==area)return;const tr=document.createElement('tr');
+ const c0=document.createElement('td');const tg=document.createElement('span');tg.className='tag';tg.style.background=`var(${AREAS[k.a].fill})`;tg.style.borderColor=`var(${AREAS[k.a].st})`;c0.append(tg,k.id);tr.append(c0);
+ for(const v of [k.name,k.def+' Wzór: '+k.box+'.',k.dep,k.aff]){const td=document.createElement('td');td.textContent=v;tr.append(td)}
+ tr.firstChild.nextSibling.style.fontWeight='600';tb.append(tr)})};
+[['all','Wszystkie (30)'],['F','Finanse (9)'],['S','Sprzedaż (8)'],['O','Obsługa umowy (9)'],['P','Operacje (4)']].forEach(([v,t])=>{const b=document.createElement('button');b.type='button';b.textContent=t;b.setAttribute('aria-pressed',v===area);b.onclick=()=>{area=v;tabs.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',x===b));drawList()};tabs.append(b)});
+drawList();
+// matrix
+const mh=document.querySelector('#mx thead'),mb=document.querySelector('#mx tbody');
+mh.innerHTML='<tr><th>KPI</th>'+CO.map(c=>'<th>'+c+'</th>').join('')+'</tr>';
+K.forEach(r=>{const k=KPI[r[0]];const tr=document.createElement('tr');tr.dataset.id=k.id;const td0=document.createElement('td');td0.textContent=k.id+' '+k.name;tr.append(td0);
+ k.m.forEach((v,i)=>{const td=document.createElement('td');if(v[0]==='f'){td.textContent='●';td.className='f';if(v.length>2)td.title=CON[CO[i]]+': '+v.slice(2)}else if(v==='p'){td.textContent='○';td.className='p'}else{td.textContent='–';td.className='n'}tr.append(td)});
+ tr.style.cursor='pointer';tr.onclick=()=>{select(k.id);document.getElementById('piramida').scrollIntoView({behavior:'smooth'})};mb.append(tr)});
+})();
+</script>
+</body>
+</html>
