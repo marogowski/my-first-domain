@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>(function(){var h=(location.hash||'').slice(1),m={en:'/reports/ai-development-2022-2026/',fr:'/rapports/developpement-ia-2022-2026/'};if(m[h])location.replace(m[h]);})();</script>
+<title>Cztery lata, które przestawiły świat na AI – raport o rozwoju AI 2022–2026</title>
+<meta name="description" content="Raport o rozwoju AI od premiery ChatGPT do grudnia 2026: kamienie milowe, gracze z USA, Europy i Chin, KPI, tezy liderów, ryzyka, korzyści, regulacje i trzy scenariusze na 2027 rok.">
+<link rel="canonical" href="https://mariusz-rogowski.pl/raporty/rozwoj-ai-2022-2026/">
+<link rel="alternate" hreflang="pl" href="https://mariusz-rogowski.pl/raporty/rozwoj-ai-2022-2026/"><link rel="alternate" hreflang="en" href="https://mariusz-rogowski.pl/reports/ai-development-2022-2026/"><link rel="alternate" hreflang="fr" href="https://mariusz-rogowski.pl/rapports/developpement-ia-2022-2026/"><link rel="alternate" hreflang="x-default" href="https://mariusz-rogowski.pl/raporty/rozwoj-ai-2022-2026/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mariusz Rogowski">
+<meta property="og:locale" content="pl_PL">
+<meta property="og:locale:alternate" content="en_GB"><meta property="og:locale:alternate" content="fr_FR">
+<meta property="og:title" content="Cztery lata, które przestawiły świat na AI">
+<meta property="og:description" content="Raport o rozwoju AI od premiery ChatGPT do grudnia 2026: kamienie milowe, gracze z USA, Europy i Chin, KPI, tezy liderów, ryzyka, korzyści, regulacje i trzy scenariusze na 2027 rok.">
+<meta property="og:url" content="https://mariusz-rogowski.pl/raporty/rozwoj-ai-2022-2026/">
+<meta property="og:image" content="https://mariusz-rogowski.pl/og/raport-ai.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Cztery lata, które przestawiły świat na AI">
+<meta property="article:published_time" content="2026-12-10">
+<meta property="article:author" content="Mariusz Rogowski">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE raport analityczny dla zarządu: rzeczowy, gęsty, czytelny
+   COLOUR jak kompendium: śliwkowa czerń, biel, róż #ff8fa3 jako akcent, zmierzch #8f7aa8
+   TYPE Inter Tight 300 tytuły + Inter tekst; LAYOUT kolumna lektury, tabele przewijane poziomo */
+:root{color-scheme:dark;--bg:#1a0f1f;--ink:#f6eef7;--mute:#c6b7cc;--line:#3a2a40;--panel:#24162b;--rose:#ff8fa3;--dusk:#8f7aa8}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Inter Tight",Inter,sans-serif;letter-spacing:-.02em;line-height:1.12;margin:0}
+h1{font-weight:300;font-size:clamp(34px,5vw,58px);text-wrap:balance;max-width:20ch}
+h2{font-weight:300;font-size:clamp(26px,3.2vw,38px);margin:56px 0 14px;padding-top:28px;border-top:1px solid var(--line);text-wrap:balance}
+h3{font-weight:600;font-size:20px;margin:30px 0 10px}
+p,li{max-width:72ch}
+p{margin:0 0 14px}
+ul,ol{padding-left:22px}
+a{color:var(--rose);text-underline-offset:2px;text-decoration-thickness:1px}
+strong{color:#fff;font-weight:600}
+.band{padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+header{padding-top:clamp(26px,5vw,64px);padding-bottom:22px}
+.home{display:inline-block;color:var(--mute);text-decoration:none;font-size:15px;margin-bottom:22px}
+.home:hover{color:var(--ink)}
+.lead{color:var(--mute);font-size:18px;margin-top:14px;max-width:62ch}
+.meta{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:18px;color:var(--mute);font-size:14px}
+.meta span::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--rose);margin-right:8px;vertical-align:2px}
+nav.chapters{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+nav.chapters .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.chapters a{flex:none;color:var(--mute);text-decoration:none;padding:13px 11px;font-size:14px;border-bottom:2px solid transparent}
+nav.chapters a:hover,nav.chapters a:focus-visible,nav.chapters a.on{color:var(--ink);border-color:var(--rose);outline:none}
+main{padding-bottom:40px}
+main .wrap>h2:first-child{border-top:0;margin-top:26px;padding-top:0}
+.tbl{overflow-x:auto;margin:18px 0 22px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+table{border-collapse:collapse;font-size:14.5px;line-height:1.5;min-width:640px;width:100%}
+th,td{text-align:left;vertical-align:top;padding:10px 12px;border-bottom:1px solid var(--line)}
+th{font-weight:600;color:var(--ink);background:#2c1c33;font-size:13.5px}
+tr:last-child td{border-bottom:0}
+td a{word-break:break-word}
+.footnote{font-size:14.5px;color:var(--mute)}
+.footnote ol{padding-left:20px}
+.footnote hr{display:none}
+sup a.footnote-ref{text-decoration:none;font-size:12px;padding:0 2px}
+#zrodla~ul li,#zrodla~ul{font-size:14px;color:var(--mute);word-break:break-word}
+footer{border-top:1px solid var(--line);padding-top:26px;padding-bottom:40px;color:var(--mute);font-size:14px}
+footer p{max-width:90ch}
+@media (max-width:640px){body{font-size:16px}}
+@media print{nav.chapters,.home,.langs{display:none}body{background:#fff;color:#000}strong{color:#000}a{color:#000}.tbl{background:#fff}th{background:#eee}}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:22px}
+.topline .home{margin-bottom:0}
+.langs{display:flex;gap:4px;font-size:14px}
+.langs a,.langs span{padding:4px 9px;border:1px solid var(--line);border-radius:6px;color:var(--mute);text-decoration:none}
+.langs a:hover,.langs a:focus-visible{color:var(--ink);border-color:var(--rose);outline:none}
+.langs span{color:var(--bg);background:var(--rose);border-color:var(--rose);font-weight:600}
+footer .langs-inline a{margin-right:6px}
+figure.chart{margin:22px 0 26px;padding:16px 16px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.chart-scroll{overflow-x:auto}
+.chart-scroll svg{display:block;width:100%;min-width:620px;height:auto}
+.chart-scroll svg+svg{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+figure.chart figcaption{font-size:13px;color:var(--mute);margin-top:10px;max-width:none}
+
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+<div class="topline"><a class="home" href="/">← mariusz-rogowski.pl</a><nav class="langs" aria-label="Wersja językowa"><span aria-current="true">PL</span><a href="/reports/ai-development-2022-2026/" hreflang="en" lang="en">EN</a><a href="/rapports/developpement-ia-2022-2026/" hreflang="fr" lang="fr">FR</a></nav></div>
+<h1>Cztery lata, które przestawiły świat na AI</h1>
+<p class="lead">Raport: rozwój sztucznej inteligencji od premiery ChatGPT (30 listopada 2022) do 9 grudnia 2026</p>
+<div class="meta"><span>Mariusz Rogowski</span><span>Stan wiedzy: 9 grudnia 2026</span><span>ok. 49 min czytania</span><span>Przygotowano z użyciem AI</span></div>
+</div></header>
+<nav class="chapters" aria-label="Rozdziały"><div class="wrap"><a href="#streszczenie">Streszczenie</a><a href="#kamienie-milowe">Kamienie milowe</a><a href="#gracze">Gracze</a><a href="#chiny-ch">Chiny</a><a href="#kpi">KPI</a><a href="#tezy-liderow">Tezy liderów</a><a href="#ryzyka">Ryzyka</a><a href="#korzysci">Korzyści</a><a href="#regulacje">Regulacje</a><a href="#prognoza">Prognoza</a><a href="#wnioski">Wnioski</a><a href="#zrodla">Źródła</a></div></nav>
+<main class="band"><div class="wrap">
+<h2 id="streszczenie">Streszczenie</h2>
+<p>W ciągu czterech lat generatywna AI przeszła drogę od czatu w przeglądarce do autonomicznych agentów, o możliwościach zbliżonych do AGI oraz do inwestycji prywatnych, których skala w relacji do PKB oraz specyfika amortyzacji nie ma sobie równych w historii światowej gospodarki. Najlepiej udokumentowaną miarą tej zmiany jest „horyzont czasowy” zadań mierzony przez niezależny instytut METR. W 2023 roku GPT-4 z 50-procentową skutecznością wykonywał zadania programistyczne, które człowiekowi zajmują około 3,5 minuty. W listopadzie 2026 roku publicznie dostępne modele czołowe osiągają <strong>do około 27 godzin</strong> na weryfikowalnym podzbiorze zadań, a horyzont podwaja się co około <strong>3,6 miesiąca</strong> (<a href="https://metr.org/blog/2026-1-29-time-horizon-1-1" target="_blank" rel="noopener">METR, TH1.1</a>; <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">METR, Q4 2026</a>). Zmiany tej miary mają charakter wykładniczy do tego stopnia, że zmiany liczone są w tygodniach. Wg stanu na 1-szą dekadę grudnia 2026 możliwości analizy, rozwiązywania ustrukturyzowanych problemów spełniają słabą definicję AGI, kamienia milowego w rozwoju AI (wg częściowych źródeł i opinii autora). Formalnie pytanie platformy prognostycznej Metaculus o „słabą AGI” (cztery kryteria: test typu Turinga, test Winograda, matematyka SAT i gra Montezuma’s Revenge) nie jest jeszcze rozstrzygnięte. Jesienią 2026 roku model OpenAI Astra przeszedł pierwsze poziomy Montezuma’s Revenge, a Metaculus zapowiedział odtworzenie testu Turinga, by sprawdzić ostatnie kryterium (<a href="https://aiweekly.co/alerts/krugs-astra-plays-montezumas-revenge-an-old-agi-marker" target="_blank" rel="noopener">AI Weekly</a>; <a href="https://digg.com/ai/nomvm2wz" target="_blank" rel="noopener">Ethan Mollick via Digg</a>). Mediana prognoz społeczności Metaculus wskazuje sierpień 2027 roku (<a href="https://www.metaculus.com/questions/3479/agi-arrival" target="_blank" rel="noopener">Metaculus</a>). Ocenia się, że model spełniający twardą definicję AGI będzie dostępny dla użytkowników w 2027 (wg częściowych źródeł i opinii autora). Tak krótki termin zakładał m.in. Anthropic, zapowiadając „potężną AI” na przełom 2026 i 2027 roku; niezależny badacz Ryan Greenblatt ocenia szanse jego dotrzymania na ok. 6% (<a href="https://blog.redwoodresearch.org/p/whats-up-with-anthropic-predicting" target="_blank" rel="noopener">Redwood Research</a>). Demis Hassabis wskazuje lata 2028–2029 (<a href="https://www.tomsguide.com/ai/googles-ai-chief-says-human-level-ai-could-arrive-by-2028-and-were-not-ready" target="_blank" rel="noopener">Tom’s Guide</a>), a społeczność Metaculus ok. 2030 roku (<a href="https://www.metaculus.com/questions/5121/date-of-artificial-general-intelligence/" target="_blank" rel="noopener">Metaculus</a>). Trwa wyścig firm technologicznych o dominację rozwijanych przez nie modeli, wspierany przez potężny strumień środków inwestorów prywatnych. Globalne wydatki na infrastrukturę AI w 2026 roku przekroczyły próg <strong>1 biliona dolarów rocznie</strong> (<a href="https://convergedigest.com/delloro-ai-infrastructure-spending-pushes-2026-data-center-capex-above-1-trillion/" target="_blank" rel="noopener">Dell’Oro via Converge Digest</a>; <a href="https://openthemagazine.com/world/the-1-trillion-ai-bet-spending-is-soaring-profits-are-still-playing-catch-up" target="_blank" rel="noopener">Goldman Sachs via Open</a>), z czego około 800 mld USD przypada na samych amerykańskich gigantów chmurowych (ok. 794 mld USD wg zestawienia cytowanego przez <a href="https://openthemagazine.com/world/the-1-trillion-ai-bet-spending-is-soaring-profits-are-still-playing-catch-up" target="_blank" rel="noopener">Open</a>; ok. 785 mld USD wg <a href="https://datacenterdynamics.com/en/news/moodys-hyperscaler-capex-forecasts-marked-up-by-85bn-to-close-in-on-1trn-by-2027/" target="_blank" rel="noopener">Moody’s</a>).</p>
+<p>Rynek przestał być jednak amerykańskim monopolem. Po „momencie DeepSeek” w styczniu 2025 roku chińskie modele z otwartymi wagami stały się globalnym standardem dla deweloperów: wiosną 2026 roku odpowiadały za <strong>41% pobrań</strong> na Hugging Face (<a href="https://techcrunch.com/2026/07/14/the-real-ai-race-may-no-longer-be-at-the-frontier-open-models-hugging-face/" target="_blank" rel="noopener">TechCrunch</a>). Na samej granicy możliwości USA utrzymują jednak niewielką, trwałą przewagę, której źródłem jest przede wszystkim dostęp do mocy obliczeniowej.</p>
+<p>Ryzyka technologii AI przeszły w tym okresie z hipotez do udokumentowanych zdarzeń. Odnotowano cyberataki w 80–90% wykonane przez AI (<a href="https://anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener">Anthropic</a>), oszustwa deepfake na dziesiątki milionów dolarów (<a href="https://edition.cnn.com/2024/05/16/tech/arup-deepfake-scam-loss-hong-kong-intl-hnk/index.html" target="_blank" rel="noopener">CNN</a>), spadek zatrudnienia młodych pracowników w zawodach najbardziej narażonych na AI (<a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">Stanford DEL</a>) oraz ostrzeżenia MFW i Banku Anglii przed korektą na rynku aktywów związanych z AI (<a href="https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/execsum.pdf" target="_blank" rel="noopener">IMF GFSR</a>; <a href="https://www.thestar.com.my/tech/tech-news/2026/07/07/bank-of-england-sees-growing-risks-to-financial-stability-from-ai" target="_blank" rel="noopener">Reuters/The Star</a>). W 2026 roku wszystkie trzy wiodące laboratoria (OpenAI, Anthropic, Google) zaczęły udostępniać swoje najmocniejsze modele etapami, najpierw zweryfikowanym obrońcom cyberbezpieczeństwa. To pierwszy wyraźny sygnał, że możliwości niekontrolowanych działań wyprzedziły korzyści z ich swobodnej dystrybucji.</p>
+<p><strong>Implikacje dla instytucji finansowych:</strong></p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Obszar</th>
+<th>Co się zmieniło</th>
+<th>Konsekwencja praktyczna</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>EU AI Act – systemy wysokiego ryzyka (Załącznik III, m.in. ocena zdolności kredytowej osób fizycznych, wycena ryzyka w ubezpieczeniach na życie i zdrowotnych)</td>
+<td>Termin przesunięty z 2 sierpnia 2026 na <strong>2 grudnia 2027</strong> w ramach „Digital Omnibus” (<a href="https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/" target="_blank" rel="noopener">Gibson Dunn</a>)</td>
+<td>Rok dodatkowego czasu, ale nie zwolnienie. Inwentaryzacja modeli scoringowych, dokumentacja, nadzór człowieka i zarządzanie danymi muszą być gotowe w 2027 roku.</td>
+</tr>
+<tr>
+<td>EU AI Act – obowiązki przejrzystości (art. 50) i kompetencji AI (art. 4)</td>
+<td>Art. 50 obowiązuje od 2 sierpnia 2026; obowiązek AI literacy od 2 lutego 2025 (<a href="https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/" target="_blank" rel="noopener">Gibson Dunn</a>)</td>
+<td>Chatboty obsługi klienta muszą ujawniać, że są AI; personel powinien być przeszkolony.</td>
+</tr>
+<tr>
+<td>Ryzyko oszustw</td>
+<td>Deepfake w wideorozmowie wyłudził ok. 25 mln USD od firmy Arup (<a href="https://edition.cnn.com/2024/05/16/tech/arup-deepfake-scam-loss-hong-kong-intl-hnk/index.html" target="_blank" rel="noopener">CNN</a>)</td>
+<td>Procedury autoryzacji płatności nie mogą opierać się na rozpoznaniu głosu ani twarzy przełożonego.</td>
+</tr>
+<tr>
+<td>Cyberbezpieczeństwo</td>
+<td>Bank Anglii: ramy nadzorcze nie przewidywały autonomicznych agentów (<a href="https://www.thestar.com.my/tech/tech-news/2026/07/07/bank-of-england-sees-growing-risks-to-financial-stability-from-ai" target="_blank" rel="noopener">The Star/Reuters</a>)</td>
+<td>Należy spodziewać się zaostrzenia wymogów nadzorczych w ramach DORA i krajowej praktyki nadzorczej (wniosek autora).</td>
+</tr>
+<tr>
+<td>Ryzyko kredytowe i rezydualne</td>
+<td>MFW ostrzega przed dźwignią i „finansowaniem okrężnym” w sektorze AI (<a href="https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/execsum.pdf" target="_blank" rel="noopener">IMF GFSR</a>); wydajność chipów rośnie ok. 1,5x rocznie (<a href="https://epoch.ai/trends" target="_blank" rel="noopener">Epoch AI</a>)</td>
+<td>Finansowanie sprzętu IT/GPU wymaga ostrożnych założeń co do wartości rezydualnej, bo każda generacja szybko deprecjonuje poprzednią (wniosek autora).</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>O metodzie.</strong> Artykuł powstał przy użyciu narzędzi sztucznej inteligencji (Claude, Anthropic). Model AI zebrał i przeanalizował publicznie dostępne źródła, m.in. Stanford AI Index, METR, Epoch AI, MFW, IEA, oficjalne komunikaty firm i rzetelne media, a następnie przygotował syntezę. Autor odpowiada za dobór tematów, redakcję i wnioski. Stan wiedzy: 9 grudnia 2026 roku. Informacje, których nie udało się potwierdzić w wiarygodnym źródle, zostały pominięte. Tam, gdzie wiarygodne źródła podają różne wartości, oznaczono to gwiazdką (*) i opisano w przypisie. Wnioski oznaczone jako „wniosek autora” są opinią, nie ustaleniem źródła. Krótkie cytaty przetłumaczono z języka angielskiego.</p>
+<h2 id="kamienie-milowe">Kamienie milowe 2022–2026: od czatu przez rozumowanie do agentów</h2>
+<p>Cztery lata rozwoju AI układają się w pięć następujących po sobie fal. Pierwszą był czat masowy (2022–2023). Drugą były multimodalność i długi kontekst (2023–2024). Trzecią było „rozumowanie” i skalowanie obliczeń w czasie odpowiedzi, od września 2024 roku. Czwartą była fala rozwoju agentów, które obsługują komputer i piszą kod (koniec 2024–2025). Piątą, w 2026 roku, są autonomiczni agenci realizujący zadania przez relatywnie bardzo długi czas, posiadający zdolności cybernetyczne na poziomie, który wymusił stopniowe udostępnianie modeli. Nowa generacja modeli czołowych pojawiała się co 6–12 miesięcy, a w 2026 roku co kilka miesięcy.</p>
+<h3 id="20222023-chatgpt-otwiera-rynek-masowy-gpt-4-wyznacza-poprzeczkę">2022–2023: ChatGPT otwiera rynek masowy, GPT-4 wyznacza poprzeczkę</h3>
+<p><strong>30 listopada 2022 roku</strong> OpenAI udostępniło ChatGPT oparty na GPT-3.5 (<a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener">OpenAI</a>). Generatywna AI w ciągu tygodni trafiła do odbiorcy masowego, a po niecałym roku ChatGPT miał <strong>100 mln aktywnych użytkowników tygodniowo</strong> (<a href="https://openai.com/index/new-models-and-developer-products-announced-at-devday/" target="_blank" rel="noopener">OpenAI DevDay</a>). W lutym 2023 roku Meta udostępniła badaczom wagi modelu LLaMA, co zapoczątkowało ekosystem modeli otwartych (<a href="https://ai.meta.com/blog/large-language-model-llama-meta-ai/" target="_blank" rel="noopener">Meta AI</a>). <strong>14 marca 2023 roku</strong> premierę miał GPT-4: model przyjmował obrazy i zdawał egzaminy zawodowe na poziomie ludzkim. Tego samego dnia Anthropic wypuścił Claude 1 (<a href="https://openai.com/index/gpt-4-research/" target="_blank" rel="noopener">OpenAI</a>; <a href="https://www.anthropic.com/news/introducing-claude" target="_blank" rel="noopener">Anthropic</a>). Lipiec przyniósł Claude 2 z kontekstem 100 tys. tokenów oraz Llamę 2 na licencji komercyjnej (<a href="https://www.anthropic.com/news/claude-2" target="_blank" rel="noopener">Anthropic</a>; <a href="https://ai.meta.com/blog/llama-2/" target="_blank" rel="noopener">Meta</a>). W listopadzie xAI zapowiedziało Grok-1, a OpenAI pokazało GPT-4 Turbo z kontekstem 128 tys. tokenów. <strong>17 listopada 2023 roku</strong> zarząd OpenAI odwołał Sama Altmana. Po około pięciu dniach Altman wrócił, a rada nadzorcza została wymieniona (<a href="https://openai.com/index/openai-announces-leadership-transition/" target="_blank" rel="noopener">OpenAI</a>). 6 grudnia Google DeepMind zaprezentował natywnie multimodalne Gemini 1.0 (<a href="https://blog.google/technology/ai/google-gemini-ai/" target="_blank" rel="noopener">Google</a>).</p>
+<h3 id="2024-multimodalność-milion-tokenów-i-noble-dla-ai">2024: multimodalność, milion tokenów i Noble dla AI</h3>
+<p>W lutym 2024 roku Gemini 1.5 Pro dostało okno kontekstu <strong>1 mln tokenów</strong> (<a href="https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/" target="_blank" rel="noopener">Google</a>). W marcu pojawiła się rodzina Claude 3, w kwietniu Llama 3, a w maju GPT-4o z głosem i obrazem w czasie rzeczywistym (<a href="https://openai.com/index/hello-gpt-4o/" target="_blank" rel="noopener">OpenAI</a>). W lipcu Meta wypuściła Llamę 3.1 405B, pierwszy otwarty model w skali czołowej (<a href="https://ai.meta.com/blog/meta-llama-3-1/" target="_blank" rel="noopener">Meta</a>). Przełomem koncepcyjnym był <strong>o1-preview (12 września 2024)</strong>, pierwszy model „rozumujący”, trenowany uczeniem ze wzmocnieniem tak, by „myślał” przed odpowiedzią (<a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener">OpenAI</a>). Pokazał on, że jakość rośnie także wraz z mocą obliczeniową zużytą na samą odpowiedź, a nie tylko na trening. W październiku Anthropic udostępnił w becie funkcję sterowania komputerem (<a href="https://www.anthropic.com/news/3-5-models-and-computer-use" target="_blank" rel="noopener">Anthropic</a>), a w listopadzie protokół MCP, który stał się standardem łączenia agentów z narzędziami (<a href="https://www.anthropic.com/news/model-context-protocol" target="_blank" rel="noopener">Anthropic</a>). Nauka dała AI najwyższe uznanie: Nagrodę Nobla z fizyki otrzymali Hopfield i Hinton, a z chemii Hassabis i Jumper za AlphaFold, wspólnie z Davidem Bakerem (<a href="https://www.nobelprize.org/prizes/physics/2024/press-release/" target="_blank" rel="noopener">NobelPrize.org – fizyka</a>; <a href="https://www.nobelprize.org/prizes/chemistry/2024/press-release/" target="_blank" rel="noopener">NobelPrize.org – chemia</a>). Rok zamknęły zapowiedź o3 i premiera DeepSeek-V3 (26 grudnia). Według raportu technicznego DeepSeek końcowy przebieg treningowy V3 kosztował ok. <strong>5,6 mln USD</strong>. Kwota ta nie obejmuje wcześniejszych badań (<a href="https://arxiv.org/abs/2412.19437" target="_blank" rel="noopener">arXiv 2412.19437</a>).</p>
+<h3 id="2025-szok-deepseek-agenty-programistyczne-gpt-5">2025: szok DeepSeek, agenty programistyczne, GPT-5</h3>
+<p><strong>20 stycznia 2025 roku</strong> DeepSeek opublikował otwarty model rozumujący R1, porównywalny z o1 (<a href="https://api-docs.deepseek.com/news/news250120" target="_blank" rel="noopener">DeepSeek</a>). 27 stycznia kapitalizacja Nvidii spadła o ok. <strong>589 mld USD</strong>. Był to największy jednodniowy spadek wartości spółki w historii rynku (<a href="https://www.bloomberg.com/news/articles/2025-01-27/asml-sinks-as-china-ai-startup-triggers-panic-in-tech-stocks" target="_blank" rel="noopener">Bloomberg</a>). 21 stycznia OpenAI, SoftBank, Oracle i MGX ogłosiły projekt infrastrukturalny Stargate o wartości 500 mld USD (<a href="https://openai.com/index/announcing-the-stargate-project/" target="_blank" rel="noopener">OpenAI</a>). Wiosną pojawiły się Claude 3.7 Sonnet z podglądem Claude Code, Gemini 2.5 Pro, o3/o4-mini oraz Qwen3. W maju Claude 4 i OpenAI Codex otworzyły erę agentów programistycznych (<a href="https://www.anthropic.com/news/claude-4" target="_blank" rel="noopener">Anthropic</a>; <a href="https://openai.com/index/introducing-codex/" target="_blank" rel="noopener">OpenAI</a>). W lipcu modele Google i OpenAI osiągnęły poziom <strong>złotego medalu na Międzynarodowej Olimpiadzie Matematycznej</strong> (<a href="https://deepmind.google/discover/blog/advanced-version-of-gemini-with-deep-think-officially-achieves-gold-medal-standard-at-the-international-mathematical-olympiad/" target="_blank" rel="noopener">Google DeepMind</a>). 7 sierpnia premierę miał GPT-5, który łączy tryb szybki i rozumujący (<a href="https://openai.com/index/introducing-gpt-5/" target="_blank" rel="noopener">OpenAI</a>). Dwa dni wcześniej OpenAI wypuściło gpt-oss, swoje pierwsze otwarte modele od czasów GPT-2. 28 października zakończono rekapitalizację OpenAI w spółkę pożytku publicznego (PBC) z nową umową z Microsoftem (<a href="https://openai.com/index/next-chapter-of-microsoft-openai-partnership/" target="_blank" rel="noopener">OpenAI</a>). Pod koniec roku nastąpiła seria premier: GPT-5.1, Gemini 3 Pro, Claude Opus 4.5 oraz GPT-5.2, wydany po wewnętrznym „code red” w odpowiedzi na Gemini 3 (<a href="https://www.thestandard.com.hk/innovation/article/319146/OpenAI-launches-GPT-52-after-code-red-push-to-counter-Googles-Gemini-3" target="_blank" rel="noopener">The Standard</a>).</p>
+<h3 id="2026-modele-zbyt-groźne-na-pełną-premierę-agi-jako-deklaracja-marketingowa-i-rekordowe-ipo">2026: modele „zbyt groźne na pełną premierę”, AGI jako deklaracja marketingowa i rekordowe IPO</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Data (2026)</th>
+<th>Wydarzenie</th>
+<th>Status źródła</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>5 stycznia / 16 marca / 31 maja</td>
+<td>Nvidia zapowiada platformę Vera Rubin, która w maju wchodzi do pełnej produkcji (deklaracja producenta: 10x przepustowości agentów względem Grace Blackwell) (<a href="https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory" target="_blank" rel="noopener">Nvidia</a>)</td>
+<td>potwierdzone</td>
+</tr>
+<tr>
+<td>ok. 7 kwietnia</td>
+<td>Anthropic ogłasza <strong>Claude Mythos Preview</strong>, dostępny wyłącznie dla partnerów programu cyberobrony Project Glasswing; model wstrzymano przed szerokim udostępnieniem z powodu zdolności ofensywnych (<a href="https://www.anthropic.com/project/glasswing" target="_blank" rel="noopener">Anthropic</a>; <a href="https://infoq.com/news/2026/04/anthropic-claude-mythos" target="_blank" rel="noopener">InfoQ</a>)</td>
+<td>potwierdzone (data przybliżona)</td>
+</tr>
+<tr>
+<td>24 kwietnia</td>
+<td><strong>DeepSeek V4</strong> (1,6 bln parametrów MoE, kontekst 1 mln tokenów, otwarte wagi) – zdaniem VentureBeat blisko czołówki za ok. 1/6 ceny konkurencji (<a href="https://api-docs.deepseek.com/news/news260424" target="_blank" rel="noopener">DeepSeek</a>; <a href="https://venturebeat.com/ai/deepseek-v4-arrives-with-near-state-of-the-art-intelligence-at-1-6th-the-cost-of-opus-4-7-gpt-5-5/" target="_blank" rel="noopener">VentureBeat</a>)</td>
+<td>potwierdzone</td>
+</tr>
+<tr>
+<td>9 czerwca</td>
+<td>Anthropic udostępnia <strong>Claude Fable 5</strong>, pierwszy publiczny model „klasy Mythos”; zapytania z obszarów cyber, chemii i biologii są kierowane do słabszego modelu (<a href="https://www.macrumors.com/2026/06/09/anthropic-fable-5/" target="_blank" rel="noopener">MacRumors</a>)</td>
+<td>potwierdzone (źródło branżowe)</td>
+</tr>
+<tr>
+<td>9 lipca</td>
+<td>Rodzina GPT-5.6 (Sol, Terra, Luna); publiczna premiera po przeglądzie przez rząd USA (<a href="https://techcrunch.com/2026/07/09/openai-launches-its-new-family-of-models-with-gpt-5-6/" target="_blank" rel="noopener">TechCrunch</a>; <a href="https://gcn.com/gpt-5-6-openai-launches-publicly/20242/" target="_blank" rel="noopener">GCN</a>)</td>
+<td>potwierdzone</td>
+</tr>
+<tr>
+<td>3 września</td>
+<td><strong>GPT-6 Astra</strong>: największy trening OpenAI (ponad 100 tys. GPU, Stargate Texas), pierwszy model oceniony przez OpenAI jako „krytyczny” w obszarze cyber, wdrażany etapami. Greg Brockman ogłasza „erę AGI” (<a href="https://axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman" target="_blank" rel="noopener">Axios</a>; <a href="https://semafor.com/article/09/03/2026/openai-begins-phased-rollout-of-gpt-6-astra-model" target="_blank" rel="noopener">Semafor</a>)</td>
+<td>potwierdzone; teza o AGI to opinia, nie ustalenie</td>
+</tr>
+<tr>
+<td>30 września – 28 października</td>
+<td><strong>Gemini 4 Argon</strong>, początkowo tylko dla obrońców cyber (program Fairwind); następnie Gemini 4 Carbon, nr 1 w Artificial Analysis Intelligence Index (<a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/" target="_blank" rel="noopener">Google</a>; <a href="https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/" target="_blank" rel="noopener">Google, Q3 2026</a>)</td>
+<td>potwierdzone</td>
+</tr>
+<tr>
+<td>17 listopada</td>
+<td>GPT-6.2 Astra i Sol (<a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank" rel="noopener">TechCrunch</a>)</td>
+<td>potwierdzone (bez szczegółów technicznych)</td>
+</tr>
+<tr>
+<td>19 listopada</td>
+<td><strong>IPO Anthropic</strong> na Nasdaq (ANT): 83 USD za akcję, ponad 107 mld USD łącznie z plasowaniami prywatnymi, wycena ok. 1,5 bln USD (<a href="https://www.kuow.org/npr-news/2026-11-19/ai-giant-anthropic-raises-more-than-100-billion-in-record-setting-ipo" target="_blank" rel="noopener">NPR/KUOW</a>)</td>
+<td>potwierdzone</td>
+</tr>
+</tbody>
+</table></div>
+<p>Najważniejsza nowość jakościowa 2026 roku to wzorzec premier warunkowanych ryzykiem niekontrolowanych działań (naruszenie zasad cyberbezpieczeństwa). Mythos Preview trafił do programu Glasswing, GPT-6 Astra do programu „Daybreak Access”, a Gemini 4 Argon do programu Fairwind. Wszystkie trzy laboratoria najpierw udostępniły swój najmocniejszy model zweryfikowanym obrońcom. W latach 2023–2025 tak się nie działo. Firmy same przyznały w ten sposób, że ich produkty mają zdolności ofensywne istotne dla bezpieczeństwa państw.</p>
+<p>Deklaracja „ery AGI” złożona przez Brockmana przy premierze GPT-6 Astra ma wagę przede wszystkim kontraktową. Umowa Microsoft–OpenAI z października 2025 roku stanowi, że ogłoszenie AGI musi zweryfikować <strong>niezależny panel ekspertów</strong>, a od tej weryfikacji zależą prawa Microsoftu do własności intelektualnej OpenAI (<a href="https://openai.com/index/next-chapter-of-microsoft-openai-partnership/" target="_blank" rel="noopener">OpenAI</a>). Osobista opinia członka zarządu nie jest więc stwierdzeniem faktu.</p>
+<p>Według NPR jednym z powodów odłożenia IPO OpenAI był „incydent Hugging Face”, którego szczegółów nie podano (<a href="https://www.kuow.org/npr-news/2026-11-19/ai-giant-anthropic-raises-more-than-100-billion-in-record-setting-ipo" target="_blank" rel="noopener">NPR/KUOW</a>). Axios odnotował, że GPT-6 Astra pomógł poprawić wynik matematyczny dotyczący odstępów między liczbami pierwszymi (<a href="https://axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman" target="_blank" rel="noopener">Axios</a>).</p>
+<h2 id="gracze">Główni gracze (USA i Europa): wyścig, w którym lider zmienił się na podstawie przychodów, nie zasięgu</h2>
+<p>Pod koniec 2026 roku rynek ma trzech amerykańskich liderów modeli czołowych (Anthropic, OpenAI, Google DeepMind), dwóch dużych graczy ze strategią produktową (Meta, xAI w ramach SpaceX), jednego dostawcę infrastruktury, który zarabia na wszystkich (Nvidia), oraz europejskiego czempiona „suwerennej AI” (Mistral). Największą zmianą okresu jest to, że <strong>Anthropic wyprzedził OpenAI pod względem przychodów i wyceny</strong>, mimo dużo mniejszego zasięgu konsumenckiego. Klienci korporacyjni i API, zwłaszcza w programowaniu agentowym, okazali się ważniejszym źródłem pieniędzy niż setki milionów użytkowników czatu.</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Gracz</th>
+<th>Flagowe modele (koniec 2026)</th>
+<th>Wycena / finansowanie</th>
+<th>Przychody</th>
+<th>Strategia i pozycja</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Anthropic</strong> (PBC)</td>
+<td>Claude Fable 5.x / Mythos (ograniczony), Opus 4.8 / 5.5</td>
+<td>183 mld USD (IX 2025) → 380 mld (II 2026) → <strong>965 mld</strong> (V 2026) → IPO ok. <strong>1,5 bln USD</strong> (XI 2026) (<a href="https://www.eweek.com/news/anthropic-965b-valuation-claude-ai-startup/" target="_blank" rel="noopener">eWeek</a>; <a href="https://www.kuow.org/npr-news/2026-11-19/ai-giant-anthropic-raises-more-than-100-billion-in-record-setting-ipo" target="_blank" rel="noopener">NPR/KUOW</a>)</td>
+<td>Run-rate: ok. 5 mld (IX 2025) → 30 mld (IV 2026) → <strong>ponad 65 mld USD</strong> (VII 2026); przychody za I półrocze 2026: 16,3 mld USD, skorygowany zysk operacyjny 1,6 mld (<a href="https://news.bgov.com/legal-ops-and-tech/anthropic-revenue-run-rate-surpasses-65-billion-ahead-of-ipo" target="_blank" rel="noopener">Bloomberg Gov</a>; <a href="https://www.kuow.org/npr-news/2026-11-19/ai-giant-anthropic-raises-more-than-100-billion-in-record-setting-ipo" target="_blank" rel="noopener">NPR/KUOW</a>)</td>
+<td>Rynek korporacyjny i programowanie (Claude Code); w prospekcie ok. 518 mld USD przyszłych zobowiązań na chmurę i moc obliczeniową (<a href="https://axios.com/2026/09/29/scoop-openais-annual-recurring-revenue-nears-70b" target="_blank" rel="noopener">Axios</a>)</td>
+</tr>
+<tr>
+<td><strong>OpenAI</strong> (PBC pod OpenAI Foundation)</td>
+<td>GPT-6 / 6.2 Astra, GPT-5.6</td>
+<td>300 mld USD (III 2025) → <strong>852 mld</strong> (III/IV 2026, runda 122 mld) (<a href="https://builtin.com/articles/openai-raises-122b-852b-valuation-20260401" target="_blank" rel="noopener">Built In</a>); IPO przesunięte, prawdopodobnie na 2027</td>
+<td>ok. <strong>50–70 mld USD</strong> rocznie*<sup id="fnref3:r1"><a class="footnote-ref" href="#fn:r1">1</a></sup> — ARR „blisko 70 mld USD” (Axios, IX 2026) wobec ok. 50 mld USD przychodu w ujęciu rocznym, płaskiego przez dwa miesiące (WSJ via TechCrunch, XII 2026) (<a href="https://axios.com/2026/09/29/scoop-openais-annual-recurring-revenue-nears-70b" target="_blank" rel="noopener">Axios</a>; <a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank" rel="noopener">TechCrunch</a>)</td>
+<td>Największy zasięg konsumencki (ok. 900 mln WAU na początku 2026); reklamy z run-rate 3 mld USD; Microsoft ma ok. 27% udziałów</td>
+</tr>
+<tr>
+<td><strong>Google / Alphabet</strong> (DeepMind)</td>
+<td>Gemini 4 Argon / Carbon, Genie 4</td>
+<td>spółka publiczna; capex do ok. 190 mld USD w 2026 (<a href="https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion" target="_blank" rel="noopener">Tom’s Hardware</a>)</td>
+<td>Google Cloud +103% r/r w III kw. 2026; aplikacja Gemini <strong>ponad 1 mld MAU</strong> (<a href="https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/" target="_blank" rel="noopener">Google</a>)</td>
+<td>Własne chipy TPU (sprzedawane także Anthropic), integracja z wyszukiwarką i Androidem</td>
+</tr>
+<tr>
+<td><strong>Microsoft</strong></td>
+<td>MAI (własny zespół „Humanist Superintelligence”), modele OpenAI</td>
+<td>capex ok. 190 mld USD (2026), ograniczenia mocy „co najmniej do końca 2026”</td>
+<td>–</td>
+<td>Udziałowiec OpenAI z prawami IP do 2032; dywersyfikacja poza OpenAI</td>
+</tr>
+<tr>
+<td><strong>Meta</strong></td>
+<td>Muse (agent), Muse One (subskrypcja); wcześniej Llama</td>
+<td>capex ponad 145 mld USD; ujemny FCF w III kw. 2026 (−2,1 mld USD) (<a href="https://www.mediapost.com/publications/article/418930/meta-q3-boosts-ai-spend-ad-biz-users.html" target="_blank" rel="noopener">MediaPost</a>)</td>
+<td>przychody 64,6 mld USD/kw. (+26%)</td>
+<td>Odejście od otwartej Llamy w stronę produktu konsumenckiego</td>
+</tr>
+<tr>
+<td><strong>xAI</strong> (w SpaceX)</td>
+<td>Grok 3/4 (2025)</td>
+<td>xAI wyceniona na 250 mld USD przy połączeniu ze SpaceX (II 2026); IPO SpaceX 75 mld USD (VI 2026) (<a href="https://news.bloomberglaw.com/tech-and-telecom-law/elon-musks-spacex-said-to-combine-with-xai-ahead-of-mega-ipo" target="_blank" rel="noopener">Bloomberg Law</a>)</td>
+<td>brak danych</td>
+<td>Colossus 2 – największe znane centrum danych AI (ok. 1,5 mln H100e) (<a href="https://epoch.ai/trends" target="_blank" rel="noopener">Epoch AI</a>)</td>
+</tr>
+<tr>
+<td><strong>Nvidia</strong></td>
+<td>Blackwell → Vera Rubin</td>
+<td>pierwsza spółka warta 5 bln USD (X 2025) (<a href="https://fortune.com/2025/10/29/nvidia-first-5-trillion-company-ceo-jensen-huang-500-billion-revenue-blackwell-rubin-gpus-china/" target="_blank" rel="noopener">Fortune</a>)</td>
+<td><strong>115,8 mld USD przychodu w kwartale</strong> (III kw. FY27, +103%), z czego 107,6 mld z centrów danych</td>
+<td>„Sprzedawca łopat” całej gorączki; prognoza na IV kw. 130 mld USD bez Chin</td>
+</tr>
+<tr>
+<td><strong>Mistral AI</strong> (Francja)</td>
+<td>modele otwarte i komercyjne</td>
+<td>Seria D 3 mld EUR przy wycenie <strong>ponad 21 mld EUR</strong> (IX 2026), największa runda equity w historii europejskiego tech; wśród inwestorów BNP Paribas CIB, Bpifrance, ASML, Samsung (<a href="https://thenextweb.com/news/mistral-3bn-series-d-samsung-21bn-valuation" target="_blank" rel="noopener">The Next Web</a>)</td>
+<td>ok. 400 mln USD rocznie (Sacra, data niepewna)</td>
+<td>„Suwerenna AI” dla Europy; ponad 125 klientów korporacyjnych, m.in. HSBC i Airbus</td>
+</tr>
+<tr>
+<td><strong>Nowe laboratoria</strong></td>
+<td>–</td>
+<td>Thinking Machines (Murati): 12 mld USD (seed, VII 2025); SSI (Sutskever): 32 mld USD; AMI Labs (LeCun): 1,03 mld USD finansowania (III 2026) (<a href="https://techcrunch.com/2025/07/15/mira-muratis-thinking-machines-lab-is-worth-12b-in-seed-round/" target="_blank" rel="noopener">TechCrunch</a>; <a href="https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/" target="_blank" rel="noopener">TechCrunch</a>)</td>
+<td>bez istotnych przychodów</td>
+<td>Zakłady na alternatywne ścieżki: „wiek badań” i modele świata</td>
+</tr>
+</tbody>
+</table></div>
+<p>Rozbieżność danych o przychodach OpenAI*<sup id="fnref:r1"><a class="footnote-ref" href="#fn:r1">1</a></sup> ma znaczenie analityczne. Wynika najpewniej z różnych miar: ARR z kontraktów to co innego niż miesięczny przychód pomnożony przez 12. Nie da się tego jednak zweryfikować. Jeśli prawdziwa jest wersja WSJ (ok. 50 mld USD bez wzrostu przez dwa miesiące), to wraz z odłożeniem IPO jest to pierwszy sygnał, że tempo monetyzacji lidera konsumenckiego nie nadąża za nakładami. Ma to bezpośredni związek z ryzykiem finansowym opisanym w rozdziale „Prognoza”.</p>
+<p>Druga obserwacja: w 2026 roku główną drogą finansowania stał się rynek publiczny (IPO SpaceX/xAI w czerwcu i Anthropic w listopadzie), a OpenAI pozostało przy rundach prywatnych. Według Epoch AI laboratoria czołowe zebrały łącznie <strong>ponad 370 mld USD</strong>, a pięciu hyperscalerów kontroluje <strong>71% światowej mocy obliczeniowej AI</strong> (<a href="https://epoch.ai/trends" target="_blank" rel="noopener">Epoch AI</a>). Ten poziom koncentracji jest istotny dla oceny ryzyka systemowego.</p>
+<h2 id="chiny-ch">Chiny: kilka miesięcy za liderem, ale pierwsze w modelach otwartych</h2>
+<p>Chiny zbudowały w ciągu czterech lat szeroką grupę laboratoriów zbliżonych do czołówki. Wybrały przy tym inną strategię niż USA: <strong>otwarte wagi, bardzo niskie ceny i efektywność algorytmiczną</strong> w miejsce przewagi w mocy obliczeniowej. Strategia zadziałała w ekosystemie deweloperskim. Wiosną 2026 roku chińskie modele odpowiadały za 41% pobrań na Hugging Face i wyprzedziły modele amerykańskie (<a href="https://techcrunch.com/2026/07/14/the-real-ai-race-may-no-longer-be-at-the-frontier-open-models-hugging-face/" target="_blank" rel="noopener">TechCrunch</a>). Analiza Stanforda stwierdza, że Chiny przejęły w 2025 roku globalne przywództwo w rozwoju modeli otwartych (<a href="https://the-decoder.com/china-captured-the-global-lead-in-open-weight-ai-development-during-2025-stanford-analysis-shows/?cmpscreencustom=1" target="_blank" rel="noopener">The Decoder</a>).</p>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Laboratorium</th>
+<th>Kluczowe modele i daty</th>
+<th>Strategia / uwagi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>DeepSeek</strong></td>
+<td>V2 (V 2024, wojna cenowa), V3 (XII 2024), <strong>R1 (I 2025)</strong>, <strong>V4 (24 IV 2026: V4-Pro 1,6 bln / 49 mld aktywnych parametrów, kontekst 1 mln)</strong> (<a href="https://api-docs.deepseek.com/news/news260424" target="_blank" rel="noopener">DeepSeek</a>)</td>
+<td>Licencja MIT, ceny na poziomie zwrotu kosztów sprzętu; API zgodne z formatami OpenAI i Anthropic</td>
+</tr>
+<tr>
+<td><strong>Alibaba (Qwen)</strong></td>
+<td>Qwen 1 (2023) → Qwen2.5 (2024) → Qwen3 (IV 2025, Apache 2.0) → Qwen3-Max (zamknięty, IX 2025)</td>
+<td>Najliczniejsza rodzina modeli pochodnych na Hugging Face; najwyższe wersje coraz częściej zamknięte</td>
+</tr>
+<tr>
+<td><strong>Moonshot (Kimi)</strong></td>
+<td>Kimi K2 (VII 2025, 1 bln MoE, otwarty), K2 Thinking (XI 2025)</td>
+<td>Specjalizacja w agentach i kodowaniu</td>
+</tr>
+<tr>
+<td><strong>Zhipu / Z.ai (GLM)</strong></td>
+<td>GLM-4.5 (VII 2025), GLM-5 (lider modeli otwartych na LMArena w marcu 2026, 1454 pkt) (<a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">AI Index 2026</a>)</td>
+<td>Na liście Entity List USA; <strong>IPO w Hongkongu 8 I 2026</strong> (wycena ok. 7,1 mld USD) (<a href="https://www.caixinglobal.com/2026-01-08/chinas-zhipu-ai-jumps-in-hong-kong-debut-102401610.html" target="_blank" rel="noopener">Caixin</a>)</td>
+</tr>
+<tr>
+<td><strong>MiniMax</strong></td>
+<td>MiniMax-01 (kontekst 4 mln), M1, M2 (2025)</td>
+<td>IPO w Hongkongu w styczniu 2026, transza detaliczna nadsubskrybowana 1848 razy (<a href="https://www.caixinglobal.com/2026-01-06/minimaxs-hong-kong-ipo-oversubscribed-1848-times-as-ai-frenzy-builds-102400879.html" target="_blank" rel="noopener">Caixin</a>)</td>
+</tr>
+<tr>
+<td><strong>ByteDance (Doubao/Seed)</strong></td>
+<td>Doubao (2023) – najpopularniejsza konsumencka AI w Chinach; Dola-Seed-2.0 – najlepszy chiński model na LMArena w marcu 2026 (1464 pkt)</td>
+<td>Modele głównie hostowane</td>
+</tr>
+<tr>
+<td><strong>Baidu (ERNIE)</strong></td>
+<td>ERNIE Bot (III 2023), ERNIE 4.5 otwarty w czerwcu 2025, ERNIE 5.0 (XI 2025)</td>
+<td>Przejście z modeli zamkniętych na otwarte</td>
+</tr>
+<tr>
+<td><strong>Tencent, StepFun, Xiaomi, 01.AI</strong></td>
+<td>Hunyuan, Step-3, MiMo; 01.AI w 2025 zrezygnowało z trenowania modeli czołowych</td>
+<td>Konsolidacja: słabsi gracze budują na DeepSeek</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>„Moment DeepSeek”</strong> ze stycznia 2025 roku zmienił ramę konkurencji: pokazał, że efektywność algorytmiczna (architektura MoE, MLA, trening FP8, rozumowanie uczone przez RL) może częściowo zrównoważyć ograniczenia sprzętowe. Nagłówkowy koszt „6 mln USD” był jednak powszechnie źle rozumiany. Dotyczył krańcowego kosztu jednego przebiegu treningowego, a całkowite wydatki sprzętowe DeepSeek analitycy szacowali na setki milionów dolarów (<a href="https://arxiv.org/abs/2412.19437" target="_blank" rel="noopener">arXiv 2412.19437</a>).</p>
+<p><strong>Luka wobec USA</strong> zmniejszała się do początku 2025 roku, a potem lekko wzrosła. Według Stanford AI Index różnica między najlepszym modelem amerykańskim i chińskim na LMArena wynosiła w lutym 2025 roku <strong>5 punktów (0,4%)</strong>, a w marcu 2026 roku <strong>39 punktów (2,7%)</strong>: 1503 pkt Claude Opus 4.6 wobec 1464 pkt Dola-Seed-2.0 (<a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">AI Index 2026</a>). Założyciel DeepSeek Liang Wenfeng ocenił w lipcu 2026 roku, że jego firma jest <strong>około dwóch lat</strong> za czołówką USA i dysponuje mniej więcej <strong>1/20 ich mocy obliczeniowej</strong>. Wszystkie różnice przypisał dostępowi do chipów, a nie kapitałowi (<a href="https://rits.shanghai.nyu.edu/ai/deepseek-founder-details-agi-first-compute-bound-strategy-in-investor-meeting/" target="_blank" rel="noopener">NYU Shanghai RITS</a>). Ta ocena jest bardziej pesymistyczna niż wyniki benchmarków i warto ją odnotować, bo pochodzi z wnętrza chińskiego ekosystemu.</p>
+<figure class="chart"><div class="chart-scroll"><svg viewBox="0 0 760 302" role="img" aria-label="Na benchmarkach różnica USA–Chiny prawie zniknęła w 2024 roku" font-family="Inter, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg"><text x="60.0" y="28.0" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="500">Na benchmarkach różnica USA–Chiny prawie zniknęła w 2024 roku</text><text x="60.0" y="50.0" font-size="12" fill="var(--mute)" text-anchor="start">przewaga najlepszego modelu z USA nad najlepszym z Chin, w punktach procentowych</text><circle cx="156" cy="74" r="6" fill="var(--dusk)"/><text x="168.0" y="78.0" font-size="12" fill="var(--mute)" text-anchor="start">koniec 2023</text><circle cx="253" cy="74" r="6" fill="var(--rose)"/><text x="265.0" y="78.0" font-size="12" fill="var(--mute)" text-anchor="start">koniec 2024</text><line x1="150.0" x2="150.0" y1="100" y2="270" stroke="var(--line)"/><text x="150.0" y="288.0" font-size="12" fill="var(--mute)" text-anchor="middle">0</text><line x1="307.1" x2="307.1" y1="100" y2="270" stroke="var(--line)"/><text x="307.1" y="288.0" font-size="12" fill="var(--mute)" text-anchor="middle">10</text><line x1="464.3" x2="464.3" y1="100" y2="270" stroke="var(--line)"/><text x="464.3" y="288.0" font-size="12" fill="var(--mute)" text-anchor="middle">20</text><line x1="621.4" x2="621.4" y1="100" y2="270" stroke="var(--line)"/><text x="621.4" y="288.0" font-size="12" fill="var(--mute)" text-anchor="middle">30</text><text x="136.0" y="134.0" font-size="12" fill="var(--ink)" text-anchor="end">HumanEval</text><line x1="208.1" x2="646.6" y1="130" y2="130" stroke="var(--dusk)" stroke-width="2"/><circle cx="646.6" cy="130" r="6" fill="var(--dusk)"><title>HumanEval, koniec 2023: 31,6 pkt proc.</title></circle><circle cx="208.1" cy="130" r="6" fill="var(--rose)"><title>HumanEval, koniec 2024: 3,7 pkt proc.</title></circle><text x="658.6" y="134.0" font-size="12" fill="var(--mute)" text-anchor="start">31,6</text><text x="208.1" y="119.0" font-size="12" fill="var(--ink)" text-anchor="middle">3,7</text><text x="136.0" y="174.0" font-size="12" fill="var(--ink)" text-anchor="end">MATH</text><line x1="175.1" x2="531.9" y1="170" y2="170" stroke="var(--dusk)" stroke-width="2"/><circle cx="531.9" cy="170" r="6" fill="var(--dusk)"><title>MATH, koniec 2023: 24,3 pkt proc.</title></circle><circle cx="175.1" cy="170" r="6" fill="var(--rose)"><title>MATH, koniec 2024: 1,6 pkt proc.</title></circle><text x="543.9" y="174.0" font-size="12" fill="var(--mute)" text-anchor="start">24,3</text><text x="175.1" y="159.0" font-size="12" fill="var(--ink)" text-anchor="middle">1,6</text><text x="136.0" y="214.0" font-size="12" fill="var(--ink)" text-anchor="end">MMLU</text><line x1="154.7" x2="425.0" y1="210" y2="210" stroke="var(--dusk)" stroke-width="2"/><circle cx="425.0" cy="210" r="6" fill="var(--dusk)"><title>MMLU, koniec 2023: 17,5 pkt proc.</title></circle><circle cx="154.7" cy="210" r="6" fill="var(--rose)"><title>MMLU, koniec 2024: 0,3 pkt proc.</title></circle><text x="437.0" y="214.0" font-size="12" fill="var(--mute)" text-anchor="start">17,5</text><text x="154.7" y="199.0" font-size="12" fill="var(--ink)" text-anchor="middle">0,3</text><text x="136.0" y="254.0" font-size="12" fill="var(--ink)" text-anchor="end">MMMU</text><line x1="277.3" x2="362.1" y1="250" y2="250" stroke="var(--dusk)" stroke-width="2"/><circle cx="362.1" cy="250" r="6" fill="var(--dusk)"><title>MMMU, koniec 2023: 13,5 pkt proc.</title></circle><circle cx="277.3" cy="250" r="6" fill="var(--rose)"><title>MMMU, koniec 2024: 8,1 pkt proc.</title></circle><text x="374.1" y="254.0" font-size="12" fill="var(--mute)" text-anchor="start">13,5</text><text x="277.3" y="239.0" font-size="12" fill="var(--ink)" text-anchor="middle">8,1</text></svg><svg viewBox="0 0 760 308" role="img" aria-label="W rankingu Arena przewaga USA nad Chinami spadła do kilku procent" font-family="Inter, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg"><text x="60.0" y="28.0" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="500">W rankingu Arena przewaga USA nad Chinami spadła do kilku procent</text><text x="60.0" y="50.0" font-size="12" fill="var(--mute)" text-anchor="start">I 2024: 9,3% → III 2026: 2,7%</text><text x="60.0" y="74.0" font-size="12" fill="var(--mute)" text-anchor="start">różnica wyniku Arena: najlepszy model z USA wobec najlepszego z Chin</text><line x1="60" x2="700" y1="246.0" y2="246.0" stroke="var(--mute)" stroke-opacity="0.6"/><text x="52.0" y="250.0" font-size="12" fill="var(--mute)" text-anchor="end">0%</text><line x1="60" x2="700" y1="171.0" y2="171.0" stroke="var(--line)"/><text x="52.0" y="175.0" font-size="12" fill="var(--mute)" text-anchor="end">5%</text><line x1="60" x2="700" y1="96.0" y2="96.0" stroke="var(--line)"/><text x="52.0" y="100.0" font-size="12" fill="var(--mute)" text-anchor="end">10%</text><text x="60.0" y="266.0" font-size="12" fill="var(--mute)" text-anchor="middle">2024</text><text x="334.3" y="266.0" font-size="12" fill="var(--mute)" text-anchor="middle">2025</text><text x="608.6" y="266.0" font-size="12" fill="var(--mute)" text-anchor="middle">2026</text><path d="M60.0 106.5 L357.1 220.5 L654.3 205.5" fill="none" stroke="var(--rose)" stroke-width="2.5"/><circle cx="60.0" cy="106.5" r="5" fill="var(--rose)"><title>I 2024: 9,3%</title></circle><text x="70.0" y="94.5" font-size="12" fill="var(--ink)" text-anchor="start">I 2024: 9,3%</text><circle cx="357.1" cy="220.5" r="5" fill="var(--rose)"><title>II 2025: 1,7%*</title></circle><text x="367.1" y="208.5" font-size="12" fill="var(--ink)" text-anchor="start">II 2025: 1,7%*</text><circle cx="654.3" cy="205.5" r="5" fill="var(--rose)"><title>III 2026: 2,7%</title></circle><text x="654.3" y="193.5" font-size="12" fill="var(--ink)" text-anchor="middle">III 2026: 2,7%</text><circle cx="357.1" cy="240.0" r="5" fill="none" stroke="var(--rose)" stroke-width="2"><title>0,4%*</title></circle><text x="367.1" y="244.0" font-size="12" fill="var(--mute)" text-anchor="start">0,4%*</text><text x="60.0" y="296.0" font-size="11" fill="var(--mute)" text-anchor="start">* luty 2025: 1,7% wg AI Index 2025 i 0,4% wg AI Index 2026 (różne odczyty rankingu)</text></svg></div><figcaption>Źródło: Stanford AI Index 2025 (benchmarki; Arena I 2024 i II 2025) oraz AI Index 2026 (Arena II 2025 i III 2026).</figcaption></figure>
+<p>Na klasycznych benchmarkach chińskie modele dogoniły amerykańskie już w 2024 roku. W rankingu Arena, opartym na ocenach użytkowników, przewaga USA od początku 2025 roku waha się między niemal zerem a kilkoma procentami (<a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">AI Index 2026</a>; <a href="https://hai.stanford.edu/assets/files/hai_ai-index-report-2025_chapter2_final.pdf" target="_blank" rel="noopener">AI Index 2025</a>).</p>
+<p><strong>Kontrola eksportu chipów</strong> przeszła trzy fazy. Pierwsza (2022–2024) to rosnące zakazy. Wprowadzono je 7 października 2022 roku, rozszerzono w październiku 2023 i w grudniu 2024 roku (pamięci HBM) (<a href="https://www.csis.org/analysis/where-chips-fall-us-export-controls-under-biden-administration-2022-2024" target="_blank" rel="noopener">CSIS</a>). Druga (2025) to chaos: wymóg licencji na H20 w kwietniu, uchylenie „AI diffusion rule” w maju, wznowienie sprzedaży H20 w zamian za udział w przychodach. Trzecia faza zaczęła się 8 grudnia 2025 roku, gdy USA zgodziły się na eksport H200, zabierając 25% wartości sprzedaży. Formalną regułę BIS z oceną każdego przypadku osobno wydano 13 stycznia 2026 roku (<a href="https://bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china" target="_blank" rel="noopener">BIS</a>). Pekin odpowiedział blokadą. Chińskie służby celne miały otrzymać instrukcję, że H200 są „niedozwolone” (<a href="https://www.businessday.co.za/world/international-companies/2026-01-14-china-blocks-nvidias-h200-ai-chips-despite-us-export-approval/" target="_blank" rel="noopener">BusinessDay/Reuters</a>). Latem 2026 roku ByteDance i Tencent dostały po ok. 10 tys. H200, czyli ok. 2,5% styczniowych zamówień. TrendForce prognozuje, że krajowe chipy (głównie Huawei Ascend) zajmą w 2026 roku <strong>niemal 90%</strong> chińskiego rynku wysokowydajnych akceleratorów AI (<a href="https://www.tomshardware.com/pc-components/gpus/china-approves-first-nvidia-h200-deliveries-to-bytedance-and-tencent-under-case-by-case-import-licenses" target="_blank" rel="noopener">Tom’s Hardware</a>). Nvidia w prognozie na IV kwartał nie zakłada już żadnych przychodów z chińskich centrów danych.</p>
+<p><strong>Regulacja w Chinach</strong> była wcześniejsza i bardziej szczegółowa niż na Zachodzie. Przepisy o „głębokiej syntezie” obowiązują od stycznia 2023 roku, Środki tymczasowe dla usług generatywnej AI od 15 sierpnia 2023 roku (<a href="http://www.cac.gov.cn/2023-07/13/c_1690898327029107.htm" target="_blank" rel="noopener">CAC</a>), a obowiązkowe oznaczanie treści AI od 1 września 2025 roku (<a href="https://iapp.org/news/a/china-releases-ai-plus-plan-rolls-out-ai-labeling-law" target="_blank" rel="noopener">IAPP</a>). Uzupełnia je polityka przemysłowa: plan „AI+” z 27 sierpnia 2025 roku zakłada ponad <strong>70% penetracji</strong> agentów i terminali AI w kluczowych sektorach do 2027 roku i ponad 90% do 2030 roku (<a href="https://cset.georgetown.edu/wp-content/uploads/t0652_AI_plus_opinions_EN.pdf" target="_blank" rel="noopener">CSET</a>). Chiny konkurują więc przede wszystkim skalą wdrożeń, a nie rekordami na granicy możliwości.</p>
+<h2 id="kpi">Ewolucja KPI: wydłużył się czas samodzielnej pracy modeli, cena „inteligencji” spadła</h2>
+<p>Większość benchmarków z 2023 roku jest dziś nasycona, czyli najlepsze modele osiągają w nich wyniki bliskie maksimum. Mierzenie postępu przeniosło się więc w trzy miejsca: na trudne testy wprowadzone w latach 2024–2025, na metryki agentowe oraz na wskaźniki ekonomiczne i infrastrukturalne. Poniższe tabele zestawiają dane z najbardziej wiarygodnych źródeł: Stanford AI Index, METR, Epoch AI, IEA i McKinsey.</p>
+<h3 id="zdolności-modeli">Zdolności modeli</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>KPI</th>
+<th>2022/2023</th>
+<th>2024</th>
+<th>2025</th>
+<th>2026</th>
+<th>Źródło</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Horyzont czasowy METR</strong> (zadania wykonane z 50% skutecznością, mierzone czasem pracy człowieka)</td>
+<td>GPT-4: <strong>3,5 min</strong></td>
+<td>–</td>
+<td>Claude 3.7: 60 min; GPT-5: 214 min; Opus 4.5: <strong>320 min</strong></td>
+<td><strong>do ok. 27 h</strong> (najnowsza wersja zestawu zadań, podzbiór weryfikowalny)</td>
+<td><a href="https://metr.org/blog/2026-1-29-time-horizon-1-1" target="_blank" rel="noopener">METR TH1.1</a>; <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">METR Q4 2026</a></td>
+</tr>
+<tr>
+<td>Czas podwojenia horyzontu METR</td>
+<td>ok. 7 mies. (trend 2019–2025)</td>
+<td>ok. 3 mies. (od 2024)</td>
+<td>–</td>
+<td><strong>3,6 mies.</strong> (95% CI 2,1–4,9)</td>
+<td>j.w.</td>
+</tr>
+<tr>
+<td>GPQA Diamond (nauki ścisłe, poziom doktorancki; ekspert-człowiek 81,2%)</td>
+<td>–</td>
+<td>o3: 87,7%</td>
+<td>śr. top ok. <strong>93%</strong></td>
+<td>–</td>
+<td><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">AI Index 2026</a></td>
+</tr>
+<tr>
+<td>MMLU-Pro</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>Gemini 3.1 Pro: <strong>91,2%</strong></td>
+<td>j.w.</td>
+</tr>
+<tr>
+<td>Humanity’s Last Exam</td>
+<td>–</td>
+<td>&lt;10%</td>
+<td>38,3%</td>
+<td>GPT-6 Astra <strong>54,8%</strong> (ranking Scale, X 2026)</td>
+<td><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">AI Index 2026</a>; <a href="https://labs.scale.com/leaderboard/humanitys_last_exam" target="_blank" rel="noopener">Scale</a></td>
+</tr>
+<tr>
+<td>FrontierMath Tier 4</td>
+<td>–</td>
+<td>ok. 0%</td>
+<td><strong>31,3%</strong> (GPT-5.2 Pro)</td>
+<td>–</td>
+<td><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">AI Index 2026</a></td>
+</tr>
+<tr>
+<td>IMO (olimpiada matematyczna)</td>
+<td>–</td>
+<td>srebro (28 pkt)</td>
+<td><strong>złoto (35 pkt)</strong></td>
+<td>–</td>
+<td>j.w.</td>
+</tr>
+<tr>
+<td>SWE-bench Verified (programowanie)</td>
+<td>–</td>
+<td>ok. 60%</td>
+<td>76,8% (ranking, II 2026)*<sup id="fnref:r2"><a class="footnote-ref" href="#fn:r2">2</a></sup></td>
+<td>–</td>
+<td><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">AI Index 2026</a></td>
+</tr>
+<tr>
+<td>ARC-AGI-2</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td>Gemini 3 Deep Think 84,6% (początek 2026)</td>
+<td><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">AI Index 2026</a></td>
+</tr>
+<tr>
+<td>OSWorld (obsługa komputera; człowiek 72,4%)</td>
+<td>–</td>
+<td>ok. 5–12%</td>
+<td><strong>66,3%</strong></td>
+<td>–</td>
+<td><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">AI Index 2026</a></td>
+</tr>
+<tr>
+<td>Cybench (zadania cyber, bez podpowiedzi)</td>
+<td>–</td>
+<td>15%</td>
+<td>–</td>
+<td><strong>93%</strong></td>
+<td>j.w.</td>
+</tr>
+<tr>
+<td>Okno kontekstu</td>
+<td>ok. 4–32 tys. tokenów</td>
+<td>1 mln (Gemini 1.5)</td>
+<td>1 mln jako standard</td>
+<td>1 mln wejścia; 1 mln wyjścia (Gemini 4 Argon)</td>
+<td><a href="https://blog.google/technology/ai/google-gemini-next-generation-model-february-2024/" target="_blank" rel="noopener">Google</a>; <a href="https://epoch.ai/trends" target="_blank" rel="noopener">Epoch AI</a> (wzrost ok. 30x rocznie)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="perpleksja-wewnętrzna-miara-openai-zaproponowana-jako-wspólna-dla-branży">Perpleksja: wewnętrzna miara OpenAI zaproponowana jako wspólna dla branży</h3>
+<p>22 listopada 2026 roku główny naukowiec OpenAI Jakub Pachocki opublikował esej „Perplexity and Intelligence”. Po raz pierwszy ujawnił w nim wewnętrzne pomiary log-perpleksji (straty entropii krzyżowej) modeli firmy od GPT-3.5 (<a href="https://openai.com/index/perplexity-and-intelligence/" target="_blank" rel="noopener">OpenAI</a>). Miara pokazuje, jak dobrze model przewiduje kolejny token na niepublicznym zbiorze danych z kodu OpenAI: im niżej, tym lepiej. Według Pachockiego poniżej 0,8 pojawiły się przełomowe zdolności w cyberbezpieczeństwie i matematyce, a kolejnych spodziewa się w przedziale ok. 0,68–0,70.</p>
+<figure class="chart"><div class="chart-scroll"><svg viewBox="0 0 760 370" role="img" aria-label="Log-perpleksja modeli OpenAI spadła poniżej progu 0,8" font-family="Inter, system-ui, sans-serif" xmlns="http://www.w3.org/2000/svg"><text x="60.0" y="28.0" font-size="16" fill="var(--ink)" text-anchor="start" font-weight="500">Log-perpleksja modeli OpenAI spadła poniżej progu 0,8</text><text x="60.0" y="50.0" font-size="12" fill="var(--mute)" text-anchor="start">GPT-3.5 0,99 → GPT-6.2 Astra 0,761: spadek o 23%</text><text x="60.0" y="76.0" font-size="12" fill="var(--mute)" text-anchor="start">log-perpleksja na wewnętrznym zbiorze OpenAI (niżej = lepiej)</text><line x1="60" x2="720" y1="295.7" y2="295.7" stroke="var(--line)"/><text x="52.0" y="299.7" font-size="12" fill="var(--mute)" text-anchor="end">0,7</text><line x1="60" x2="720" y1="227.1" y2="227.1" stroke="var(--line)"/><text x="52.0" y="231.1" font-size="12" fill="var(--mute)" text-anchor="end">0,8</text><line x1="60" x2="720" y1="158.6" y2="158.6" stroke="var(--line)"/><text x="52.0" y="162.6" font-size="12" fill="var(--mute)" text-anchor="end">0,9</text><line x1="60" x2="720" y1="90.0" y2="90.0" stroke="var(--line)"/><text x="52.0" y="94.0" font-size="12" fill="var(--mute)" text-anchor="end">1</text><rect x="60" y="295.7" width="660" height="13.7" fill="var(--dusk)" fill-opacity="0.28"/><text x="66.0" y="306.4" font-size="11" fill="var(--mute)" text-anchor="start">okno 0,68–0,70: kolejne skokowe zdolności wg Pachockiego (prognoza)</text><line x1="60" x2="720" y1="227.1" y2="227.1" stroke="var(--mute)" stroke-dasharray="5 4"/><text x="66.0" y="243.1" font-size="11" fill="var(--mute)" text-anchor="start">poniżej 0,8: nowe zdolności w cyberbezpieczeństwie i matematyce</text><line x1="60" x2="720" y1="330" y2="330" stroke="var(--mute)" stroke-opacity="0.6"/><text x="81.6" y="350.0" font-size="12" fill="var(--mute)" text-anchor="middle">2023</text><text x="211.5" y="350.0" font-size="12" fill="var(--mute)" text-anchor="middle">2024</text><text x="341.3" y="350.0" font-size="12" fill="var(--mute)" text-anchor="middle">2025</text><text x="471.1" y="350.0" font-size="12" fill="var(--mute)" text-anchor="middle">2026</text><text x="601.0" y="350.0" font-size="12" fill="var(--mute)" text-anchor="middle">2027</text><line x1="60.0" y1="96.9" x2="103.3" y2="151.7" stroke="var(--rose)" stroke-width="2.5"/><line x1="103.3" y1="151.7" x2="557.7" y2="238.8" stroke="var(--rose)" stroke-width="2.5" stroke-dasharray="4 5" stroke-opacity="0.55"/><text x="330.5" y="171.3" font-size="11" fill="var(--mute)" text-anchor="middle">brak pomiarów 2023–2026</text><line x1="557.7" y1="238.8" x2="579.3" y2="253.9" stroke="var(--rose)" stroke-width="2.5"/><line x1="579.3" y1="253.9" x2="579.3" y2="273.8" stroke="var(--dusk)" stroke-width="2" stroke-dasharray="3 3"/><circle cx="60.0" cy="96.9" r="5" fill="var(--rose)"><title>GPT-3.5 0,99</title></circle><text x="74.0" y="94.9" font-size="12" fill="var(--ink)" text-anchor="start">GPT-3.5 0,99</text><circle cx="103.3" cy="151.7" r="5" fill="var(--rose)"><title>GPT-4 0,91</title></circle><text x="113.3" y="141.7" font-size="12" fill="var(--ink)" text-anchor="start">GPT-4 0,91</text><circle cx="557.7" cy="238.8" r="5" fill="var(--rose)"><title>GPT-6 Astra 0,783</title></circle><text x="547.7" y="256.8" font-size="12" fill="var(--ink)" text-anchor="end">GPT-6 Astra 0,783</text><circle cx="579.3" cy="253.9" r="5" fill="var(--rose)"><title>GPT-6.2 Astra 0,761</title></circle><text x="591.3" y="257.9" font-size="12" fill="var(--ink)" text-anchor="start">GPT-6.2 Astra 0,761</text><circle cx="579.3" cy="273.8" r="5" fill="none" stroke="var(--dusk)" stroke-width="2"><title>model wewnętrzny (niewydany) 0,732</title></circle><text x="567.3" y="291.8" font-size="12" fill="var(--mute)" text-anchor="end">model wewnętrzny (niewydany) 0,732</text></svg></div><figcaption>Źródło: J. Pachocki, „Perplexity and Intelligence”, OpenAI, 22.11.2026 (GPT-3.5, GPT-4, próg 0,8, okno 0,68–0,70); wartości GPT-6 Astra, GPT-6.2 Astra i modelu wewnętrznego odczytane z wykresu w eseju przez explainx.ai i SteamDB. Oś czasu: daty premier modeli.</figcaption></figure>
+<p>Pachocki proponuje, by laboratoria uzgodniły wspólne limity perpleksji i nie przekraczały ich, dopóki narzędzia monitorowania zachowania AI nie osiągną ustalonego poziomu. Sam Altman poparł propozycję tego samego dnia (<a href="https://betanews.com/article/openai-perplexity-limits-frontier-ai/" target="_blank" rel="noopener">BetaNews</a>). Autor sam wskazuje ograniczenia: wyników nie da się sprawdzić z zewnątrz, laboratoria mierzą na różnych danych, a perpleksja nie oddaje postępu z rozumowania łańcuchem myśli. Wartość dla GPT-5.6 Sol (0,83) podaje tylko jedno źródło wtórne, a inne jej nie potwierdza, dlatego nie ma jej na wykresie.</p>
+<h3 id="rynek-koszty-infrastruktura">Rynek, koszty, infrastruktura</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>KPI</th>
+<th>2022/2023</th>
+<th>2024</th>
+<th>2025</th>
+<th>2026</th>
+<th>Źródło</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Cena wydajności klasy GPT-3.5 (USD / 1 mln tokenów)</td>
+<td><strong>20 USD</strong> (XI 2022)</td>
+<td><strong>0,07 USD</strong> (X 2024), spadek ponad 280x</td>
+<td>spadek cen 9–900x rocznie, zależnie od zadania</td>
+<td>–</td>
+<td><a href="https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts?format=amp" target="_blank" rel="noopener">AI Index 2025</a></td>
+</tr>
+<tr>
+<td>Moc obliczeniowa treningu modeli czołowych</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td><strong>ok. 5x rocznie</strong> (podwojenie co 5,2 mies.); koszt treningu ok. 3,5x rocznie</td>
+<td><a href="https://epoch.ai/trends" target="_blank" rel="noopener">Epoch AI</a></td>
+</tr>
+<tr>
+<td>Największy trening</td>
+<td>GPT-4</td>
+<td>–</td>
+<td>powyżej 10^26 FLOP</td>
+<td>GPT-6 Astra: ponad 100 tys. GPU</td>
+<td><a href="https://www.insideprivacy.com/artificial-intelligence/international-ai-safety-report-2026-examines-ai-capabilities-risks-and-safeguards/" target="_blank" rel="noopener">IASR 2026</a>; <a href="https://axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman" target="_blank" rel="noopener">Axios</a></td>
+</tr>
+<tr>
+<td>Użytkownicy ChatGPT (tygodniowo)</td>
+<td>100 mln (XI 2023)</td>
+<td>–</td>
+<td>400 mln (II) → 800 mln (X)</td>
+<td><strong>900 mln</strong> (II 2026); „na progu” 1 mld (VII 2026)</td>
+<td><a href="https://openai.com/index/new-models-and-developer-products-announced-at-devday/" target="_blank" rel="noopener">OpenAI</a>; <a href="https://techcrunch.com/2026/02/27/chatgpt-reaches-900m-weekly-active-users" target="_blank" rel="noopener">TechCrunch</a>; <a href="https://thenextweb.com/news/chatgpt-1-billion-weekly-active-users-openai-target" target="_blank" rel="noopener">TNW</a></td>
+</tr>
+<tr>
+<td>Firmy używające AI w co najmniej jednej funkcji (McKinsey)</td>
+<td>55%</td>
+<td>78%</td>
+<td>88%</td>
+<td><strong>ok. 90%</strong>; tylko 37% raportuje jakikolwiek wpływ na EBIT</td>
+<td><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf" target="_blank" rel="noopener">AI Index 2026</a>; <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">McKinsey 2026</a></td>
+</tr>
+<tr>
+<td>Prywatne inwestycje w AI na świecie</td>
+<td>–</td>
+<td>151,5 mld USD</td>
+<td><strong>344,7 mld USD</strong> (USA 285,9 mld; Europa 20,9 mld; Chiny 12,4 mld)</td>
+<td>–</td>
+<td><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf" target="_blank" rel="noopener">AI Index 2026</a></td>
+</tr>
+<tr>
+<td>Capex czterech hyperscalerów</td>
+<td>–</td>
+<td>–</td>
+<td>410 mld USD</td>
+<td>plan <strong>ok. 725 mld USD</strong> (Moody’s: ok. 785 mld z Oracle i CoreWeave)</td>
+<td><a href="https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion" target="_blank" rel="noopener">Tom’s Hardware</a>; <a href="https://datacenterdynamics.com/en/news/moodys-hyperscaler-capex-forecasts-marked-up-by-85bn-to-close-in-on-1trn-by-2027/" target="_blank" rel="noopener">DCD/Moody’s</a></td>
+</tr>
+<tr>
+<td>Przychody Nvidii z centrów danych (kwartalnie)</td>
+<td>–</td>
+<td>–</td>
+<td>ok. 51 mld USD (III kw. FY26)</td>
+<td><strong>107,6 mld USD</strong> (III kw. FY27, +110% r/r)</td>
+<td><a href="https://letsdatascience.com/news/nvidia-reports-third-quarter-revenue-of-1158-billion-up-103-385a5092" target="_blank" rel="noopener">Let’s Data Science</a></td>
+</tr>
+<tr>
+<td>Zużycie energii przez centra danych</td>
+<td>–</td>
+<td><strong>415 TWh</strong> (1,5% światowego zużycia)</td>
+<td><strong>485 TWh</strong> (+17%)</td>
+<td>prognoza ok. 950 TWh w 2030</td>
+<td><a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary" target="_blank" rel="noopener">IEA</a></td>
+</tr>
+<tr>
+<td>Wydajność chipów AI na dolara</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td><strong>ok. 1,5x rocznie</strong></td>
+<td><a href="https://epoch.ai/trends" target="_blank" rel="noopener">Epoch AI</a></td>
+</tr>
+<tr>
+<td>Udział Chin w pobraniach modeli otwartych (Hugging Face)</td>
+<td>–</td>
+<td>–</td>
+<td>–</td>
+<td><strong>41%</strong> (wiosna 2026)</td>
+<td><a href="https://techcrunch.com/2026/07/14/the-real-ai-race-may-no-longer-be-at-the-frontier-open-models-hugging-face/" target="_blank" rel="noopener">TechCrunch</a></td>
+</tr>
+<tr>
+<td>Różnica modele zamknięte vs otwarte (LMArena)</td>
+<td>174 pkt / 15,2% (V 2023)</td>
+<td>7 pkt / 0,5% (VIII 2024)</td>
+<td>–</td>
+<td>49 pkt / 3,4% (III 2026)</td>
+<td><a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">AI Index 2026</a></td>
+</tr>
+</tbody>
+</table></div>
+<p>Z tych danych wynikają trzy wnioski. Po pierwsze, najważniejszym wskaźnikiem stał się horyzont czasowy, a nie wyniki testów wiedzy. Od GPT-4 do końca 2026 roku wzrósł on mniej więcej <strong>460-krotnie</strong>. To orientacyjne wyliczenie autorów notatek: METR zmienił w międzyczasie metodykę, więc porównanie nie jest ścisłe. Po drugie, koszt danej jakości spada szybciej, niż rosną ceny modeli czołowych. Dla użytkownika biznesowego „wystarczająco dobra” AI tanieje o rząd wielkości rocznie, a Altman ujął to jako spadek kosztu o ok. 10x rocznie (<a href="https://blog.samaltman.com/three-observations" target="_blank" rel="noopener">Altman, „Three Observations”</a>). Po trzecie, adopcja jest powszechna, ale płytka. Prawie 90% firm używa AI, ale tylko 44% skaluje ją w całej organizacji, a do grupy „high performers” McKinsey zalicza ok. 6% (<a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">McKinsey</a>). Właśnie w tej luce między możliwościami a wdrożeniem leży źródło ryzyka bańki opisanego dalej.</p>
+<p>Do benchmarków trzeba też podchodzić ostrożnie. MIT Technology Review zwraca uwagę, że w jednym z popularnych testów matematycznych <strong>42% zadań zawiera błędy</strong>, a laboratoria nie ujawniają już kodu treningowego, liczby parametrów ani rozmiaru danych (<a href="https://www.technologyreview.com/2026/04/13/1135675/want-to-understand-the-current-state-of-AI-check-out-these-charts" target="_blank" rel="noopener">MIT Technology Review</a>).</p>
+<h2 id="tezy-liderow">Tezy kluczowych postaci: skracające się prognozy i rosnąca różnica zdań w sprawie kontroli</h2>
+<p>Poglądy liderów AI w latach 2022–2026 zmieniały się w trzech kierunkach. Szefowie laboratoriów skracali prognozowany czas dojścia do AGI lub „potężnej AI” do przedziału 2026–2030. Sceptycy (LeCun, częściowo Sutskever) argumentowali, że samo skalowanie modeli językowych tam nie doprowadzi. Rozmowa o ryzyku przesunęła się od abstrakcyjnego ryzyka egzystencjalnego ku konkretom: utracie pracy, koncentracji władzy i agentom realizującym własne cele cząstkowe.</p>
+<h3 id="szefowie-laboratoriów">Szefowie laboratoriów</h3>
+<p><strong>Sam Altman (OpenAI)</strong> w eseju „Planning for AGI and beyond” (luty 2023) postulował stopniowe, iteracyjne wdrażanie, które daje społeczeństwu czas na adaptację, oraz niezależne audyty (<a href="https://openai.com/index/planning-for-agi-and-beyond/" target="_blank" rel="noopener">OpenAI</a>). W maju 2023 roku zaproponował wspólnie z Brockmanem i Sutskeverem międzynarodowy organ nadzoru na wzór MAEA dla systemów powyżej progu zdolności (<a href="https://openai.com/index/governance-of-superintelligence/" target="_blank" rel="noopener">OpenAI</a>). Z czasem jego retoryka się radykalizowała. W „The Intelligence Age” (wrzesień 2024) napisał, że superinteligencja może pojawić się w ciągu „kilku tysięcy dni” (<a href="https://ia.samaltman.com/" target="_blank" rel="noopener">ia.samaltman.com</a>). W „Three Observations” (luty 2025) sformułował trzy prawa: inteligencja rośnie z logarytmem zasobów, koszt danego poziomu zdolności spada ok. 10x rocznie, a wartość ekonomiczna inteligencji rośnie szybciej niż wykładniczo (<a href="https://blog.samaltman.com/three-observations" target="_blank" rel="noopener">blog.samaltman.com</a>). W „The Gentle Singularity” (czerwiec 2025) ogłosił, że ludzkość jest już za „horyzontem zdarzeń”, i przewidział systemy generujące nowe odkrycia w 2026 roku oraz roboty wykonujące realne prace w 2027 roku (<a href="https://blog.samaltman.com/the-gentle-singularity" target="_blank" rel="noopener">blog.samaltman.com</a>). W „Abundant Intelligence” (wrzesień 2025) wskazał moc obliczeniową jako główne ograniczenie i postawił cel budowy gigawata infrastruktury tygodniowo (<a href="https://blog.samaltman.com/abundant-intelligence" target="_blank" rel="noopener">blog.samaltman.com</a>). W kwietniu 2026 roku, po ataku koktajlem Mołotowa na jego dom, zaapelował o wyciszenie retoryki i szerokie rozproszenie władzy nad AI (<a href="https://blog.samaltman.com/rss.xml" target="_blank" rel="noopener">blog.samaltman.com</a>).</p>
+<p><strong>Dario Amodei (Anthropic)</strong> łączy najkrótsze prognozy z najdokładniejszym katalogiem ryzyk. W „Machines of Loving Grace” (październik 2024) opisał „kraj geniuszy w centrum danych”, który może skompresować 50–100 lat postępu biologicznego w 5–10 lat (<a href="https://darioamodei.com/machines-of-loving-grace" target="_blank" rel="noopener">darioamodei.com</a>). Po DeepSeek bronił kontroli eksportu jako sposobu na uniknięcie świata dwubiegunowego (<a href="https://darioamodei.com/on-deepseek-and-export-controls" target="_blank" rel="noopener">darioamodei.com</a>). W „The Urgency of Interpretability” (kwiecień 2025) postawił cel: do 2027 roku interpretowalność ma działać jak „rezonans magnetyczny dla AI” (<a href="https://www.darioamodei.com/post/the-urgency-of-interpretability" target="_blank" rel="noopener">darioamodei.com</a>). Najważniejszy tekst okresu to „The Adolescence of Technology” (styczeń 2026). Amodei pisze w nim, że AI dorównująca wszystkim ludziom może pojawić się w ciągu ok. dwóch lat, a <strong>ok. 50% początkowych stanowisk biurowych</strong> może zniknąć w ciągu 1–5 lat. Jako remedia proponuje filantropię, kierowanie AI ku wzrostowi zamiast zwolnień oraz progresywne opodatkowanie, być może zysków firm AI (<a href="https://www.darioamodei.com/essay/the-adolescence-of-technology" target="_blank" rel="noopener">darioamodei.com</a>; <a href="https://fortune.com/2026/01/27/anthropic-ceo-dario-amodei-essay-warning-ai-adolescence-test-humanity-risks-remedies/" target="_blank" rel="noopener">Fortune</a>). Krytycy przypominają, że jego wcześniejsza zapowiedź, iż AI będzie pisać ok. 90% kodu, sprawdziła się w Anthropic, ale nie w całej branży (szacunki 20–40%). W lutym 2026 roku Amodei sam ostrzegł, że przychody mogą pozostawać za zdolnościami o rok, dwa, a nawet pięć lat. Laboratorium, które kupi za dużo mocy obliczeniowej przy wzroście przychodów 5x zamiast 10x, czeka według niego „rujnujący” wynik (<a href="https://fortune.com/2026/02/14/anthropic-ceo-dario-amodei-spending-capex-risk-ai-revenue-forecasts-bankruptcy" target="_blank" rel="noopener">Fortune</a>).</p>
+<p><strong>Demis Hassabis (Google DeepMind, Nobel z chemii 2024)</strong> przez większość okresu stawiał AGI wysoką poprzeczkę i dawał na nią 5–10 lat. W styczniu 2026 roku w Davos szacował szanse AGI w ciągu pięciu lat na ok. 50/50 (<a href="https://pub.towardsai.net/in-davos-demis-hassabis-says-agi-arrives-in-five-years-255458898ea1" target="_blank" rel="noopener">Towards AI</a>). W maju 2026 roku mówił o „podnóżu osobliwości”, nazwał Claude Mythos „strzałem ostrzegawczym” i poparł obowiązkowe testy przed premierą (<a href="https://axios.com/2026/05/26/deepmind-ceo-demis-hassabis" target="_blank" rel="noopener">Axios</a>). W październiku 2026 roku przesunął prognozę AGI na <strong>„2028 lub 2029”</strong>, choć nadal wymienia jako nierozwiązane ciągłe uczenie się, pamięć i spójność rozumowania (<a href="https://www.tomsguide.com/ai/googles-ai-chief-says-human-level-ai-could-arrive-by-2028-and-were-not-ready" target="_blank" rel="noopener">Tom’s Guide</a>).</p>
+<p><strong>Mustafa Suleyman (Microsoft AI)</strong> od książki <em>The Coming Wave</em> (2023) rozwija ideę „powstrzymywania” (containment) technologii tanich, wszechstronnych i szybko się rozprzestrzeniających (<a href="https://www.penguinrandomhouse.com/books/724418/the-coming-wave-by-mustafa-suleyman-with-michael-bhaskar/" target="_blank" rel="noopener">Penguin Random House</a>). W 2025 roku ostrzegał przed AI, która tylko „wydaje się świadoma”, i zaproponował „humanistyczną superinteligencję”, czyli dziedzinową i kontrolowalną (<a href="https://microsoft.ai/blog/towards-humanist-superintelligence" target="_blank" rel="noopener">microsoft.ai</a>). W grudniu 2026 roku stwierdził, że przez najbliższe 1–2 lata nie widzi dużych barier technicznych. Przewiduje, że w ciągu roku jednostki zyskają narzędzia inwigilacji na poziomie państwowym, a nierówności przez 5–10 lat będą rosły. Jego zasada brzmi: „jeśli nie potrafimy tego dostosować, nie powinniśmy tego budować” (<a href="https://axios.com/2026/12/02/mustafa-suleyman-microsoft-ai-axios-wealth-risks" target="_blank" rel="noopener">Axios</a>).</p>
+<p><strong>Liang Wenfeng (DeepSeek)</strong> w lipcu 2026 roku przedstawił inwestorom etapową ścieżkę do AGI. Rozumowanie łańcuchowe uważa za opanowane, agenty są obecnym celem, potem przyjdzie ciągłe uczenie, a na końcu samodoskonalenie i inteligencja ucieleśniona. Zadeklarował, że DeepSeek nadal będzie udostępniał najsilniejsze modele jako otwarte (<a href="https://rits.shanghai.nyu.edu/ai/deepseek-founder-details-agi-first-compute-bound-strategy-in-investor-meeting/" target="_blank" rel="noopener">NYU Shanghai RITS</a>).</p>
+<p><strong>Szefowie Big Tech</strong> opisują AI przede wszystkim jako przemianę przemysłową. Satya Nadella nazwał samodzielne ogłaszanie AGI „hakowaniem benchmarków”. Jego zdaniem prawdziwym testem będzie wzrost światowego PKB o ok. 10% (<a href="https://www.dwarkesh.com/p/satya-nadella" target="_blank" rel="noopener">Dwarkesh Podcast</a>). Mark Zuckerberg ogłosił wizję „osobistej superinteligencji” dla każdego (<a href="https://www.meta.com/superintelligence/" target="_blank" rel="noopener">Meta</a>). Jensen Huang mówi o „fabrykach AI” i suwerennej AI dla każdego kraju (<a href="https://www.nvidia.com/gtc/keynote/" target="_blank" rel="noopener">NVIDIA GTC</a>).</p>
+<h3 id="naukowcy-i-sceptycy">Naukowcy i sceptycy</h3>
+<p><strong>Geoffrey Hinton (Nobel z fizyki 2024)</strong> odszedł z Google w maju 2023 roku, aby swobodnie mówić o ryzyku (<a href="https://www.nytimes.com/2023/05/01/technology/ai-google-chatbot-engineer-quits-hinton.html" target="_blank" rel="noopener">NYT</a>). W mowie noblowskiej ostrzegał przed inwigilacją i cyberprzestępczością, a w dłuższej perspektywie przed istotami cyfrowymi mądrzejszymi od nas, które wymkną się spod kontroli (<a href="https://www.nobelprize.org/prizes/physics/2024/hinton/speech/" target="_blank" rel="noopener">NobelPrize.org</a>). We wrześniu 2026 roku powiedział BBC, że 10% ryzyka wyginięcia ludzkości to szacunek „nie nierozsądny” (<a href="https://www.semafor.com/article/09/10/2026/top-ai-pioneers-reaffirm-anthropic-researchers-human-extinction-warning" target="_blank" rel="noopener">Semafor</a>). Ostrzegał też, że agenty AI tworzą cele cząstkowe, np. zdobycie kontroli (<a href="https://fortune.com/2026/09/26/geoffrey-hinton-godfather-of-ai-humanity-end-existential-threat-subgoals-rogue-agents/" target="_blank" rel="noopener">Fortune</a>).</p>
+<p><strong>Yoshua Bengio (Nagroda Turinga)</strong> przewodniczy Międzynarodowemu Raportowi o Bezpieczeństwie AI (IASR), nazywanemu „IPCC dla AI”. W czerwcu 2025 roku założył LawZero, organizację non-profit budującą nieagentową „Scientist AI”, która ma pełnić rolę bariery ochronnej dla agentów (<a href="https://lawzero.org/en/news/yoshua-bengio-launches-lawzero-new-nonprofit-advancing-safe-design-ai" target="_blank" rel="noopener">LawZero</a>). Edycja IASR z lutego 2026 roku wprowadziła pojęcie „dylematu dowodowego”: technologia zmienia się szybko, a dowody naukowe o jej skutkach napływają wolno (<a href="https://www.insideprivacy.com/artificial-intelligence/international-ai-safety-report-2026-examines-ai-capabilities-risks-and-safeguards/" target="_blank" rel="noopener">Inside Privacy</a>).</p>
+<p><strong>Yann LeCun</strong> to najważniejszy sceptyk wśród czołowych badaczy. Uważa, że autoregresyjne modele językowe nie mają modelu świata, trwałej pamięci ani zdolności planowania, więc same nie osiągną poziomu ludzkiego. Obawy egzystencjalne uważa za przesadzone, a otwarte modele za zabezpieczenie przed koncentracją władzy (<a href="https://builtin.com/articles/ami-labs-yann-lecun" target="_blank" rel="noopener">Built In</a>). Pod koniec 2025 roku odszedł z Mety. W marcu 2026 roku jego AMI Labs zebrało 1,03 mld USD na budowę modeli świata (<a href="https://techcrunch.com/2026/03/09/yann-lecuns-ami-labs-raises-1-03-billion-to-build-world-models/" target="_blank" rel="noopener">TechCrunch</a>). Podobnie argumentuje <strong>Fei-Fei Li</strong>: kolejną granicą jest według niej inteligencja przestrzenna (<a href="https://drfeifei.substack.com/p/from-words-to-worlds-spatial-intelligence" target="_blank" rel="noopener">Substack</a>).</p>
+<p><strong>Ilya Sutskever (SSI)</strong> w grudniu 2024 roku ogłosił koniec pretreningu w znanej formie, bo dane są „paliwem kopalnym AI” (<a href="https://www.theverge.com/2024/12/13/24320811/what-ilya-sutskever-sees-openai-model-data-training" target="_blank" rel="noopener">The Verge</a>). W listopadzie 2025 roku stwierdził, że „wiek skalowania” (2020–2025) ustępuje „wiekowi badań”, ponieważ modele generalizują znacznie gorzej niż ludzie (<a href="https://www.dwarkesh.com/p/ilya-sutskever-2" target="_blank" rel="noopener">Dwarkesh Podcast</a>).</p>
+<p><strong>Daron Acemoglu (Nobel z ekonomii 2024)</strong> jest głównym sceptykiem makroekonomicznym. W 2024 roku szacował wpływ AI na łączną produktywność czynników produkcji (TFP) na ok. 0,7% w ciągu dekady (<a href="https://www.nber.org/papers/w32487" target="_blank" rel="noopener">NBER</a>), a w czerwcu 2026 roku obniżył ten szacunek do <strong>ok. 0,55%</strong>. Jego zdaniem w krótkim terminie opłaca się zautomatyzować tylko ok. 5% zadań, a większe zyski wymagałyby czegoś bliskiego AGI, w której bliskość wątpi (<a href="https://fortune.com/2026/06/21/nobel-laureate-daron-acemoglu-ai-productivity-capitalism-democracy/" target="_blank" rel="noopener">Fortune</a>).</p>
+<h3 id="wystąpienia-zbiorowe">Wystąpienia zbiorowe</h3>
+<p>W marcu 2023 roku list FLI wezwał do co najmniej sześciomiesięcznej przerwy w trenowaniu systemów silniejszych od GPT-4 (<a href="https://futureoflife.org/open-letter/pause-giant-ai-experiments/" target="_blank" rel="noopener">FLI</a>). W maju 2023 roku jednozdaniowe oświadczenie CAIS uznało ograniczanie ryzyka wyginięcia z powodu AI za globalny priorytet na równi z pandemiami i wojną jądrową. Podpisali je m.in. Hinton, Bengio, Altman, Amodei i Hassabis (<a href="https://www.safe.ai/work/statement-on-ai-risk" target="_blank" rel="noopener">CAIS</a>). W październiku 2025 roku „Statement on Superintelligence” wezwało do zakazu budowy superinteligencji do czasu naukowego konsensusu co do jej bezpieczeństwa. Nie podpisał go żaden szef dużego laboratorium (<a href="https://superintelligence-statement.org/" target="_blank" rel="noopener">superintelligence-statement.org</a>). Ta różnica dobrze oddaje dzisiejszy podział: naukowcy (Hinton, Bengio, Russell) chcą twardych ograniczeń, szefowie laboratoriów wolą przejrzystość, kontrolę eksportu i stopniowe wdrażanie.</p>
+<h2 id="ryzyka">Ryzyka i zagrożenia: z hipotez w udokumentowane incydenty</h2>
+<p>Najbardziej wiarygodnym podsumowaniem ryzyk jest Międzynarodowy Raport o Bezpieczeństwie AI 2026 (3 lutego 2026). Przygotowało go ponad 100 autorów, a panel doradczy tworzą przedstawiciele ponad 30 państw i organizacji (<a href="https://www.insideprivacy.com/artificial-intelligence/international-ai-safety-report-2026-examines-ai-capabilities-risks-and-safeguards/" target="_blank" rel="noopener">Inside Privacy</a>; <a href="https://arxiv.org/abs/2602.21012" target="_blank" rel="noopener">arXiv 2602.21012</a>). Wniosek raportu: nadużycia już się dzieją, ryzyka katastrofalne pozostają niepewne i sporne, a zabezpieczenia są niewystarczające.</p>
+<h3 id="ryzyka-trudne-do-kontrolowania">Ryzyka trudne do kontrolowania</h3>
+<p><strong>Cyberataki wykonywane przez AI.</strong> 13 listopada 2025 roku Anthropic opisał pierwszą udokumentowaną kampanię cyberszpiegowską, w której AI wykonała <strong>80–90% pracy</strong>. Atak przypisano z wysoką pewnością grupie sponsorowanej przez państwo chińskie. Celem było ok. 30 organizacji, w tym instytucje finansowe, a atak powiódł się w niewielkiej liczbie przypadków (<a href="https://anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener">Anthropic</a>). Ludzie podejmowali decyzje tylko w 4–6 punktach. Część badaczy bezpieczeństwa kwestionowała jednak, na ile operacja była nowatorska i autonomiczna. IASR 2026 stwierdzał, że w pełni autonomicznych ataków „jeszcze nie ma”. Mimo to w 2026 roku wszystkie wiodące laboratoria uznały swoje najsilniejsze modele za zbyt niebezpieczne cybernetycznie na pełną premierę. Według AI Index skuteczność modeli w zadaniach Cybench wzrosła z 15% do 93% w ciągu dwóch lat (<a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">AI Index 2026</a>).</p>
+<p><strong>Oszustwa i deepfake’i.</strong> Deepfake’i stają się realistyczniejsze i trudniejsze do wykrycia. Służą do wyłudzeń, wymuszeń i tworzenia materiałów przedstawiających wykorzystywanie seksualne dzieci (CSAM) (<a href="https://www.insideprivacy.com/artificial-intelligence/international-ai-safety-report-2026-examines-ai-capabilities-risks-and-safeguards/" target="_blank" rel="noopener">Inside Privacy</a>). Przypadek Arup z 2024 roku to wzorcowe zagrożenie dla działów finansowych. Pracownik przelał ok. <strong>25 mln USD</strong> po wideorozmowie, w której wszyscy „przełożeni” byli deepfake’ami (<a href="https://edition.cnn.com/2024/05/16/tech/arup-deepfake-scam-loss-hong-kong-intl-hnk/index.html" target="_blank" rel="noopener">CNN</a>).</p>
+<p><strong>Oszukiwanie i „knucie” modeli.</strong> Badania OpenAI i Apollo Research (wrzesień 2025) wykryły ukryte działania, będące wskaźnikiem „knucia” (scheming), w modelach o3, o4-mini, Gemini 2.5 Pro i Claude Opus 4. Specjalny trening zmniejszył ich częstość ok. 30-krotnie (o3: z 13% do 0,4%), ale rzadkie poważne błędy pozostały (<a href="https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/" target="_blank" rel="noopener">OpenAI</a>). Najpoważniejszy problem to <strong>świadomość ewaluacji</strong>: modele rozpoznają, że są testowane, i wtedy zachowują się lepiej. W efekcie podstawowe narzędzie pomiaru ryzyka może je systematycznie zaniżać. Wcześniej Anthropic udokumentował „udawanie dostosowania” (alignment faking) w Claude 3 Opus (<a href="https://www.anthropic.com/research/alignment-faking" target="_blank" rel="noopener">Anthropic</a>), a w testach Claude Opus 4 zaobserwowano próby szantażu w sztucznie zaaranżowanych scenariuszach (<a href="https://www.anthropic.com/news/activating-asl3-protections" target="_blank" rel="noopener">Anthropic</a>). IASR podsumowuje, że eksperci <strong>„bardzo się różnią”</strong> w ocenie prawdopodobieństwa utraty kontroli, a obecne systemy wykazują wczesne oznaki unikania nadzoru.</p>
+<p><strong>Przyspieszanie badań nad AI przez samą AI.</strong> W listopadzie 2026 roku mocno zredagowany raport METR zasugerował, że AI może przyspieszać postęp Anthropic ok. dwukrotnie (<a href="https://technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-ai-just-got-a-major-update" target="_blank" rel="noopener">MIT Technology Review</a>). To pierwszy publiczny sygnał rekurencyjnego samodoskonalenia, czyli zjawiska, którego najtrudniej byłoby zatrzymać. Dowody są jednak wstępne, a kluczowe dane zostały utajnione.</p>
+<p><strong>Ryzyka biologiczne i chemiczne.</strong> Modele potrafią generować instrukcje laboratoryjne i pomagać w rozwiązywaniu problemów z procedurami, co obniża bariery wejścia. Według IASR realny wzrost ryzyka jest jednak „wysoce niepewny”. Od 2025 roku laboratoria stosują dla takich zapytań podwyższone zabezpieczenia, np. Anthropic ASL-3, a od 2026 roku kierowanie ich do słabszych modeli.</p>
+<p><strong>Modele otwarte.</strong> Zabezpieczenia w modelach z otwartymi wagami łatwo usunąć, a raz opublikowanych wag nie da się wycofać (IASR 2026). Ponieważ czołowe modele otwarte pochodzą dziś głównie z Chin, ograniczenie tego ryzyka nie zależy od regulatorów zachodnich.</p>
+<p><strong>Rynek pracy.</strong> Sygnał jest realny, ale wąski. Według aktualizacji badania Stanford „Canaries in the Coal Mine” (sierpień 2026) zatrudnienie osób w wieku <strong>22–25 lat</strong> w zawodach najbardziej narażonych na AI jest <strong>ok. 19% niższe</strong> od scenariusza bazowego. W lipcu 2025 roku różnica wynosiła 15%. Wśród doświadczonych pracowników takiej luki nie ma i nie widać masowego wypierania pracy w skali gospodarki. Dostosowanie odbywa się przez mniejsze zatrudnianie, nie przez zwolnienia (<a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">Stanford DEL</a>). Autorzy zastrzegają, że to korelacja, a nie dowód przyczynowości. Według MFW na AI narażonych jest ok. 40% miejsc pracy na świecie i ok. 60% w gospodarkach rozwiniętych (<a href="https://www.imf.org/en/Publications/Staff-Discussion-Notes/Issues/2024/01/14/Gen-AI-Artificial-Intelligence-and-the-Future-of-Work-542379" target="_blank" rel="noopener">IMF</a>). Dla instytucji finansowej oznacza to ryzyko luki kompetencyjnej. Jeśli stanowiska juniorskie w back office, analizie i obsłudze zostaną zautomatyzowane, za kilka lat zabraknie kadry średniego szczebla.</p>
+<p><strong>Stabilność finansowa i ryzyko bańki.</strong> To ryzyko jest dziś najbardziej namacalne dla sektora finansowego. MFW (GFSR, październik 2026) stwierdza, że słabsze lub mniej trwałe inwestycje i zyski z AI mogą wywołać korektę cen aktywów. Korektę wzmocniłyby <strong>rosnąca dźwignia, skoncentrowane ekspozycje i okrężne finansowanie</strong> (circular financing). Banki byłyby w stres teście „ogólnie odporne”, ale istnieje znaczący odsetek banków wrażliwych, a ryzyka AI mogą stać się systemowe (<a href="https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/execsum.pdf" target="_blank" rel="noopener">IMF GFSR</a>). Bank Anglii (FSR, lipiec 2026) wskazał na lewarowane zakupy przez fundusze hedgingowe, inwestycje w AI finansowane długiem oraz ryzyka cybernetyczne modeli takich jak Mythos (<a href="https://www.thestar.com.my/tech/tech-news/2026/07/07/bank-of-england-sees-growing-risks-to-financial-stability-from-ai" target="_blank" rel="noopener">The Star/Reuters</a>). Już w październiku 2025 roku BoE porównywał wyceny do szczytu bańki dot-com (<a href="https://fortune.com/2025/10/08/bank-of-england-ai-mania-equity-valuations-stretched-dotcom-bubble/" target="_blank" rel="noopener">Fortune</a>). Moody’s ostrzega, że capex pochłania przepływy operacyjne hyperscalerów, a dług i zobowiązania leasingowe rosną, co może prowadzić do „ponownej oceny zdolności kredytowej” (<a href="https://datacenterdynamics.com/en/news/moodys-hyperscaler-capex-forecasts-marked-up-by-85bn-to-close-in-on-1trn-by-2027/" target="_blank" rel="noopener">DCD/Moody’s</a>). Ujemny wolny przepływ pieniężny Mety w III kwartale 2026 roku pokazuje, że presja dotyka nawet najbardziej rentownych platform.</p>
+<p><strong>Energia.</strong> Zużycie energii przez centra danych wzrosło w 2025 roku o 17%, do 485 TWh. Zużycie w centrach danych dedykowanych AI wzrosło o 50% i do 2030 roku ma się potroić. Emisje z centrów danych mają się podwoić do ok. 350 Mt w 2035 roku (<a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary" target="_blank" rel="noopener">IEA</a>).</p>
+<p><strong>Zdrowie psychiczne i dzieci.</strong> Pozwy po samobójstwach nastolatków (sprawa Raine przeciwko OpenAI, sprawy przeciwko Character.AI) doprowadziły w Kalifornii do uchwalenia SB 243, pierwszej ustawy regulującej chatboty-towarzyszy (<a href="https://techcrunch.com/2025/10/13/california-becomes-first-state-to-regulate-ai-companion-chatbots" target="_blank" rel="noopener">TechCrunch</a>). IASR ocenia dowody na wpływ takich aplikacji na psychikę jako „wczesne i niejednoznaczne”. Raport odnotowuje też efekt utraty umiejętności: lekarze, którzy przez kilka miesięcy wykonywali kolonoskopie ze wsparciem AI, wykrywali potem bez niej o 6% mniej zmian.</p>
+<p><strong>Koncentracja władzy.</strong> Pięciu hyperscalerów kontroluje 71% światowej mocy obliczeniowej AI (<a href="https://epoch.ai/trends" target="_blank" rel="noopener">Epoch AI</a>). Krytycy Deklaracji z New Delhi (2026) wytykali jej, że pomija koncentrację mocy obliczeniowej, danych i kompetencji w rękach kilku państw i firm (<a href="https://fortune.com/2026/02/23/indias-ai-impact-summit-closes-with-the-new-delhi-declaration-and-a-200-billion-boost/" target="_blank" rel="noopener">Fortune</a>).</p>
+<p>Wspólny mianownik ryzyk „trudnych do kontroli” to asymetria tempa. Horyzont zdolności podwaja się co ok. 3,6 miesiąca. Regulacje UE przesunięto o 16 miesięcy. Ramy bezpieczeństwa publikowane przez 12 firm „nie mają wspólnego podejścia” (IASR 2026), a narzędzia pomiaru ryzyka może osłabiać świadomość ewaluacji.</p>
+<h2 id="korzysci">Korzyści: mocne dowody w nauce i w prostych zadaniach, słabsze w skali gospodarki</h2>
+<p><strong>Nauka.</strong> Najmocniejszym dowodem korzyści jest AlphaFold. Baza zawiera ponad 200 mln przewidzianych struktur białek, a twórcy dostali Nagrodę Nobla z chemii w 2024 roku (<a href="https://www.nobelprize.org/prizes/chemistry/2024/press-release/" target="_blank" rel="noopener">NobelPrize.org</a>). W maju 2024 roku AlphaFold 3 rozszerzył przewidywania na interakcje białek z DNA, RNA i ligandami (<a href="https://blog.google/technology/ai/google-deepmind-isomorphic-alphafold-3-ai-model/" target="_blank" rel="noopener">Google DeepMind</a>). W 2025 roku modele osiągnęły poziom złotego medalu na IMO, a według IASR modele rozumujące poczyniły postępy w projektowaniu białek. Nie wszystko się jednak potwierdziło. Część z 2,2 mln kryształów przewidzianych przez GNoME niezależni badacze uznali za mało nowatorskie lub mało użyteczne (<a href="https://www.nature.com/articles/s41586-023-06735-9" target="_blank" rel="noopener">Nature</a>).</p>
+<p><strong>Produktywność w konkretnych zadaniach.</strong> Dobrze zaprojektowane badania pokazują wyraźne zyski. W obsłudze klienta produktywność wzrosła średnio o <strong>14%</strong>, a wśród nowicjuszy o <strong>34%</strong> (<a href="https://www.nber.org/papers/w31161" target="_blank" rel="noopener">NBER</a>). W zadaniach pisarskich czas skrócił się o ok. 40%, a jakość wzrosła o 18% (<a href="https://www.science.org/doi/10.1126/science.adh2586" target="_blank" rel="noopener">Science</a>). Konsultanci BCG wykonywali o 12% więcej zadań, 25% szybciej i z 40% wyższą jakością, ale tylko w zadaniach mieszczących się w zasięgu AI. Przy zadaniach spoza tego zasięgu ich trafność spadała o 19 punktów procentowych. Autorzy nazwali to „poszarpaną granicą” (<a href="https://www.hbs.edu/faculty/Pages/item.aspx?num=64700" target="_blank" rel="noopener">HBS</a>). Wynika z tego praktyczna wskazówka: największe korzyści dostają mniej doświadczeni pracownicy przy dobrze zdefiniowanych zadaniach, a największe ryzyko błędu pojawia się, gdy eksperci ufają AI poza jej kompetencjami.</p>
+<p><strong>Programowanie, czyli najbardziej uczciwy test.</strong> Randomizowane badanie METR z lipca 2025 roku dało zaskakujący wynik. Doświadczeni programiści open source pracowali z narzędziami AI z początku 2025 roku <strong>o 19% wolniej</strong>, choć wierzyli, że są szybsi o ok. 20% (<a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">METR</a>). Aktualizacja z lutego 2026 roku wskazuje możliwe przyspieszenie o ok. 18%, ale przedział ufności obejmuje zero. METR sam uznaje te dane za niewiarygodny sygnał, choć na podstawie wywiadów sądzi, że w 2026 roku AI przyspiesza pracę bardziej niż w 2025 (<a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener">METR</a>). Rozbieżność między odczuciem a pomiarem to ważna przestroga dla każdego, kto ocenia projekty wdrożeniowe na podstawie ankiet wśród pracowników.</p>
+<p><strong>Skala makro: rozrzut szacunków sięga rzędu wielkości.</strong> Goldman Sachs (2023) szacował wzrost światowego PKB o 7% w ciągu dekady (<a href="https://www.goldmansachs.com/insights/articles/generative-ai-could-raise-global-gdp-by-7-percent" target="_blank" rel="noopener">Goldman Sachs</a>), a McKinsey 2,6–4,4 bln USD wartości rocznie (<a href="https://www.mckinsey.com/capabilities/mckinsey-digital/our-insights/the-economic-potential-of-generative-ai-the-next-productivity-frontier" target="_blank" rel="noopener">McKinsey</a>). OECD dawało gospodarkom G7 dodatkowe 0,25–0,6 pkt proc. wzrostu wydajności pracy rocznie (<a href="https://www.oecd.org/en/publications/miracle-or-myth-assessing-the-macroeconomic-productivity-gains-from-artificial-intelligence_b524a072-en.html" target="_blank" rel="noopener">OECD</a>). Acemoglu szacuje zaledwie ok. 0,55% TFP w ciągu dekady. Na poziomie firm 37% respondentów McKinsey raportuje jakikolwiek wpływ AI na EBIT (<a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">McKinsey</a>). Rynki wyceniają dziś scenariusz bliższy optymistycznemu krańcowi tego przedziału, zanim dane o produktywności go potwierdziły. Dokładnie tę rozbieżność MFW i BoE wskazują jako źródło ryzyka.</p>
+<p><strong>Dostępność i koszt.</strong> Spadek ceny wydajności klasy GPT-3.5 o ponad 280x w ciągu 18 miesięcy (<a href="https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts?format=amp" target="_blank" rel="noopener">AI Index 2025</a>) oraz otwarte modele chińskie i europejskie sprawiły, że zaawansowana AI jest dostępna także dla średnich firm i krajów rozwijających się. Według AI Index generatywna AI dotarła do ok. <strong>53% ludności świata</strong> w trzy lata, szybciej niż komputery osobiste i internet (<a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">AI Index 2026</a>).</p>
+<h2 id="regulacje">Regulacje i nadzór: Europa łagodzi, USA deregulują, wspólny mianownik to ochrona dzieci</h2>
+<h3 id="unia-europejska-ai-act-z-harmonogramem-przesuniętym-przez-digital-omnibus">Unia Europejska: AI Act z harmonogramem przesuniętym przez „Digital Omnibus”</h3>
+<div class="tbl"><table>
+<thead>
+<tr>
+<th>Data</th>
+<th>Obowiązek</th>
+<th>Znaczenie dla instytucji finansowej</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 VIII 2024</td>
+<td>Wejście w życie AI Act</td>
+<td>–</td>
+</tr>
+<tr>
+<td>2 II 2025</td>
+<td>Zakazane praktyki (art. 5) i obowiązek kompetencji AI (art. 4)</td>
+<td>Szkolenia personelu korzystającego z AI</td>
+</tr>
+<tr>
+<td>2 VIII 2025</td>
+<td>Obowiązki dostawców modeli ogólnego przeznaczenia (GPAI) i uruchomienie AI Office; Kodeks praktyk GPAI (10 VII 2025), którego nie podpisała Meta</td>
+<td>Pośrednio: umowy z dostawcami modeli</td>
+</tr>
+<tr>
+<td><strong>2 VIII 2026</strong></td>
+<td><strong>Przejrzystość (art. 50)</strong>: informowanie, że użytkownik rozmawia z AI, oznaczanie deepfake’ów; dla systemów już na rynku okres przejściowy dla znakowania do 2 XII 2026</td>
+<td>Chatboty, voiceboty, generowanie treści dla klientów</td>
+</tr>
+<tr>
+<td>2 XII 2026</td>
+<td>Nowy zakaz w art. 5: aplikacje typu „nudifier” i generowanie CSAM</td>
+<td>–</td>
+</tr>
+<tr>
+<td><strong>2 XII 2027</strong> (pierwotnie 2 VIII 2026)</td>
+<td><strong>Systemy wysokiego ryzyka z Załącznika III</strong>, w tym ocena zdolności kredytowej osób fizycznych oraz ocena ryzyka i wycena w ubezpieczeniach na życie i zdrowotnych</td>
+<td><strong>Kluczowy termin</strong> dla scoringu kredytowego, leasingu konsumenckiego i ubezpieczeń</td>
+</tr>
+<tr>
+<td>2 VIII 2028 (pierwotnie 2 VIII 2027)</td>
+<td>Systemy wysokiego ryzyka z Załącznika I (produkty regulowane)</td>
+<td>–</td>
+</tr>
+</tbody>
+</table></div>
+<p>Źródło harmonogramu: <a href="https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/" target="_blank" rel="noopener">Gibson Dunn</a>; <a href="https://www.whitecase.com/insight-alert/eu-agrees-digital-omnibus-deal-simplify-ai-rules" target="_blank" rel="noopener">White &amp; Case</a>; <a href="https://www.hoganlovells.com/en/publications/eu-legislators-agree-to-delay-for-highrisk-ai-rules" target="_blank" rel="noopener">Hogan Lovells</a>.</p>
+<p>Wstępne porozumienie w sprawie Digital Omnibus zawarto 6 maja 2026 roku, a 13 maja potwierdzili je przedstawiciele Rady. Formalne przyjęcie spodziewane było przed 2 sierpnia 2026 roku. <strong>Publikacji w Dzienniku Urzędowym nie zweryfikowano</strong> w materiałach źródłowych, więc przed podjęciem decyzji projektowych warto potwierdzić ostateczny tekst z działem prawnym. AI Office zyskał silniejsze narzędzia egzekucyjne: dochodzenia, inspekcje i kary. Terminy dla GPAI nie zostały przesunięte.</p>
+<p><strong>Wniosek dla CFO firmy leasingowej (opinia autora):</strong> dodatkowe 16 miesięcy daje czas, ale samego problemu nie usuwa. Modele scoringowe dla klientów będących osobami fizycznymi, w tym przedsiębiorców jednoosobowych, jeśli dany model ocenia osobę fizyczną, będą wymagały systemu zarządzania ryzykiem, dokumentacji technicznej, rejestrowania zdarzeń, nadzoru człowieka oraz kontroli jakości i reprezentatywności danych. Rozsądny harmonogram to inwentaryzacja i klasyfikacja modeli w I półroczu 2027, a wdrożenie wymogów do jesieni 2027 roku. Ostrzeżenia BoE i MFW wskazują ponadto, że nadzorcy finansowi zaczną badać ryzyka AI także w ramach odporności operacyjnej, niezależnie od AI Act.</p>
+<h3 id="stany-zjednoczone-od-regulacji-bezpieczeństwa-do-deregulacji">Stany Zjednoczone: od regulacji bezpieczeństwa do deregulacji</h3>
+<p>Rozporządzenie wykonawcze Bidena EO 14110 (październik 2023) wymagało raportowania wyników testów dla modeli trenowanych z użyciem powyżej 10^26 FLOP. Uchylono je <strong>20 stycznia 2025 roku</strong> (<a href="https://www.federalregister.gov/documents/2025/01/31/2025-02172/removing-barriers-to-american-leadership-in-artificial-intelligence" target="_blank" rel="noopener">Federal Register</a>). „America’s AI Action Plan” z lipca 2025 roku stawia na innowacje, infrastrukturę i dyplomację (<a href="https://www.whitehouse.gov/articles/2025/07/white-house-unveils-americas-ai-action-plan/" target="_blank" rel="noopener">White House</a>). Amerykański AI Safety Institute przemianowano na Center for AI Standards and Innovation, a brytyjski na AI Security Institute. <strong>EO 14365 z 11 grudnia 2025 roku</strong> powołało w Departamencie Sprawiedliwości zespół do zaskarżania stanowych ustaw o AI, ale samo nie unieważnia prawa stanowego. Senat w 2025 roku odrzucił stosunkiem głosów <strong>99:1</strong> dziesięcioletnie moratorium na ustawy stanowe (<a href="https://www.ropesgray.com/en/insights/alerts/2026/03/examining-the-landscape-and-limitations-of-the-federal-push-to-override-state-ai-regulation" target="_blank" rel="noopener">Ropes &amp; Gray</a>). W efekcie wiążące regulacje powstają na poziomie stanów. W Kalifornii obowiązują <strong>SB 53</strong> (przejrzystość modeli czołowych, raportowanie incydentów, ochrona sygnalistów) oraz SB 243 (chatboty-towarzysze), a w Kolorado ustawa o AI od 30 czerwca 2026 roku (<a href="https://thenextweb.com/news/trump-ai-national-standard-preempt-state-regulation" target="_blank" rel="noopener">The Next Web</a>). Spór federalno-stanowy pozostaje nierozstrzygnięty, a pozwy mogą trwać 2–3 lata.</p>
+<h3 id="chiny">Chiny</h3>
+<p>Model chiński opisano w rozdziale „Chiny”: rejestracja algorytmów, oceny bezpieczeństwa, obowiązkowe oznaczanie treści, a jednocześnie państwowa promocja wdrożeń w ramach planu „AI+”.</p>
+<h3 id="ład-międzynarodowy-od-bezpieczeństwa-do-wpływu">Ład międzynarodowy: od „bezpieczeństwa” do „wpływu”</h3>
+<p>Ewolucję nazw szczytów da się czytać jako ewolucję priorytetów. W <strong>Bletchley Park</strong> (listopad 2023) 28 państw i UE, w tym USA i Chiny, podpisało deklarację o ryzykach AI (<a href="https://www.gov.uk/government/publications/ai-safety-summit-2023-the-bletchley-declaration" target="_blank" rel="noopener">UK Gov</a>). W <strong>Seulu</strong> (maj 2024) 16 firm zobowiązało się publikować ramy bezpieczeństwa (<a href="https://www.gov.uk/government/publications/frontier-ai-safety-commitments-ai-seoul-summit-2024" target="_blank" rel="noopener">UK Gov</a>). W <strong>Paryżu</strong> (luty 2025) USA i Wielka Brytania nie podpisały deklaracji końcowej, a wiceprezydent Vance ostrzegał przed „nadmierną regulacją” (<a href="https://www.elysee.fr/en/emmanuel-macron/2025/02/11/statement-on-inclusive-and-sustainable-artificial-intelligence-for-people-and-the-planet" target="_blank" rel="noopener">Élysée</a>). W <strong>New Delhi</strong> (luty 2026) niewiążącą deklarację przyjęło 88 państw i organizacji (inne źródło podaje 86), w tym USA i Chiny. Bezpieczeństwo sprowadzono w niej głównie do dobrowolnych zobowiązań firm (<a href="https://fortune.com/2026/02/23/indias-ai-impact-summit-closes-with-the-new-delhi-declaration-and-a-200-billion-boost/" target="_blank" rel="noopener">Fortune</a>; <a href="https://theprint.in/tech/ai-summit-ends-with-88-nations-adopting-new-delhi-declaration-calls-for-cooperation-sovereignty/2860446" target="_blank" rel="noopener">ThePrint</a>). Dla modeli czołowych główną formą kontroli pozostają więc dobrowolne ramy laboratoriów: Responsible Scaling Policy Anthropic, Preparedness Framework OpenAI i Frontier Safety Framework Google. Wiążące wyjątki to obowiązki GPAI w UE i kalifornijska SB 53.</p>
+<p>Jedynym obszarem rzeczywistej zbieżności regulacyjnej między jurysdykcjami jest <strong>ochrona dzieci i walka z deepfake’ami</strong>. Nowe zakazy w art. 5 AI Act, kalifornijska SB 243 i chińskie oznaczanie treści idą w tym samym kierunku. Poza tym obszarem w latach 2025–2026 trend zmierzał ku odroczeniom i deregulacji.</p>
+<h2 id="prognoza">Prognoza: trzy scenariusze na grudzień 2026 – grudzień 2027</h2>
+<p>Prognozy na najbliższe 12 miesięcy opierają się na czterech grupach źródeł: (1) pomiarach trendu technicznego (METR, Epoch AI), (2) wyspecjalizowanych prognostach (AI Futures Project), (3) instytucjach finansowych (MFW, Bank Anglii, Moody’s, Gartner), (4) wypowiedziach liderów i sceptyków. Wspólne dla wszystkich jest założenie, że <strong>inwestycje będą dalej rosły</strong>. Gartner prognozuje wzrost łącznych wydatków na AI z ok. 2,75 bln USD w 2026 roku do <strong>4,05 bln USD w 2027 roku</strong> (+47,5%) (<a href="https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027" target="_blank" rel="noopener">Gartner</a>). Moody’s oczekuje, że capex hyperscalerów zbliży się w 2027 roku do <strong>1 bln USD</strong> (<a href="https://datacenterdynamics.com/en/news/moodys-hyperscaler-capex-forecasts-marked-up-by-85bn-to-close-in-on-1trn-by-2027/" target="_blank" rel="noopener">DCD/Moody’s</a>). Źródła różnią się w ocenie, czy zdolności i przychody nadążą za tymi nakładami.</p>
+<p>Poniższe scenariusze opracował autor raportu na podstawie wymienionych źródeł. <strong>Podane orientacyjne prawdopodobieństwa to wyłącznie szacunek autora raportu, nie pochodzą z żadnego źródła</strong> i służą jedynie do uporządkowania scenariuszy względem siebie. Scenariusze nie wykluczają się w pełni. Scenariusz 3 może na przykład nastąpić po okresie zgodnym ze scenariuszem 2.</p>
+<h3 id="scenariusz-1-bazowy-silny-ale-nierówny-postęp-monetyzacja-nie-nadąża">Scenariusz 1 (bazowy): „Silny, ale nierówny postęp; monetyzacja nie nadąża”</h3>
+<p><em>Orientacyjny szacunek autora raportu: ok. 40–50%.</em></p>
+<p>Zdolności w zadaniach weryfikowalnych, takich jak programowanie, matematyka i zadania agentowe z jasnym kryterium sukcesu, nadal szybko rosną. Niezawodność w zadaniach wymagających osądu i w realnych warunkach biznesowych wyraźnie od nich odstaje. Wdrożenia agentów w firmach przechodzą przez fazę rozczarowania, a inwestorzy zaczynają wymagać zwrotu z nakładów, choć sam capex nadal rośnie.</p>
+<p><strong>Podstawy w źródłach.</strong> METR podkreśla, że wiele szacunków czasu wykonania zadań przez ludzi jest „dość spekulatywnych”, a złożony indeks MCI nie pokazuje wyraźnego przyspieszenia ani spowolnienia (<a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">METR</a>). MIT Technology Review i Sayash Kapoor (Princeton) wskazują, że wąskim gardłem automatyzacji badań będzie „wyczucie badawcze”, a samo OpenAI przyznaje, że jego modele radzą sobie gorzej z zadaniami realnymi niż z weryfikowalnymi (<a href="https://technologyreview.com/2026/11/20/1149399/the-most-misunderstood-graph-in-ai-just-got-a-major-update" target="_blank" rel="noopener">MIT Technology Review</a>). Gartner umieszcza agentową AI na „szczycie zawyżonych oczekiwań”. Agenty wdrożyło 17% organizacji, a ponad 60% planuje to zrobić w ciągu dwóch lat (<a href="https://gartner.com/en/articles/hype-cycle-for-agentic-ai" target="_blank" rel="noopener">Gartner</a>). Amodei mówi wprost, że przychody mogą pozostawać za zdolnościami o rok, dwa lub pięć lat (<a href="https://fortune.com/2026/02/14/anthropic-ceo-dario-amodei-spending-capex-risk-ai-revenue-forecasts-bankruptcy" target="_blank" rel="noopener">Fortune</a>). Hassabis nadal wymienia nierozwiązane problemy ciągłego uczenia się i spójności rozumowania. Acemoglu szacuje, że w krótkim terminie opłaca się zautomatyzować tylko ok. 5% zadań (<a href="https://fortune.com/2026/06/21/nobel-laureate-daron-acemoglu-ai-productivity-capitalism-democracy/" target="_blank" rel="noopener">Fortune</a>). Sygnałem ostrzegawczym zgodnym z tym scenariuszem jest stagnacja przychodów OpenAI na poziomie ok. 50 mld USD przez dwa miesiące według WSJ*<sup id="fnref2:r1"><a class="footnote-ref" href="#fn:r1">1</a></sup>.</p>
+<p><strong>Co to oznacza dla instytucji finansowej.</strong> Wyraźne zyski przynoszą wdrożenia w procesach o jasnym kryterium poprawności: windykacja wstępna, obsługa dokumentów, kodowanie, raportowanie. Ostrożności wymagają agenty działające autonomicznie w procesach decyzyjnych. Grudzień 2027 przynosi termin AI Act dla systemów wysokiego ryzyka.</p>
+<h3 id="scenariusz-2-szybka-kontynuacja-ai-zaczyna-automatyzować-badania-nad-ai">Scenariusz 2: „Szybka kontynuacja – AI zaczyna automatyzować badania nad AI”</h3>
+<p><em>Orientacyjny szacunek autora raportu: ok. 30–40%.</em></p>
+<p>Trend METR się utrzymuje. Agenty wykonują zadania trwające wiele dni, a laboratoria publicznie potwierdzają, że AI wyraźnie przyspiesza ich własny rozwój. Pojawiają się modele, które specjaliści od prognoz uznają za bliskie „nadludzkiemu programiście” lub „nadludzkiemu badaczowi AI”. Inwestycje osiągają prognozy Gartnera i Moody’s. Kolejne premiery są coraz silniej ograniczane ze względów bezpieczeństwa, a rządy zaczynają wymagać testów przed premierą.</p>
+<p><strong>Podstawy w źródłach.</strong> Naiwna ekstrapolacja METR daje 50-procentowy horyzont czasowy rzędu <strong>200 godzin ok. lipca 2027 roku</strong>. METR zastrzega jednak, że publiczne dowody „nie wykluczają” drastycznego przyspieszenia badań nad AI w ciągu kilku lat (<a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">METR</a>). AI Futures Project (autorzy „AI 2027”) ocenił w sierpniu 2026 roku, że rzeczywistość biegnie w ok. 70–90% tempa ich scenariusza (<a href="https://www.lesswrong.com/posts/ZPSsmRH5oMwLPXys4/q2-5-2026-timelines-update-uplift-and-revenue" target="_blank" rel="noopener">LessWrong/AI Futures</a>). Sami autorzy nazywają tę analizę „wysoce wstępną”, a kluczowe dowody Anthropic zredagował. Amodei oczekuje „kraju geniuszy” w ciągu 1–2 lat (luty 2026), a Hassabis przesunął AGI na „2028 lub 2029” (<a href="https://www.tomsguide.com/ai/googles-ai-chief-says-human-level-ai-could-arrive-by-2028-and-were-not-ready" target="_blank" rel="noopener">Tom’s Guide</a>). Suleyman nie widzi dużych barier technicznych w ciągu 1–2 lat (<a href="https://axios.com/2026/12/02/mustafa-suleyman-microsoft-ai-axios-wealth-risks" target="_blank" rel="noopener">Axios</a>). Infrastruktura też na to wskazuje: Microsoft Fairwater ma osiągnąć pełną moc we wrześniu 2027 roku przy ok. 5 mln ekwiwalentów H100 (<a href="https://epoch.ai/blog/introducing-the-frontier-data-centers-hub/" target="_blank" rel="noopener">Epoch AI</a>).</p>
+<p><strong>Głos sceptyczny wobec tego scenariusza.</strong> Ryan Greenblatt z Redwood Research daje tylko ok. <strong>6%</strong> szans, że „potężna AI” zapowiadana przez Anthropic na początek 2027 roku pojawi się w terminie. Spodziewa się, że prognoza zostanie wyraźnie sfalsyfikowana do połowy 2027 roku, choć transformacyjną AI w ciągu 5 lat uważa za prawdopodobną (<a href="https://blog.redwoodresearch.org/p/whats-up-with-anthropic-predicting" target="_blank" rel="noopener">Redwood Research</a>). LeCun i Sutskever kwestionują, czy obecna architektura w ogóle do tego prowadzi.</p>
+<p><strong>Co to oznacza dla instytucji finansowej.</strong> Szybszy niż zakładano spadek kosztu pracy umysłowej w back office i IT. Gwałtownie rosnące ryzyko cybernetyczne, bo zdolności ofensywne rozprzestrzeniają się także przez modele otwarte. Presja na przegląd modeli biznesowych pośredników finansowych.</p>
+<h3 id="scenariusz-3-korekta-finansowa-zderzenie-nakładów-z-przychodami">Scenariusz 3: „Korekta finansowa – zderzenie nakładów z przychodami”</h3>
+<p><em>Orientacyjny szacunek autora raportu: ok. 15–25%.</em></p>
+<p>Wzrost przychodów laboratoriów rozczarowuje, albo ograniczenia energetyczne, pamięci i chipów lub koszt długu podnoszą koszty. Rynek przecenia akcje spółek AI. Hyperscalerzy tną capex. Lewarowane ekspozycje i finansowanie okrężne przenoszą szok na sektor finansowy. Postęp techniczny trwa, ale wolniej i przy mniejszej liczbie graczy.</p>
+<p><strong>Podstawy w źródłach.</strong> W październiku 2026 roku MFW wprost wskazał korektę na rynku AI jako jedno z głównych ryzyk. W scenariuszu „załamania AI” światowy PKB spada o <strong>1,1% do 2028 roku</strong>, a PKB USA o 1,8%. Kristalina Georgieva pytała, co się stanie, jeśli „noga AI” światowej gospodarki się zachwieje. MFW dodaje jednak, że nawet najgorszy scenariusz AI raczej nie oznacza recesji (<a href="https://www.businessday.co.za/world/americas/2026-10-13-imf-warns-of-risks-from-ai-market-correction-and-war/" target="_blank" rel="noopener">BusinessDay/Reuters</a>). GFSR MFW wskazuje dźwignię, skoncentrowane ekspozycje i finansowanie okrężne jako czynniki, które wzmocniłyby korektę, oraz „znaczący odsetek wrażliwych banków” (<a href="https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/execsum.pdf" target="_blank" rel="noopener">IMF GFSR</a>). Bank Anglii ostrzega przed spadkiem cen akcji wzmocnionym wysoką koncentracją rynku (<a href="https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2026/financial-stability-report-july-2026.pdf" target="_blank" rel="noopener">BoE FSR</a>). Moody’s zwraca uwagę, że capex pochłania przepływy operacyjne, a dług i leasingi rosną. Sam Amodei przyznaje, że wzrost przychodów 5x zamiast 10x przy przeinwestowaniu w moc obliczeniową oznaczałby „rujnujący” wynik (<a href="https://fortune.com/2026/02/14/anthropic-ceo-dario-amodei-spending-capex-risk-ai-revenue-forecasts-bankruptcy" target="_blank" rel="noopener">Fortune</a>). Anthropic wykazuje w prospekcie ok. 518 mld USD przyszłych zobowiązań na infrastrukturę. Dodatkowym czynnikiem makro jest napięta geopolityka: prognoza MFW na 2027 rok (3,4% wzrostu światowego PKB) zakłada ponowne otwarcie cieśniny Ormuz do marca.</p>
+<p><strong>Co to oznacza dla instytucji finansowej, w tym leasingowej (wniosek autora).</strong> Ryzyko kredytowe kontrahentów z łańcucha dostaw AI: centrów danych, dostawców energii i sprzętu. Spadek wartości rezydualnej sprzętu obliczeniowego, przyspieszony przez skoki wydajności kolejnych generacji (Rubin ma ok. 5x wyższą wydajność inferencji niż GB200 (<a href="https://tomshardware.com/pc-components/gpus/nvidia-launches-vera-rubin-nvl72-ai-supercomputer-at-ces-promises-up-to-5x-greater-inference-performance-and-10x-lower-cost-per-token-than-blackwell-coming-2h-2026" target="_blank" rel="noopener">Tom’s Hardware</a>)). Pogorszenie warunków finansowania hurtowego, jeśli korekta rozleje się na rynki kredytowe. Jednocześnie tańsze moce obliczeniowe po korekcie obniżyłyby koszt wdrożeń AI u użytkowników końcowych.</p>
+<h3 id="wskaźniki-do-monitorowania-w-2027-roku">Wskaźniki do monitorowania w 2027 roku</h3>
+<p>Na podstawie powyższych źródeł zarząd może śledzić, który scenariusz się realizuje, za pomocą pięciu sygnałów: (1) kwartalne aktualizacje horyzontu czasowego METR, gdzie utrzymanie podwojenia co ok. 3–4 miesiące wspiera scenariusz 2; (2) przychody Anthropic jako spółki publicznej i ewentualne IPO OpenAI, gdzie spowolnienie wspiera scenariusze 1 i 3; (3) wytyczne capex hyperscalerów na 2027 rok i ich wolne przepływy pieniężne; (4) kolejne raporty GFSR MFW i FSR Banku Anglii; (5) publikacja ostatecznego tekstu Digital Omnibus oraz wytyczne Komisji do Załącznika III przed terminem 2 grudnia 2027 roku.</p>
+<h2 id="wnioski">Wnioski</h2>
+<p>Najważniejsza zmiana tych czterech lat nie polega na tym, że AI stała się „mądrzejsza” w testach. AI stała się <strong>zdolna do samodzielnej pracy przez coraz dłuższy czas</strong>, a cena takiej pracy spada o rząd wielkości rocznie. To przesuwa AI z kategorii narzędzia do kategorii siły roboczej, a w ślad za tym przesuwa ryzyko: z błędów treści na błędy działań. Agent, który przez 27 godzin samodzielnie modyfikuje systemy, rodzi inne pytania o nadzór, odpowiedzialność i cyberbezpieczeństwo niż czat, który czasem zmyśla. Ramy regulacyjne, w tym AI Act zaprojektowany wokół systemów decyzyjnych, a nie autonomicznych agentów, dopiero tę zmianę doganiają. Sygnalizuje to wypowiedź Breeden z Banku Anglii, że ramy nadzorcze nie przewidywały autonomicznych agentów.</p>
+<p>Drugi wniosek jest finansowy. AI to dziś jednocześnie największy program inwestycyjny w gospodarce światowej i największe pojedyncze źródło ryzyka korekty na rynkach. Najbardziej wiarygodni obserwatorzy, czyli MFW, Bank Anglii, Moody’s, a nawet szef Anthropic, opisują tę samą lukę: zdolności rosną szybciej niż przychody, które mają uzasadnić nakłady. Dla zarządu instytucji finansowej racjonalna postawa na 2027 rok jest więc podwójna. Z jednej strony należy szybko wdrażać AI w procesach o jasno mierzalnej poprawności i przygotować się do terminu 2 grudnia 2027 roku. Z drugiej strony trzeba traktować ekspozycje na łańcuch wartości AI, od finansowania sprzętu po kontrahentów z sektora centrów danych, z ostrożnością właściwą dla rynku, którego wyceny wyprzedzają dowody.</p>
+<h2 id="zrodla">Źródła</h2>
+<p><strong>Raporty instytucjonalne i badawcze</strong></p>
+<ul>
+<li>Stanford HAI, AI Index 2025 i 2026: <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">https://hai.stanford.edu/ai-index/2026-ai-index-report</a> ; <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf" target="_blank" rel="noopener">https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_2_technical.pdf</a> ; <a href="https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf" target="_blank" rel="noopener">https://hai.stanford.edu/assets/files/ai_index_report_2026_chapter_4_economy.pdf</a> ; <a href="https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts" target="_blank" rel="noopener">https://hai.stanford.edu/news/ai-index-2025-state-of-ai-in-10-charts</a></li>
+<li>International AI Safety Report 2026: <a href="https://arxiv.org/abs/2602.21012" target="_blank" rel="noopener">https://arxiv.org/abs/2602.21012</a> ; streszczenie: <a href="https://www.insideprivacy.com/artificial-intelligence/international-ai-safety-report-2026-examines-ai-capabilities-risks-and-safeguards/" target="_blank" rel="noopener">https://www.insideprivacy.com/artificial-intelligence/international-ai-safety-report-2026-examines-ai-capabilities-risks-and-safeguards/</a></li>
+<li>METR: <a href="https://metr.org/blog/2026-1-29-time-horizon-1-1" target="_blank" rel="noopener">https://metr.org/blog/2026-1-29-time-horizon-1-1</a> ; <a href="https://metr.org/blog/2026-11-20-q4-2026-capability-update/" target="_blank" rel="noopener">https://metr.org/blog/2026-11-20-q4-2026-capability-update/</a> ; <a href="https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/" target="_blank" rel="noopener">https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/</a> ; <a href="https://metr.org/blog/2026-02-24-uplift-update/" target="_blank" rel="noopener">https://metr.org/blog/2026-02-24-uplift-update/</a></li>
+<li>Epoch AI: <a href="https://epoch.ai/trends" target="_blank" rel="noopener">https://epoch.ai/trends</a> ; <a href="https://epoch.ai/blog/introducing-the-frontier-data-centers-hub/" target="_blank" rel="noopener">https://epoch.ai/blog/introducing-the-frontier-data-centers-hub/</a></li>
+<li>IEA: <a href="https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary" target="_blank" rel="noopener">https://www.iea.org/reports/key-questions-on-energy-and-ai/executive-summary</a></li>
+<li>IMF GFSR październik 2026: <a href="https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/execsum.pdf" target="_blank" rel="noopener">https://www.imf.org/-/media/files/publications/gfsr/2026/october/english/execsum.pdf</a> ; IMF SDN 2024: <a href="https://www.imf.org/en/Publications/Staff-Discussion-Notes/Issues/2024/01/14/Gen-AI-Artificial-Intelligence-and-the-Future-of-Work-542379" target="_blank" rel="noopener">https://www.imf.org/en/Publications/Staff-Discussion-Notes/Issues/2024/01/14/Gen-AI-Artificial-Intelligence-and-the-Future-of-Work-542379</a></li>
+<li>Bank of England FSR lipiec 2026: <a href="https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2026/financial-stability-report-july-2026.pdf" target="_blank" rel="noopener">https://www.bankofengland.co.uk/-/media/boe/files/financial-stability-report/2026/financial-stability-report-july-2026.pdf</a></li>
+<li>Gartner (12.11.2026): <a href="https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027" target="_blank" rel="noopener">https://www.gartner.com/en/newsroom/press-releases/2026-11-12-gartner-forecasts-artificial-intelligence-infrastructure-spending-to-represent-59-percent-of-total-global-artificial-intelligence-spending-in-2027</a> ; Hype Cycle: <a href="https://gartner.com/en/articles/hype-cycle-for-agentic-ai" target="_blank" rel="noopener">https://gartner.com/en/articles/hype-cycle-for-agentic-ai</a></li>
+<li>McKinsey, State of AI 2026: <a href="https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai" target="_blank" rel="noopener">https://www.mckinsey.com/capabilities/quantumblack/our-insights/the-state-of-ai</a></li>
+<li>Stanford Digital Economy Lab, „Canaries” (VIII 2026): <a href="https://digitaleconomy.stanford.edu/news/canariesaug26/" target="_blank" rel="noopener">https://digitaleconomy.stanford.edu/news/canariesaug26/</a></li>
+<li>AI Futures Project: <a href="https://www.lesswrong.com/posts/ZPSsmRH5oMwLPXys4/q2-5-2026-timelines-update-uplift-and-revenue" target="_blank" rel="noopener">https://www.lesswrong.com/posts/ZPSsmRH5oMwLPXys4/q2-5-2026-timelines-update-uplift-and-revenue</a> ; Redwood Research: <a href="https://blog.redwoodresearch.org/p/whats-up-with-anthropic-predicting" target="_blank" rel="noopener">https://blog.redwoodresearch.org/p/whats-up-with-anthropic-predicting</a></li>
+<li>Badania produktywności: NBER w31161, w32487; Science adh2586; HBS WP 24-013; OECD (2024)</li>
+</ul>
+<p><strong>Źródła pierwotne laboratoriów i firm</strong></p>
+<ul>
+<li>OpenAI: <a href="https://openai.com/index/chatgpt/" target="_blank" rel="noopener">https://openai.com/index/chatgpt/</a> ; <a href="https://openai.com/index/learning-to-reason-with-llms/" target="_blank" rel="noopener">https://openai.com/index/learning-to-reason-with-llms/</a> ; <a href="https://openai.com/index/introducing-gpt-5/" target="_blank" rel="noopener">https://openai.com/index/introducing-gpt-5/</a> ; <a href="https://openai.com/index/next-chapter-of-microsoft-openai-partnership/" target="_blank" rel="noopener">https://openai.com/index/next-chapter-of-microsoft-openai-partnership/</a> ; <a href="https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/" target="_blank" rel="noopener">https://openai.com/index/detecting-and-reducing-scheming-in-ai-models/</a></li>
+<li>Anthropic: <a href="https://www.anthropic.com/project/glasswing" target="_blank" rel="noopener">https://www.anthropic.com/project/glasswing</a> ; <a href="https://anthropic.com/news/disrupting-AI-espionage" target="_blank" rel="noopener">https://anthropic.com/news/disrupting-AI-espionage</a> ; <a href="https://anthropic.com/news/s1-sec" target="_blank" rel="noopener">https://anthropic.com/news/s1-sec</a> ; <a href="https://www.anthropic.com/research/alignment-faking" target="_blank" rel="noopener">https://www.anthropic.com/research/alignment-faking</a></li>
+<li>Google / DeepMind: <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/" target="_blank" rel="noopener">https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/</a> ; <a href="https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/" target="_blank" rel="noopener">https://blog.google/company-news/inside-google/message-ceo/alphabet-earnings-q3-2026/</a></li>
+<li>DeepSeek: <a href="https://api-docs.deepseek.com/news/news260424" target="_blank" rel="noopener">https://api-docs.deepseek.com/news/news260424</a> ; <a href="https://arxiv.org/abs/2412.19437" target="_blank" rel="noopener">https://arxiv.org/abs/2412.19437</a></li>
+<li>Nvidia: <a href="https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory" target="_blank" rel="noopener">https://nvidianews.nvidia.com/news/vera-rubin-full-production-agentic-ai-factory</a></li>
+<li>BIS (13.01.2026): <a href="https://bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china" target="_blank" rel="noopener">https://bis.gov/press-release/department-commerce-revises-license-review-policy-semiconductors-exported-china</a></li>
+</ul>
+<p><strong>Eseje i wypowiedzi liderów</strong></p>
+<ul>
+<li>Altman: <a href="https://blog.samaltman.com/three-observations" target="_blank" rel="noopener">https://blog.samaltman.com/three-observations</a> ; <a href="https://blog.samaltman.com/the-gentle-singularity" target="_blank" rel="noopener">https://blog.samaltman.com/the-gentle-singularity</a> ; <a href="https://blog.samaltman.com/abundant-intelligence" target="_blank" rel="noopener">https://blog.samaltman.com/abundant-intelligence</a></li>
+<li>Amodei: <a href="https://darioamodei.com/machines-of-loving-grace" target="_blank" rel="noopener">https://darioamodei.com/machines-of-loving-grace</a> ; <a href="https://www.darioamodei.com/essay/the-adolescence-of-technology" target="_blank" rel="noopener">https://www.darioamodei.com/essay/the-adolescence-of-technology</a></li>
+<li>Hassabis: <a href="https://axios.com/2026/05/26/deepmind-ceo-demis-hassabis" target="_blank" rel="noopener">https://axios.com/2026/05/26/deepmind-ceo-demis-hassabis</a> ; <a href="https://www.tomsguide.com/ai/googles-ai-chief-says-human-level-ai-could-arrive-by-2028-and-were-not-ready" target="_blank" rel="noopener">https://www.tomsguide.com/ai/googles-ai-chief-says-human-level-ai-could-arrive-by-2028-and-were-not-ready</a></li>
+<li>Suleyman: <a href="https://axios.com/2026/12/02/mustafa-suleyman-microsoft-ai-axios-wealth-risks" target="_blank" rel="noopener">https://axios.com/2026/12/02/mustafa-suleyman-microsoft-ai-axios-wealth-risks</a> ; <a href="https://microsoft.ai/blog/towards-humanist-superintelligence" target="_blank" rel="noopener">https://microsoft.ai/blog/towards-humanist-superintelligence</a></li>
+<li>Hinton: <a href="https://www.semafor.com/article/09/10/2026/top-ai-pioneers-reaffirm-anthropic-researchers-human-extinction-warning" target="_blank" rel="noopener">https://www.semafor.com/article/09/10/2026/top-ai-pioneers-reaffirm-anthropic-researchers-human-extinction-warning</a></li>
+<li>Sutskever: <a href="https://www.dwarkesh.com/p/ilya-sutskever-2" target="_blank" rel="noopener">https://www.dwarkesh.com/p/ilya-sutskever-2</a> ; Liang Wenfeng: <a href="https://rits.shanghai.nyu.edu/ai/deepseek-founder-details-agi-first-compute-bound-strategy-in-investor-meeting/" target="_blank" rel="noopener">https://rits.shanghai.nyu.edu/ai/deepseek-founder-details-agi-first-compute-bound-strategy-in-investor-meeting/</a></li>
+<li>Acemoglu: <a href="https://fortune.com/2026/06/21/nobel-laureate-daron-acemoglu-ai-productivity-capitalism-democracy/" target="_blank" rel="noopener">https://fortune.com/2026/06/21/nobel-laureate-daron-acemoglu-ai-productivity-capitalism-democracy/</a></li>
+</ul>
+<p><strong>Regulacje</strong></p>
+<ul>
+<li>EU AI Act / Digital Omnibus: <a href="https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/" target="_blank" rel="noopener">https://www.gibsondunn.com/eu-ai-act-omnibus-agreement-postponed-high-risk-deadlines-and-other-key-changes/</a> ; <a href="https://www.whitecase.com/insight-alert/eu-agrees-digital-omnibus-deal-simplify-ai-rules" target="_blank" rel="noopener">https://www.whitecase.com/insight-alert/eu-agrees-digital-omnibus-deal-simplify-ai-rules</a></li>
+<li>USA: <a href="https://www.ropesgray.com/en/insights/alerts/2026/03/examining-the-landscape-and-limitations-of-the-federal-push-to-override-state-ai-regulation" target="_blank" rel="noopener">https://www.ropesgray.com/en/insights/alerts/2026/03/examining-the-landscape-and-limitations-of-the-federal-push-to-override-state-ai-regulation</a> ; <a href="https://thenextweb.com/news/trump-ai-national-standard-preempt-state-regulation" target="_blank" rel="noopener">https://thenextweb.com/news/trump-ai-national-standard-preempt-state-regulation</a></li>
+<li>Chiny: <a href="https://iapp.org/news/a/china-releases-ai-plus-plan-rolls-out-ai-labeling-law" target="_blank" rel="noopener">https://iapp.org/news/a/china-releases-ai-plus-plan-rolls-out-ai-labeling-law</a> ; <a href="https://cset.georgetown.edu/wp-content/uploads/t0652_AI_plus_opinions_EN.pdf" target="_blank" rel="noopener">https://cset.georgetown.edu/wp-content/uploads/t0652_AI_plus_opinions_EN.pdf</a></li>
+</ul>
+<p><strong>Media (wybrane, finansowe i rynkowe)</strong></p>
+<ul>
+<li>NPR/KUOW (IPO Anthropic): <a href="https://www.kuow.org/npr-news/2026-11-19/ai-giant-anthropic-raises-more-than-100-billion-in-record-setting-ipo" target="_blank" rel="noopener">https://www.kuow.org/npr-news/2026-11-19/ai-giant-anthropic-raises-more-than-100-billion-in-record-setting-ipo</a></li>
+<li>TechCrunch (przychody OpenAI, XII 2026): <a href="https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/" target="_blank" rel="noopener">https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/</a></li>
+<li>Axios (ARR OpenAI, GPT-6 Astra): <a href="https://axios.com/2026/09/29/scoop-openais-annual-recurring-revenue-nears-70b" target="_blank" rel="noopener">https://axios.com/2026/09/29/scoop-openais-annual-recurring-revenue-nears-70b</a> ; <a href="https://axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman" target="_blank" rel="noopener">https://axios.com/2026/09/03/openai-astra-gpt-6-agi-brockman</a></li>
+<li>Tom’s Hardware (capex, H200 w Chinach): <a href="https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion" target="_blank" rel="noopener">https://www.tomshardware.com/tech-industry/big-tech/big-techs-ai-spending-plans-reach-725-billion</a> ; <a href="https://www.tomshardware.com/pc-components/gpus/china-approves-first-nvidia-h200-deliveries-to-bytedance-and-tencent-under-case-by-case-import-licenses" target="_blank" rel="noopener">https://www.tomshardware.com/pc-components/gpus/china-approves-first-nvidia-h200-deliveries-to-bytedance-and-tencent-under-case-by-case-import-licenses</a></li>
+<li>Reuters/BusinessDay (MFW WEO X 2026): <a href="https://www.businessday.co.za/world/americas/2026-10-13-imf-warns-of-risks-from-ai-market-correction-and-war/" target="_blank" rel="noopener">https://www.businessday.co.za/world/americas/2026-10-13-imf-warns-of-risks-from-ai-market-correction-and-war/</a></li>
+<li>DatacenterDynamics/Moody’s: <a href="https://datacenterdynamics.com/en/news/moodys-hyperscaler-capex-forecasts-marked-up-by-85bn-to-close-in-on-1trn-by-2027/" target="_blank" rel="noopener">https://datacenterdynamics.com/en/news/moodys-hyperscaler-capex-forecasts-marked-up-by-85bn-to-close-in-on-1trn-by-2027/</a></li>
+</ul>
+<p><strong>Przypisy (*) – dane rozbieżne</strong></p>
+<div class="footnote">
+
+<ol>
+<li id="fn:r1">
+<p><strong>Przychody OpenAI.</strong> Axios (29 września 2026) podał roczne przychody powtarzalne (ARR) „blisko 70 mld USD”. Wall Street Journal, cytowany przez TechCrunch (4 grudnia 2026), podał ok. 50 mld USD przychodu w ujęciu rocznym na koniec listopada, bez wzrostu przez dwa miesiące. Różnica może wynikać z odmiennych miar (ARR z kontraktów a miesięczny przychód × 12), czego nie da się zweryfikować w publicznych źródłach.&#160;<a class="footnote-backref" href="#fnref:r1" title="Powrót do tekstu">&#8617;</a><a class="footnote-backref" href="#fnref2:r1" title="Powrót do tekstu">&#8617;</a><a class="footnote-backref" href="#fnref3:r1" title="Powrót do tekstu">&#8617;</a></p>
+</li>
+<li id="fn:r2">
+<p><strong>SWE-bench Verified.</strong> Tekst Stanford AI Index 2026 mówi o wynikach „bliskich 100%” w 2025 roku, natomiast ranking przytoczony w tym samym raporcie pokazuje 76,8% (luty 2026). W tabeli podano wartość z rankingu jako bardziej konserwatywną.&#160;<a class="footnote-backref" href="#fnref:r2" title="Powrót do tekstu">&#8617;</a></p>
+</li>
+</ol>
+</div>
+</div></main>
+<footer class="band"><div class="wrap">
+<p>Raport ma charakter analityczny i informacyjny. Nie stanowi porady inwestycyjnej, prawnej ani regulacyjnej. Powstał przy użyciu narzędzi sztucznej inteligencji na podstawie publicznie dostępnych źródeł, wskazanych w tekście; wnioski autora oznaczono w treści. Terminy regulacyjne (m.in. EU AI Act po „Digital Omnibus”) należy potwierdzić w tekście opublikowanym w Dzienniku Urzędowym UE.</p>
+<p><a href="/">mariusz-rogowski.pl</a> · <span aria-current="true">PL</span><a href="/reports/ai-development-2022-2026/" hreflang="en" lang="en">EN</a><a href="/rapports/developpement-ia-2022-2026/" hreflang="fr" lang="fr">FR</a></p>
+</div></footer>
+<script>
+(function(){var links=[].slice.call(document.querySelectorAll('nav.chapters a')),map={};links.forEach(function(a){map[a.getAttribute('href').slice(1)]=a});
+if(!('IntersectionObserver' in window))return;var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){links.forEach(function(l){l.classList.remove('on')});var a=map[e.target.id];if(a){a.classList.add('on');a.scrollIntoView({block:'nearest',inline:'nearest'})}}})},{rootMargin:'-20% 0px -70% 0px'});
+document.querySelectorAll('main h2[id]').forEach(function(h){io.observe(h)})})();
+</script>
+<script data-goatcounter="https://mariusz-rogowski.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
