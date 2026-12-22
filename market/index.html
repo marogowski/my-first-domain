@@ -340,9 +340,34 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     return Number(offer.priceNet);
   }
 
-  /** Stawka VAT od opłat leasingowych/najmu – dla marży/zw. opłaty są i tak opodatkowane 23% */
-  function serviceVatCode(offer) {
-    return (offer.vat === 'marza' || offer.vat === 'zw') ? '23' : offer.vat;
+  /** Stawka VAT od leasingu operacyjnego i najmu: to usługa opodatkowana stawką podstawową 23%, także gdy sam towar ma stawkę obniżoną (np. wyrób medyczny 8%), zw. lub marżę */
+  function serviceVatCode(offer) { return '23'; }
+
+  /** Roczna stawka amortyzacji z Wykazu (zał. nr 1 do ustawy o CIT) – pole oferty taxRatePct lub domyślnie wg kategorii */
+  const KST_RATE = { car: 20, lcv: 20, truck: 20, agri: 14, construction: 20, industrial: 14, medical: 20, forklift: 14, it: 30 };
+  function taxRate(offer) { return (Number(offer.taxRatePct) || KST_RATE[offer.category] || 20) / 100; }
+  /** Min. okres leasingu operacyjnego: 40% normatywnego okresu amortyzacji (art. 17b ust. 1 pkt 1 CIT / 23b PIT) */
+  function minLeaseTerm(offer) { return Math.ceil(0.4 * 12 / taxRate(offer) - 1e-9); }
+  /** Hipotetyczna wartość netto w % (art. 17a pkt 6 CIT: metoda degresywna, współczynnik 3) – najwyższa dla 12 możliwych miesięcy startu */
+  function hypNetPct(rate, term) {
+    let mx = 0;
+    for (let m = 1; m <= 12; m++) {
+      let v = 100, mo = m, a = 300 * rate;
+      for (let t = 1; t <= term; t++) { if (++mo > 12) { mo = 1; a = Math.max(v * rate * 3, 100 * rate); } v = Math.max(0, v - a / 12); }
+      mx = Math.max(mx, v);
+    }
+    return Math.ceil(mx - 1e-9);
+  }
+  /** Dopuszczalne okresy i minimalny wykup dla danej formy */
+  function leaseTerms(offer, kind) {
+    const t = ((offer.modes[kind] || {}).terms || []).map(Number);
+    if (kind !== 'lease_op') return t;
+    const mn = minLeaseTerm(offer), f = t.filter((x) => x >= mn);
+    return f.length ? f : [mn];
+  }
+  function minRvPct(offer, kind, term) {
+    const c = (offer.modes[kind] || {}), base = Number(c.minRvPct != null ? c.minRvPct : 1);
+    return kind === 'lease_op' ? Math.max(base, hypNetPct(taxRate(offer), term)) : base;
   }
 
   // ------------------------------------------------------------------ ZAKUP
@@ -395,9 +420,9 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
   function calcLease(offer, p, kind) {
     const cfg = (offer.modes && offer.modes[kind]) || {};
     const base = financingBase(offer);
-    const term = clamp(Math.round(Number(p.term || cfg.terms && cfg.terms[0] || 36)), Number(cfg.minTerm || 12), Number(cfg.maxTerm || 84));
+    const term = clamp(Math.round(Number(p.term || cfg.terms && cfg.terms[0] || 36)), Math.max(Number(cfg.minTerm || 12), kind === 'lease_op' ? minLeaseTerm(offer) : 0), Number(cfg.maxTerm || 84));
     const downPct = clamp(Number(p.downPct != null ? p.downPct : cfg.defaultDownPct || 10), Number(cfg.minDownPct || 0), Number(cfg.maxDownPct || 45));
-    let rvMin = Number(cfg.minRvPct != null ? cfg.minRvPct : 1), rvMax = Number(cfg.maxRvPct != null ? cfg.maxRvPct : 40);
+    const rvMin = minRvPct(offer, kind, term), rvMax = Math.max(rvMin, Number(cfg.maxRvPct != null ? cfg.maxRvPct : 40));
     const rvPct = clamp(Number(p.rvPct != null ? p.rvPct : cfg.defaultRvPct || rvMin), rvMin, rvMax);
     const annual = Number(cfg.ratePct ?? 9) / 100;
     const i = annual / 12;
@@ -409,8 +434,8 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     const financed = r2(base - down);
     const inst = pmt(i, term, financed, rv);
     const installmentNet = r2(inst);
-    const vc = serviceVatCode(offer);
-    const vr = vatRate(vc);
+    const special = offer.vat === 'marza' || offer.vat === 'zw';
+    const vr = vatRate(kind === 'lease_op' || special ? serviceVatCode(offer) : offer.vat); // LF = dostawa towaru, stawka towaru
     const totalNet = r2(down + installmentNet * term + rv + fee);
     const res = {
       mode: kind, term, downPct, rvPct, ratePct: annual * 100, prepFeePct: feePct,
@@ -427,16 +452,16 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
       res.vatUpfront = 0;
       res.upfrontNet = r2(down + fee); res.upfrontGross = r2(res.downGross + res.feeGross);
       res.monthlyNet = installmentNet; res.monthlyGross = res.installmentGross;
-      res.taxNote = 'Raty netto stanowią koszt uzyskania przychodu; VAT od każdej raty do odliczenia (dla aut osobowych wg limitów 50%/100%).';
+      res.taxNote = 'Raty netto stanowią koszt uzyskania przychodu; VAT od każdej raty do odliczenia (dla aut osobowych 50% lub 100%). Auta osobowe: spłata wartości w kosztach do limitu 100/150/225 tys. zł (art. 16 ust. 1 pkt 49a CIT). Min. okres ' + minLeaseTerm(offer) + ' mies. (art. 17b CIT).';
     } else {
-      // Leasing finansowy: VAT od całej wartości przedmiotu płatny z góry, raty bez VAT (część odsetkowa zw.)
-      const vatUp = r2(base * vatRate(offer.vat === 'marza' || offer.vat === 'zw' ? '0' : offer.vat));
+      // Leasing finansowy = dostawa towarów: VAT z góry od sumy opłat (wstępna + raty z odsetkami + wykup), art. 7 ust. 1 pkt 2 i art. 29a ust. 1 ustawy o VAT
+      const vatUp = special ? 0 : r2((down + installmentNet * term + rv) * vr);
       res.vatUpfront = vatUp;
       res.installmentGross = installmentNet;
       res.downGross = down; res.rvGross = rv; res.feeGross = r2(fee * (1 + vr));
       res.upfrontNet = r2(down + fee); res.upfrontGross = r2(down + res.feeGross + vatUp);
       res.monthlyNet = installmentNet; res.monthlyGross = installmentNet;
-      res.taxNote = 'Przedmiot w ewidencji korzystającego (amortyzacja); VAT od całej wartości płatny z pierwszą fakturą; w kosztach część odsetkowa rat.';
+      res.taxNote = 'Przedmiot w ewidencji korzystającego (amortyzacja); VAT od sumy opłat (kapitał i odsetki) płatny z pierwszą fakturą; w kosztach amortyzacja i część odsetkowa rat.';
     }
     return res;
   }
@@ -559,7 +584,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     ['lease_op', 'ltr', 'lease_fin'].forEach((m) => {
       if (!offer.modes || !offer.modes[m] || !offer.modes[m].enabled) return;
       const cfg = offer.modes[m];
-      const q = quote(offer, m, { term: cfg.terms ? cfg.terms[cfg.terms.length - 1] : undefined, downPct: m === 'ltr' ? 0 : cfg.maxDownPct ? Math.min(20, cfg.maxDownPct) : 10, rvPct: cfg.defaultRvPct });
+      const q = quote(offer, m, { term: cfg.terms ? (m === 'lease_op' ? leaseTerms(offer, m) : cfg.terms).slice(-1)[0] : undefined, downPct: m === 'ltr' ? 0 : cfg.maxDownPct ? Math.min(20, cfg.maxDownPct) : 10, rvPct: cfg.defaultRvPct });
       if (best === null || q.monthlyNet < best.monthlyNet) best = { mode: m, monthlyNet: q.monthlyNet, monthlyGross: q.monthlyGross };
     });
     return best;
@@ -570,7 +595,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     lease_op: 'Leasing operacyjny', lease_fin: 'Leasing finansowy'
   };
 
-  return { r2, clamp, vatRate, grossFromNet, netFromGross, pmt, schedule, quote, calcStaticInsurance, calcServices, fromMonthly, MODE_LABELS };
+  return { r2, clamp, vatRate, grossFromNet, netFromGross, pmt, schedule, quote, calcStaticInsurance, calcServices, fromMonthly, leaseTerms, minRvPct, minLeaseTerm, taxRate, MODE_LABELS };
 });
 
 /* ---- shared/validators.js ---- */
@@ -846,7 +871,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
 })(typeof self !== 'undefined' ? self : this, function (C) {
   'use strict';
 
-  const version = '2026-11-26b';
+  const version = '2026-12-22a';
 
   const settings = {
     brand: 'AssetMarket',
@@ -955,7 +980,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     offer({ id: 'o4', title: 'Volkswagen Crafter 35 L3H3 2.0 TDI', make: 'Volkswagen', model: 'Crafter', category: 'lcv', body: 'Furgon', condition: 'exlease', year: 2022, mileage: 121000, fuel: 'Diesel', gearbox: 'Manualna', power: '140 KM', color: 'Biały', location: 'Magnice', partnerId: 'p2', priceNet: 98500, badges: ['history', 'inspection'], hue: 30, features: ['Zabudowa regałowa', 'Klimatyzacja', 'Tempomat', 'Kamera cofania'], description: 'Dostawczy po leasingu, flota firmy kurierskiej. Serwis ASO, wymieniony rozrząd i sprzęgło.', modesOverride: { str: { enabled: true, dayRateNet: 229, deposit: 3000, kmPerDay: 400 } } }),
     offer({ id: 'o5', title: 'Kia EV6 GT-Line 77 kWh RWD', make: 'Kia', model: 'EV6', category: 'car', body: 'Crossover', condition: 'used', year: 2024, mileage: 21500, fuel: 'Elektryczny', gearbox: 'Automatyczna', power: '229 KM', color: 'Granatowy', location: 'Gdańsk', partnerId: 'p6', priceNet: 139000, badges: ['history', 'warranty'], hue: 260, features: ['Zasięg do 528 km (WLTP)', 'Ładowanie 800V', 'V2L', 'Pompa ciepła'], description: 'Prawie nowy elektryk z gwarancją producenta 7 lat. Dostępny także w najmie krótkoterminowym.', modesOverride: { str: { enabled: true, dayRateNet: 259, deposit: 3000 } } }),
     offer({ id: 'o6', title: 'Fiat 500 1.0 Hybrid Dolcevita', make: 'Fiat', model: '500', category: 'car', body: 'Miejski', condition: 'used', year: 2021, mileage: 54300, fuel: 'Benzyna MHEV', gearbox: 'Manualna', power: '70 KM', color: 'Czerwony', location: 'Kraków', partnerId: 'p1', priceNet: 41900, priceGross: 41900, vat: 'marza', badges: ['history'], hue: 0, features: ['Panorama', 'CarPlay', 'Czujniki parkowania'], description: 'Sprzedaż na fakturze VAT-marża (od osoby prywatnej). Idealny do miasta.', modesOverride: { lease_fin: { enabled: false }, str: { enabled: true, dayRateNet: 99, deposit: 1000 } } }),
-    offer({ id: 'o7', title: 'DAF XF 480 FT Space Cab – ciągnik siodłowy', make: 'DAF', model: 'XF 480', category: 'truck', assetType: 'vehicle', body: 'Ciągnik siodłowy', condition: 'exlease', year: 2021, mileage: 512000, fuel: 'Diesel', gearbox: 'Automatyczna TraXon', power: '480 KM', color: 'Biały', location: 'Magnice', partnerId: 'p2', priceNet: 239000, badges: ['inspection'], hue: 15, features: ['Euro 6', 'Retarder', 'Klimatyzacja postojowa', 'Lodówka'], description: 'Ciągnik po zakończonym leasingu, wycena rzeczoznawcy dostępna. Możliwe finansowanie z procedurą uproszczoną.', modesOverride: { ltr: { enabled: false } } }),
+    offer({ id: 'o7', title: 'DAF XF 480 FT Space Cab – ciągnik siodłowy', make: 'DAF', model: 'XF 480', category: 'truck', taxRatePct: 14, assetType: 'vehicle', body: 'Ciągnik siodłowy', condition: 'exlease', year: 2021, mileage: 512000, fuel: 'Diesel', gearbox: 'Automatyczna TraXon', power: '480 KM', color: 'Biały', location: 'Magnice', partnerId: 'p2', priceNet: 239000, badges: ['inspection'], hue: 15, features: ['Euro 6', 'Retarder', 'Klimatyzacja postojowa', 'Lodówka'], description: 'Ciągnik po zakończonym leasingu, wycena rzeczoznawcy dostępna. Możliwe finansowanie z procedurą uproszczoną.', modesOverride: { ltr: { enabled: false } } }),
     offer({ id: 'o8', title: 'Koparko-ładowarka JCB 3CX Eco', make: 'JCB', model: '3CX', category: 'construction', assetType: 'asset', body: 'Koparko-ładowarka', condition: 'used', year: 2020, mileage: 4850, mileageUnit: 'mth', fuel: 'Diesel', power: '109 KM', color: 'Żółty', location: 'Poznań', partnerId: 'p3', priceNet: 265000, badges: ['inspection'], hue: 45, features: ['Szybkozłącze', '4 łyżki', 'Młot hydrauliczny – instalacja', 'Klimatyzacja'], description: 'Maszyna po przeglądzie dealerskim, aktualne badanie UDT. Możliwy transport niskopodwoziowy na budowę.', modesOverride: { str: { enabled: true, dayRateNet: 690, deposit: 8000, kmPerDay: 0, minDays: 3 }, ltr: { ratePct: 9.9, rvTable: [{ term: 24, rvPct: 55 }, { term: 36, rvPct: 45 }, { term: 48, rvPct: 36 }] } } }),
     offer({ id: 'o9', title: 'Ciągnik rolniczy John Deere 6R 150', make: 'John Deere', model: '6R 150', category: 'agri', assetType: 'asset', body: 'Ciągnik rolniczy', condition: 'new', year: 2026, mileage: 5, mileageUnit: 'mth', fuel: 'Diesel', power: '150 KM', color: 'Zielony', location: 'Lublin', partnerId: 'p4', priceNet: 689000, badges: ['warranty', 'new'], hue: 110, features: ['AutoPowr', 'AutoTrac ready', 'Przedni TUZ', 'Kabina z amortyzacją'], description: 'Nowy ciągnik z gwarancją producenta. Harmonogram spłat dopasowany do sezonowości (raty sezonowe na życzenie).', modesOverride: { ltr: { enabled: false }, lease_fin: { terms: [36, 48, 60, 72, 84] } } }),
     offer({ id: 'o10', title: 'Centrum obróbcze CNC Haas VF-2SS', make: 'Haas', model: 'VF-2SS', category: 'industrial', assetType: 'asset', body: 'Pionowe centrum obróbcze', condition: 'new', year: 2026, mileage: 0, mileageUnit: 'mth', fuel: 'Elektryczny', power: '22,4 kW', color: '—', location: 'Poznań', partnerId: 'p3', priceNet: 512000, badges: ['warranty', 'new'], hue: 190, features: ['Wrzeciono 12 000 obr/min', 'Magazyn 24 narzędzi', 'Sonda WIPS', 'Chłodzenie przez wrzeciono'], description: 'Nowa maszyna z montażem, uruchomieniem i szkoleniem operatorów. Możliwość leasingu w EUR.', modesOverride: { ltr: { enabled: false } } }),
@@ -1482,7 +1507,9 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
   }
   function resetParams(o, st) {
     const c = o.modes[st.mode] || {};
-    const t = c.terms ? c.terms[Math.min(1, c.terms.length - 1)] : 36;
+    const lt = c.terms ? (st.mode === 'lease_op' ? C.leaseTerms(o, st.mode) : c.terms) : null;
+    const t0 = c.terms ? c.terms[Math.min(1, c.terms.length - 1)] : 36;
+    const t = lt && lt.indexOf(t0) < 0 ? lt[0] : t0;
     if (st.mode === 'lease_op' || st.mode === 'lease_fin') st.params = { term: t, downPct: c.defaultDownPct, rvPct: c.defaultRvPct };
     else if (st.mode === 'ltr') st.params = { term: t, kmYear: (c.kmOptions || [20000])[1] || 20000, downPct: c.defaultDownPct || 0, ltrServices: (c.includedServices || []).slice() };
     else if (st.mode === 'str') { const dt = new Date(Date.now() + 864e5); st.params = { days: Math.max(c.minDays || 1, 3), start: dt.toISOString().slice(0, 10) }; }
@@ -1541,7 +1568,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
           <div class="panel"><h3>Bezpieczny zakup</h3><div class="trust">
             <div><i>📋</i><div><b>Historia i dokumenty</b><br><span class="muted">${o.badges.indexOf('history') >= 0 ? 'Udokumentowana historia serwisowa i szkodowa' : 'Dokumentacja zakupu (faktura VAT' + (o.vat === 'marza' ? ' marża' : '') + ')'}</span></div></div>
             <div><i>🔎</i><div><b>Inspekcja techniczna</b><br><span class="muted">${o.badges.indexOf('inspection') >= 0 ? 'Raport niezależnego rzeczoznawcy dostępny' : 'Możesz zamówić niezależną inspekcję jako usługę'}</span></div></div>
-            <div><i>↺</i><div><b>Prawo zwrotu</b><br><span class="muted">${o.modes.purchase.enabled && o.modes.purchase.returnDays ? o.modes.purchase.returnDays + ' dni na zwrot przy zakupie online' : 'Zgodnie z regulaminem (umowy B2B)'}</span></div></div>
+            <div><i>↺</i><div><b>Prawo zwrotu</b><br><span class="muted">${o.modes.purchase.enabled && o.modes.purchase.returnDays ? o.modes.purchase.returnDays + ' dni na zwrot przy zakupie online' : isB2B() ? 'Zgodnie z regulaminem (umowy B2B)' : '14 dni na odstąpienie od umowy zawartej na odległość (art. 27 ustawy o prawach konsumenta)'}</span></div></div>
             <div><i>🚚</i><div><b>Dostawa i rejestracja</b><br><span class="muted">Dostawa pod adres, rejestracja i tablice jako usługa</span></div></div>
           </div></div>
         </div>
@@ -1574,10 +1601,12 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
     let ctl = '';
     if (st.mode === 'lease_op' || st.mode === 'lease_fin') {
       const base = (o.vat === 'marza' || o.vat === 'zw') ? o.priceGross : o.priceNet;
-      ctl = `<div class="lbl">Okres umowy</div><div class="opts" style="margin:6px 0 10px">${c.terms.map((t) => `<button class="opt ${pr.term === t ? 'on' : ''}" data-a="prmopt" data-k="term" data-v="${t}">${t} mies.</button>`).join('')}</div>
+      const rvMin = C.minRvPct(o, st.mode, pr.term), rvMax = Math.max(rvMin, c.maxRvPct);
+      if (pr.rvPct < rvMin) pr.rvPct = rvMin;
+      ctl = `<div class="lbl">Okres umowy</div><div class="opts" style="margin:6px 0 10px">${C.leaseTerms(o, st.mode).map((t) => `<button class="opt ${pr.term === t ? 'on' : ''}" data-a="prmopt" data-k="term" data-v="${t}">${t} mies.</button>`).join('')}</div>
       ${rng('Opłata wstępna', 'downPct', c.minDownPct, c.maxDownPct, 1, pr.downPct, (v) => v + '% · ' + zl(base * v / 100))}
-      ${rng('Wartość wykupu', 'rvPct', c.minRvPct, c.maxRvPct, 1, pr.rvPct, (v) => v + '% · ' + zl(base * v / 100))}
-      <div class="note">${st.mode === 'lease_op' ? 'Leasing operacyjny: raty netto w kosztach, VAT doliczany do każdej raty. Po zakończeniu wykup za ustaloną kwotę lub zwrot.' : 'Leasing finansowy: przedmiot w Twojej ewidencji (amortyzacja), VAT od całej wartości płatny z pierwszą fakturą, raty bez VAT.'}</div>`;
+      ${rng('Wartość wykupu', 'rvPct', rvMin, rvMax, 1, pr.rvPct, (v) => v + '% · ' + zl(base * v / 100))}
+      <div class="note">${st.mode === 'lease_op' ? 'Leasing operacyjny: raty netto w kosztach, VAT 23% doliczany do każdej raty. Po zakończeniu wykup za ustaloną kwotę lub zwrot. Min. okres dla tego przedmiotu: ' + C.minLeaseTerm(o) + ' mies. (stawka amortyzacji ' + nf2.format(C.taxRate(o) * 100) + '%); min. wykup przy wybranym okresie: ' + rvMin + '%.' : 'Leasing finansowy: przedmiot w Twojej ewidencji (amortyzacja), VAT od sumy wszystkich opłat (kapitał i odsetki) płatny z pierwszą fakturą, raty bez VAT.'}</div>`;
     } else if (st.mode === 'ltr') {
       ctl = `<div class="lbl">Okres najmu</div><div class="opts" style="margin:6px 0 10px">${c.terms.map((t) => `<button class="opt ${pr.term === t ? 'on' : ''}" data-a="prmopt" data-k="term" data-v="${t}">${t} mies.</button>`).join('')}</div>
       <div class="lbl">Roczny limit ${o.mileageUnit === 'mth' ? 'motogodzin (przeliczenie)' : 'kilometrów'}</div><div class="opts" style="margin:6px 0 10px">${c.kmOptions.map((t) => `<button class="opt ${pr.kmYear === t ? 'on' : ''}" data-a="prmopt" data-k="kmYear" data-v="${t}">${num(t)}</button>`).join('')}</div>
@@ -1675,11 +1704,11 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
 
   // porównanie form finansowania
   const MODE_FACTS = {
-    purchase: { own: 'Od razu', vat: 'Od ceny', svc: 'Opcjonalnie', end: '—', acc: 'Środek trwały (amortyzacja)' },
-    str: { own: 'Nie', vat: 'Od najmu', svc: 'W cenie', end: 'Zwrot', acc: 'Koszt usługi' },
-    ltr: { own: 'Nie', vat: 'W racie', svc: 'W racie', end: 'Zwrot (opcj. odkup)', acc: 'Rata w kosztach' },
-    lease_op: { own: 'Po wykupie', vat: 'W racie', svc: 'Opcjonalnie', end: 'Wykup / zwrot', acc: 'Rata netto w kosztach' },
-    lease_fin: { own: 'Po spłacie', vat: 'Z góry', svc: 'Opcjonalnie', end: 'Przeniesienie własności', acc: 'Amortyzacja + odsetki' }
+    purchase: { own: 'Od razu', vat: 'Od ceny', svc: 'Opcjonalnie', end: '—', acc: 'Amortyzacja', bil: 'Środek trwały' },
+    str: { own: 'Nie', vat: 'Od najmu', svc: 'W cenie', end: 'Zwrot', acc: 'Koszt usługi', bil: 'Koszt okresu' },
+    ltr: { own: 'Nie', vat: 'W racie', svc: 'W racie', end: 'Zwrot (opcj. odkup)', acc: 'Rata w kosztach', bil: 'UoR: koszt okresu, chyba że spełnia art. 3 ust. 4; MSSF 16: aktywo i zobowiązanie' },
+    lease_op: { own: 'Po wykupie', vat: 'W racie', svc: 'Opcjonalnie', end: 'Wykup / zwrot', acc: 'Rata netto w kosztach', bil: 'Zwykle środek trwały i zobowiązanie (art. 3 ust. 4 UoR, MSSF 16); wyjątek: uproszczenie art. 3 ust. 6 UoR' },
+    lease_fin: { own: 'Po spłacie', vat: 'Z góry od sumy opłat', svc: 'Opcjonalnie', end: 'Przeniesienie własności', acc: 'Amortyzacja + odsetki', bil: 'Środek trwały i zobowiązanie' }
   };
   function compareModes(o) {
     const st = cfgState(o);
@@ -1695,7 +1724,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
       <tr><td>Płatność na start</td>${cols.map((c) => `<td>${cell(c, 'up')}</td>`).join('')}</tr>
       <tr><td>Okres</td>${cols.map((c) => `<td>${c.t.q.term ? c.t.q.term + ' mies.' : c.m === 'str' ? c.t.q.days + ' dób' : '—'}</td>`).join('')}</tr>
       <tr><td>Łączny koszt (z wykupem)</td>${cols.map((c) => `<td>${cell(c, 'tot')}</td>`).join('')}</tr>
-      ${[['own', 'Własność'], ['vat', 'VAT'], ['svc', 'Serwis / ubezpieczenie'], ['end', 'Koniec umowy'], ['acc', 'Ujęcie księgowe']].map((r) => `<tr><td>${r[1]}</td>${cols.map((c) => `<td class="small">${MODE_FACTS[c.m][r[0]]}</td>`).join('')}</tr>`).join('')}
+      ${[['own', 'Własność'], ['vat', 'VAT'], ['svc', 'Serwis / ubezpieczenie'], ['end', 'Koniec umowy'], ['acc', 'Koszty podatkowe (CIT/PIT)'], ['bil', 'Ujęcie w bilansie']].map((r) => `<tr><td>${r[1]}</td>${cols.map((c) => `<td class="small">${MODE_FACTS[c.m][r[0]]}</td>`).join('')}</tr>`).join('')}
       <tr><td></td>${cols.map((c) => `<td><button class="btn sm" data-a="pickMode" data-v="${c.m}">Wybierz</button></td>`).join('')}</tr>
       </tbody></table></div>`);
   }
@@ -1905,7 +1934,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
       str: ['Potwierdzenie rezerwacji (e-mail, SMS)', 'Odbiór ' + S.co.params.start + ' – protokół w aplikacji', 'Zwrot i rozliczenie kaucji'],
       ltr: ['Zamówienie pojazdu u dostawcy', 'Rejestracja i ubezpieczenie po naszej stronie', 'Wydanie pojazdu z protokołem', 'Dostęp do portalu kierowcy (serwis, szkody, faktury)'],
       lease_op: ['Zakup przedmiotu od dostawcy przez finansującego', 'Rejestracja / ubezpieczenie', 'Wydanie i protokół odbioru', 'Faktury rat w e-BOK'],
-      lease_fin: ['Zakup przedmiotu od dostawcy przez finansującego', 'Faktura VAT na całą wartość', 'Wydanie i protokół odbioru', 'Faktury rat w e-BOK']
+      lease_fin: ['Zakup przedmiotu od dostawcy przez finansującego', 'Faktura VAT na sumę opłat (kapitał i odsetki)', 'Wydanie i protokół odbioru', 'Faktury rat w e-BOK']
     }[m];
     return `<div class="decision approved"><h2>✓ ${m === 'purchase' ? (S.co.params.payOption === 'reservation' ? 'Rezerwacja potwierdzona' : 'Zakup zakończony') : m === 'str' ? 'Najem zarezerwowany' : 'Umowa zawarta'}</h2><div>Numer zamówienia: <b data-testid="orderId">${esc(S.co.orderId)}</b></div><div class="small">Potwierdzenie wysłaliśmy na ${esc(S.co.applicant.email)}. Płatność ${esc(S.co.payment ? S.co.payment.transactionId : '—')}.</div></div>
       <div class="sec-t">Co dalej</div><div class="timeline">${tl.map((x) => `<div>${esc(x)}</div>`).join('')}</div>
@@ -1966,7 +1995,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
       <div class="panel"><h2>Najczęstsze pytania</h2>
       <details><summary>Czy konsument może wziąć leasing?</summary><p>Tak – leasing konsumencki i najem długoterminowy są dostępne dla osób fizycznych. Ocena zdolności opiera się na dochodach i raporcie BIK.</p></details>
       <details><summary>Czy firma z krótkim stażem dostanie finansowanie?</summary><p>Tak – w procedurze uproszczonej finansujemy od pierwszego dnia działalności, z ewentualnie wyższą opłatą wstępną.</p></details>
-      <details><summary>Czy mogę zwrócić samochód kupiony online?</summary><p>Przy ofertach oznaczonych „dni na zwrot” możesz zwrócić auto w podanym terminie od odbioru (z limitem przebiegu).</p></details>
+      <details><summary>Czy mogę zwrócić samochód kupiony online?</summary><p>Przy ofertach oznaczonych „dni na zwrot” możesz zwrócić auto w podanym terminie od odbioru. Konsument może odstąpić od każdej umowy zawartej na odległość w ciągu 14 dni bez podania przyczyny; odpowiada za zmniejszenie wartości rzeczy wynikające z używania wykraczającego poza sprawdzenie jej cech.</p></details>
       <details><summary>Jak działa ubezpieczenie w racie?</summary><p>Składkę roczną rozkładamy na 12 rat bez kosztów; polisa jest odnawiana co roku, a finansujący jest uposażony z AC.</p></details></div>
       ${photoSources()}</div>`);
   }
@@ -2023,7 +2052,7 @@ window.AM_CONFIG = Object.assign({ apiBase: '', adminPin: 'admin' }, window.AM_C
       <div class="detail" style="grid-template-columns:minmax(0,1fr) 340px;margin-top:12px">
       <div>
       <div class="panel"><h3>Dane przedmiotu</h3>${ef('title', 'Nazwa oferty')}
-        <div class="f4">${ef('make', 'Marka / producent')}${ef('model', 'Model')}${ef('category', 'Kategoria', { select: Object.keys(cats).map((k) => [k, cats[k]]) })}${ef('assetType', 'Typ aktywa', { select: [['vehicle', 'Pojazd mechaniczny'], ['asset', 'Inny środek trwały']] })}</div>
+        <div class="f4">${ef('make', 'Marka / producent')}${ef('model', 'Model')}${ef('category', 'Kategoria', { select: Object.keys(cats).map((k) => [k, cats[k]]) })}${ef('taxRatePct', 'Stawka amortyzacji podatkowej [%] (puste = wg kategorii)', { t: 'n' })}${ef('assetType', 'Typ aktywa', { select: [['vehicle', 'Pojazd mechaniczny'], ['asset', 'Inny środek trwały']] })}</div>
         <div class="f4">${ef('condition', 'Stan', { select: [['new', 'Nowy'], ['used', 'Używany'], ['exlease', 'Poleasingowy']] })}${ef('year', 'Rok', { t: 'n' })}${ef('mileage', 'Przebieg / mth', { t: 'n' })}${ef('mileageUnit', 'Jednostka', { select: [['', 'km'], ['mth', 'motogodziny']] })}</div>
         <div class="f4">${ef('fuel', 'Napęd')}${ef('power', 'Moc / parametry')}${ef('body', 'Typ nadwozia / maszyny')}${ef('gearbox', 'Skrzynia')}</div>
         <div class="f4">${ef('color', 'Kolor')}${ef('location', 'Lokalizacja')}${ef('partnerId', 'Partner / sprzedawca', { select: S.data.partners.map((p) => [p.id, p.name]) })}${ef('status', 'Status', { select: [['available', 'Dostępna'], ['reserved', 'Zarezerwowana'], ['sold', 'Sprzedana'], ['hidden', 'Ukryta']] })}</div>

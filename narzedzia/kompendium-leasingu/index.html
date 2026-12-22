@@ -105,7 +105,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <header class="band" style="padding-bottom:18px"><div class="wrap top">
 <div><h1>Leasing, kredyt i najem w Polsce: prawo i rozliczenia</h1>
 <p class="lead">Kompendium przepisów cywilnych, handlowych, podatkowych, bilansowych i rachunkowych oraz kalkulator, który rozlicza tę samą transakcję w czterech formach finansowania (leasing finansowy i operacyjny, kredyt, najem) – po stronie bilansowej (UoR/KSR 5, MSSF 16) i podatkowej (CIT/PIT, VAT).</p></div>
-<div class="stamp">Stan prawny: 1 grudnia 2026 r.<br>Perspektywa: korzystający, z księgowaniami obu stron</div>
+<div class="stamp">Stan prawny: 22 grudnia 2026 r.<br>Perspektywa: korzystający, z księgowaniami obu stron</div>
 </div></header>
 <nav><div class="wrap"><a href="#kalkulator">Kalkulator</a><a href="#roznice">Różnice</a><a href="#kwalifikacja">Testy kwalifikacji</a><a href="#przepisy">Przepisy</a><a href="#aktualizacje">Aktualizacje 2026</a></div></nav>
 
@@ -119,7 +119,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <label for="V">Wartość netto przedmiotu, zł</label><input id="V" type="number" step="1000" min="1000">
 <label for="type">Rodzaj przedmiotu</label><select id="type"><option value="m">Maszyna / urządzenie</option><option value="car">Samochód osobowy</option></select>
 <label for="emis">Emisja CO₂ (auto)</label><select id="emis"><option value="std">≥ 50 g/km – limit 100 tys.</option><option value="low">&lt; 50 g/km – limit 150 tys.</option><option value="ev">Elektryczny/wodór – 225 tys.</option></select>
-<div class="chk"><input id="mixed" type="checkbox"><label for="mixed">Użytek mieszany (VAT 50%, KUP 75%)</label></div>
+<div class="chk"><input id="mixed" type="checkbox"><label for="mixed">Użytek mieszany (VAT 50%)</label></div>
 <div class="chk"><input id="i75" type="checkbox"><label for="i75">Odsetki w LF i kredycie: 75% w KUP (wariant ostrożny; domyślnie 100%)</label></div>
 <div class="sep">Leasing</div>
 <label for="n">Okres, miesiące</label><input id="n" type="number" min="6" max="120">
@@ -179,10 +179,10 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <p class="lead">Każdy system prawa klasyfikuje umowę samodzielnie. Nazwa umowy nie przesądza o niczym.</p>
 <div class="cards">
 <div class="card"><h3>CIT/PIT – leasing operacyjny</h3><p class="note"><span class="art">art. 17b CIT / 23b PIT</span> – amortyzuje finansujący, opłaty są KUP korzystającego, gdy łącznie:</p>
-<ol><li>umowa na czas oznaczony, co najmniej 40% normatywnego okresu amortyzacji (ruchomości, WNiP) lub co najmniej 10 lat (nieruchomości),</li>
+<ol><li>umowa na czas oznaczony, co najmniej 40% normatywnego okresu amortyzacji (ruchomości, WNiP) lub co najmniej 5 lat (nieruchomości),</li>
 <li>suma opłat (pomniejszona o VAT) odpowiada co najmniej wartości początkowej przedmiotu; cenę wykupu określoną w umowie wlicza się do sumy opłat (<span class="art">art. 17j</span>),</li>
-<li>gdy korzystającym jest podmiot zwolniony lub korzystający ze zwolnienia strefowego, stosuje się zasady leasingu finansowego.</li></ol>
-<p class="note" style="margin-top:8px">Przykład: stawka 20% → okres normatywny 5 lat → minimum 24 miesiące.</p></div>
+<li>gdy <b>finansujący</b> w dniu zawarcia umowy korzysta ze zwolnienia (m.in. podmiotowego z art. 6 CIT lub strefowego), stosuje się zasady leasingu finansowego (<span class="art">art. 17b ust. 2</span>).</li></ol>
+<p class="note" style="margin-top:8px">Przykład: stawka 20% → okres normatywny 5 lat → minimum 24 miesiące; stawka 14% (np. ciągniki, naczepy, obrabiarki) → minimum 35 miesięcy; stawka 30% (komputery) → minimum 16 miesięcy. Cena wykupu niższa od hipotetycznej wartości netto powoduje ustalenie przychodu finansującego według wartości rynkowej (<span class="art">art. 17a pkt 6, art. 17c</span>) – stąd rynkowe minimum 19% przy umowie na 24 miesiące i stawce 20%.</p></div>
 <div class="card"><h3>CIT/PIT – leasing finansowy</h3><p class="note"><span class="art">art. 17f CIT / 23f PIT</span> – amortyzuje korzystający, gdy łącznie:</p>
 <ol><li>umowa na czas oznaczony,</li><li>suma opłat odpowiada co najmniej wartości początkowej,</li><li>umowa stanowi, że odpisów amortyzacyjnych dokonuje korzystający.</li></ol>
 <p class="note" style="margin-top:8px">KUP korzystającego: amortyzacja + część odsetkowa opłat. Umowy niespełniające warunków 17b/17f/17i – zasady najmu i dzierżawy (<span class="art">art. 17l</span>).</p></div>
@@ -190,8 +190,8 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <ol><li>przeniesienie własności po zakończeniu umowy,</li><li>prawo nabycia po cenie niższej od wartości rynkowej z dnia nabycia,</li><li>okres umowy ≥ ¾ ekonomicznej użyteczności,</li><li>zdyskontowana suma opłat (z wartością końcową) &gt; 90% wartości rynkowej,</li><li>przyrzeczenie kolejnej umowy / przedłużenia na korzystniejszych warunkach,</li><li>wypowiedzenie, przy którym koszty i straty finansującego pokrywa korzystający,</li><li>przedmiot dostosowany do indywidualnych potrzeb korzystającego.</li></ol>
 <p class="note" style="margin-top:8px">Uproszczenie <span class="art">art. 3 ust. 6</span>: jednostki poniżej dwóch z trzech progów (z wyłączeniem m.in. jednostek zainteresowania publicznego) mogą kwalifikować umowy wg przepisów podatkowych, jeśli nie zniekształca to obrazu sytuacji.</p></div>
 <div class="card"><h3>MSSF 16 – korzystający</h3><ul><li>Leasing = prawo do kontroli użytkowania zidentyfikowanego składnika przez okres w zamian za wynagrodzenie (par. 9, B9–B31).</li><li>Jeden model: aktywo z tytułu prawa do użytkowania + zobowiązanie (par. 22–28).</li><li>Zwolnienia z wyboru: leasing krótkoterminowy ≤ 12 m-cy bez opcji kupna oraz aktywa niskiej wartości (par. 5–8).</li><li>Opcja kupna „wystarczająco pewna” → amortyzacja przez okres użyteczności, nie okres umowy.</li><li>Finansujący nadal dzieli na leasing finansowy i operacyjny (par. 61–66); leasing zwrotny par. 98–103.</li><li>Zakup na kredyt → MSR 16 (rzeczowe aktywa trwałe) i MSSF 9 (zobowiązanie), nie MSSF 16.</li></ul></div>
-<div class="card"><h3>VAT – dostawa czy usługa</h3><ul><li><span class="art">art. 7 ust. 1 pkt 2</span>: wydanie towarów na podstawie umowy leasingu, najmu lub sprzedaży ratalnej, gdy umowa przewiduje przeniesienie własności z zapłatą ostatniej raty – dostawa towarów; doprecyzowanie dla leasingu w <span class="art">art. 7 ust. 9</span>.</li><li>Pozostały leasing i najem – usługa (<span class="art">art. 8 ust. 1</span>), obowiązek podatkowy z upływem terminu płatności (<span class="art">art. 19a ust. 5 pkt 4</span>).</li><li>TSUE C-164/16 Mercedes-Benz Financial Services UK: opcja wykupu przesądza o dostawie, gdy jej wykonanie jest jedynym racjonalnym ekonomicznie wyborem.</li><li>Leasing finansowy: podstawą opodatkowania dostawy jest suma opłat – kapitał i odsetki (<span class="art">art. 29a</span>); VAT wykazuje się na fakturze przy wydaniu. Zakup za gotówkę lub na kredyt: VAT tylko od ceny, odsetki bankowe zwolnione (<span class="art">art. 43 ust. 1 pkt 38</span>).</li></ul></div>
-<div class="card"><h3>Samochód osobowy od 2026 r.</h3><ul><li>Limit wartości: 225 tys. zł (elektryczne, wodorowe), 150 tys. zł (emisja &lt; 50 g CO₂/km), 100 tys. zł (pozostałe) – <span class="art">art. 16 ust. 1 pkt 4 i 49a CIT</span>, <span class="art">art. 23 ust. 1 pkt 4 i 47a PIT</span>.</li><li>Leasing operacyjny: limit proporcjonalny tylko do części kapitałowej opłat (<span class="art">art. 16 ust. 5c</span>); najem – do całego czynszu.</li><li>Według stanowiska MF nowe limity stosuje się od 2026 r. także do umów leasingu i najmu zawartych wcześniej, chyba że auto było w ewidencji środków trwałych przed 1.01.2026.</li><li>Użytek mieszany: 75% kosztów używania (w tym opłat leasingowych) w KUP i 50% odliczenia VAT (<span class="art">art. 86a VAT</span>).</li></ul></div>
+<div class="card"><h3>VAT – dostawa czy usługa</h3><ul><li><span class="art">art. 7 ust. 1 pkt 2</span>: wydanie towarów na podstawie umowy leasingu, najmu lub sprzedaży ratalnej, gdy umowa przewiduje przeniesienie własności z zapłatą ostatniej raty – dostawa towarów; doprecyzowanie dla leasingu w <span class="art">art. 7 ust. 9</span>.</li><li>Pozostały leasing i najem – usługa (<span class="art">art. 8 ust. 1</span>), obowiązek podatkowy z chwilą wystawienia faktury, nie później niż z upływem terminu płatności (<span class="art">art. 19a ust. 5 pkt 4 i ust. 7, art. 106i ust. 3 pkt 4</span>).</li><li>TSUE C-164/16 Mercedes-Benz Financial Services UK: opcja wykupu przesądza o dostawie, gdy jej wykonanie jest jedynym racjonalnym ekonomicznie wyborem.</li><li>Leasing finansowy: podstawą opodatkowania dostawy jest suma opłat – kapitał i odsetki (<span class="art">art. 29a</span>); VAT wykazuje się na fakturze przy wydaniu. Zakup za gotówkę lub na kredyt: VAT tylko od ceny, odsetki bankowe zwolnione (<span class="art">art. 43 ust. 1 pkt 38</span>).</li></ul></div>
+<div class="card"><h3>Samochód osobowy od 2026 r.</h3><ul><li>Limit wartości: 225 tys. zł (elektryczne, wodorowe), 150 tys. zł (emisja &lt; 50 g CO₂/km), 100 tys. zł (pozostałe) – <span class="art">art. 16 ust. 1 pkt 4 i 49a CIT</span>, <span class="art">art. 23 ust. 1 pkt 4 i 47a PIT</span>.</li><li>Leasing operacyjny: limit proporcjonalny tylko do części kapitałowej opłat (<span class="art">art. 16 ust. 5c</span>); najem – do całego czynszu.</li><li>Według stanowiska MF nowe limity stosuje się od 2026 r. także do umów leasingu i najmu zawartych wcześniej, chyba że auto było w ewidencji środków trwałych przed 1.01.2026.</li><li>Użytek mieszany: 50% odliczenia VAT (<span class="art">art. 86a VAT</span>). Limit 75% KUP dotyczy kosztów eksploatacji (paliwo, serwis, naprawy – <span class="art">art. 16 ust. 1 pkt 51 CIT</span>), a nie rat leasingu i czynszu; stosuje się go tylko do wyodrębnionej części serwisowej opłaty (<span class="art">art. 16 ust. 3b</span>).</li></ul></div>
 </div>
 </div></section>
 
@@ -221,10 +221,12 @@ function annuity(F,n,i,RV){
   for(let k=1;k<=n;k++){const it=b*i,c=pmt-it;b-=c;int.push(it);cap.push(c);bal.push(b);}
   return {pmt,int,cap,bal};
 }
+// Hipotetyczna wartość netto w % wartości początkowej (art. 17a pkt 6 CIT: metoda degresywna z art. 16k ust. 1, współczynnik 3) – najwyższa z możliwych dla 12 miesięcy startu umowy
+function hypNet(rate,term){let mx=0;for(let m=1;m<=12;m++){let v=100,mo=m,a=300*rate;for(let t=1;t<=term;t++){if(++mo>12){mo=1;a=Math.max(v*rate*3,100*rate);}v=Math.max(0,v-a/12);}mx=Math.max(mx,v);}return mx;}
 function pvAnn(a,n,i){return i===0?a*n:a*(1-(1+i)**-n)/i;}
 function compute(p){
   const V=p.V,n=p.n,i=p.rate/1200,vr=p.vat/100,cit=p.cit/100,EL=p.el*12,tr=p.tr/100;
-  const car=p.type==='car',L=car?LIMITS[p.emis]:Infinity,ded=car&&p.mixed?0.5:1,f75=car&&p.mixed?0.75:1,fi=car&&p.mixed&&p.i75?0.75:1;
+  const car=p.type==='car',L=car?LIMITS[p.emis]:Infinity,ded=car&&p.mixed?0.5:1,fi=car&&p.mixed&&p.i75?0.75:1;
   const H=Math.max(p.el,Math.ceil(n/12)+Math.ceil(1/tr),Math.ceil(p.nl/12)+1,Math.ceil(p.kn/12)+1);
   const T=H*12;
   const Bc=V*(1+vr*(1-ded)), rc=Math.min(1,L/Bc);
@@ -257,7 +259,7 @@ function compute(p){
     const nd=t=>(fee[t]+(t===n?RVa:0))*vr*(1-ded);
     for(let t=0;t<=n;t++){const g=fee[t]+(t===n?RVa:0);r.vatP[t]+=g*vr;r.vatD[t]+=g*vr*ded;}
     // tax
-    for(let t=0;t<=n;t++){const ndf=fee[t]*vr*(1-ded);r.kupF[t]+=fee[t]+ndf;r.kup[t]+=((cap[t]+ndf)*rc+r.int[t])*f75;r.limPerm=(r.limPerm||0)+(cap[t]+ndf)*(1-rc);}
+    for(let t=0;t<=n;t++){const nv=1+vr*(1-ded),cv=cap[t]*nv,iv=r.int[t]*nv;r.kupF[t]+=cv+iv;r.kup[t]+=cv*rc+iv;r.limPerm=(r.limPerm||0)+cv*(1-rc);} // limit tylko do spłaty wartości auta (art. 16 ust. 5c), odsetki z VAT poza limitem; 75% nie dotyczy opłat leasingowych
     const Bb=RVa*(1+vr*(1-ded)); r.Bb=Bb; const dTb=depArr(Bb,Bb*tr/12,n+1); r.dTb=dTb;
     for(let t=0;t<=T;t++){r.kupF[t]+=dTb[t];r.kup[t]+=dTb[t];}
     // UoR criteria
@@ -277,13 +279,13 @@ function compute(p){
       r.rmk=rmk;r.mb=mb;
     }
     r.depB=V/EL; r.depT=0; r.cls={uor:fin,ifrs:true};
-    r.taxOK={term:n>=Math.ceil(0.4*12/tr-1e-9),sum:down+s.pmt*n+RVa>=V,minN:Math.ceil(0.4*12/tr-1e-9)};
+    r.taxOK={term:n>=Math.ceil(0.4*12/tr-1e-9),sum:down+s.pmt*n+RVa>=V,minN:Math.ceil(0.4*12/tr-1e-9),hyp:hypNet(tr,n),rv:p.rv};
     R.lo=r;
   }
   // ---- NAJEM ----
   for(const [k,nt,rp] of [['nd',p.nl,p.rl]]){
     const a=V*rp/100,r=mk(),ndv=a*vr*(1-ded); r.rent=a; r.nt=nt;
-    for(let t=1;t<=nt;t++){r.cash[t]+=a;r.vatP[t]+=a*vr;r.vatD[t]+=a*vr*ded;r.kupF[t]+=a+ndv;r.kup[t]+=(a+ndv)*rc*f75;}
+    for(let t=1;t<=nt;t++){r.cash[t]+=a;r.vatP[t]+=a*vr;r.vatD[t]+=a*vr*ded;r.kupF[t]+=a+ndv;r.kup[t]+=(a+ndv)*rc;}
     const PV=pvAnn(a,nt,i); r.PV=PV;
     r.crit={c3:nt>=0.75*EL,c4:PV/V>0.9};
     const fin=!p.simp&&(r.crit.c3||r.crit.c4), onIfrs=nt>12;
@@ -307,7 +309,7 @@ function compute(p){
     }
     r.tot={cash:tc,kup:tk,bil:tb,vatN:tn,pvS,pvC,perm:r.years[H-1].perm};
   }
-  return {R,H,T,i,cit,car,L,ded,f75,rc,Bc,down,F,RVa,V,n};
+  return {R,H,T,i,cit,car,L,ded,rc,Bc,down,F,RVa,V,n};
 }
 // Ocena w okresie analizy: przedmiot sprzedany na koniec okresu po wartości rynkowej, dług spłacony, podatek od sprzedaży
 function horizon(o,p){
@@ -373,7 +375,7 @@ function cls(k,r){
  b.push([r.cls.uor?'UoR: aktywo + zobowiązanie':'UoR: koszt okresu (poza bilansem)',r.cls.uor?'y':'w']);
  b.push([k==='kr'?'MSSF: MSR 16 + MSSF 9 (kredyt)':r.cls.ifrs?'MSSF 16: prawo do użytkowania':'MSSF 16: zwolnienie ≤12 m-cy',r.cls.ifrs?'y':'w']);
  b.push([{lf:'VAT: dostawa – od sumy rat (kapitał + odsetki) na starcie',lo:'VAT: usługa, od każdej raty',kr:'VAT: dostawa od sprzedawcy, kredyt poza VAT (zw.)',nd:'VAT: usługa, od czynszu'}[k],'']);
- if(k==='lo'){const t=r.taxOK;b.push([t.term&&t.sum?`Warunki 17b spełnione (min. ${t.minN} m-cy)`:`Uwaga: warunki 17b niespełnione (min. ${t.minN} m-cy, suma opłat ≥ wartość)`,t.term&&t.sum?'y':'w']);}
+ if(k==='lo'){const t=r.taxOK;b.push([t.term&&t.sum?`Warunki 17b spełnione (min. ${t.minN} m-cy)`:`Uwaga: warunki 17b niespełnione (min. ${t.minN} m-cy, suma opłat ≥ wartość)`,t.term&&t.sum?'y':'w']);if(t.rv<t.hyp-0.5)b.push([`Uwaga: wykup ${pct(t.rv/100)} poniżej hipotetycznej wartości netto (do ${pct(t.hyp/100)}) – przychód finansującego ustala się wg wartości rynkowej (art. 17c)`,'w']);}
  if(lim)b.push([['lf','kr'].includes(k)?`Limit auta ${fmt(O.L)} zł → amortyzacja w KUP do ${pct(Math.min(1,r.rl))}; odsetki bez limitu`:`Limit auta ${fmt(O.L)} zł → ${pct(O.rc)} części kapitałowej/czynszu w KUP`,'w']);
  return b.map(([t,c])=>`<span class="badge ${c}">${t}</span>`).join('');
 }
@@ -426,7 +428,7 @@ function detail(){
  $('detail').innerHTML=`<h3 style="margin-top:4px">${f.n}: rozliczenie bilansowe i podatkowe</h3><div>${cls(cur,r)}</div><p class="note">${critTxt(cur,r)}</p>${lo}${nd}
  <div class="scroll"><table><thead><tr><th>Okres</th><th class="n">Płatności netto</th><th class="n">VAT zapłacony</th><th class="n">VAT nieodliczony</th><th class="n">Koszt bilansowy (UoR)</th><th class="n">KUP</th><th class="n">NKUP trwałe</th><th class="n">Różnica przejściowa narast.</th><th class="n">Aktywo (+) / rezerwa (−) CIT</th><th class="n">Aktywo w bilansie</th><th class="n">Zobowiązanie</th></tr></thead><tbody>${yr}
  <tr class="hl"><td>Razem</td><td class="n">${fmt(r.tot.cash)}</td><td class="n">${fmt(r.years.reduce((a,o)=>a+o.vat,0))}</td><td class="n">${fmt(r.tot.vatN)}</td><td class="n">${fmt(r.tot.bil)}</td><td class="n">${fmt(r.tot.kup)}</td><td class="n">${fmt(r.tot.perm)}</td><td></td><td></td><td></td><td></td></tr></tbody></table></div>
- <p class="note">Różnica przejściowa = narastający koszt bilansowy − narastające KUP przed limitami; po zakończeniu umowy i amortyzacji wygasa do zera. NKUP trwałe wynikają z limitów samochodowych i reguły 75%. Rok 1 obejmuje wydanie przedmiotu (miesiąc 0).</p>
+ <p class="note">Różnica przejściowa = narastający koszt bilansowy − narastające KUP przed limitami; po zakończeniu umowy i amortyzacji wygasa do zera. NKUP trwałe wynikają z limitów samochodowych (oraz z wariantu 75% odsetek, jeśli go włączono). Rok 1 obejmuje wydanie przedmiotu (miesiąc 0).</p>
  <div class="two"><div><h3>Księgowania – ${cur==="kr"?"kredytobiorca":"korzystający"}</h3>${tbl(E)}</div><div><h3>Księgowania – ${cur==='kr'?'bank':cur==='lo'||cur==='lf'?'finansujący':'wynajmujący'}</h3>${tbl(F)}${cur==='lo'?'<p class="note">Jeżeli finansujący kwalifikuje umowę w księgach jako leasing finansowy (art. 3 ust. 4 UoR, KSR 5), ujmuje należność leasingową (246) jak przy LF, a amortyzację prowadzi wyłącznie w ewidencji podatkowej – powstaje podatek odroczony po jego stronie.</p>':''}</div></div>`;
 }
 function summary(){
@@ -468,15 +470,15 @@ document.querySelector('.presets').addEventListener('click',e=>{const b=e.target
 // ---- matrix ----
 const MX=[
 ['Podstawa w KC','art. 709¹–709¹⁸ (umowa nazwana; KC nie dzieli leasingu na finansowy i operacyjny)','art. 709¹–709¹⁸; „operacyjny” to kategoria podatkowa','umowa kredytu: Prawo bankowe art. 69–70; umowa sprzedaży z dostawcą (KC art. 535 i n.); pożyczka KC art. 720–724 przy finansowaniu pozabankowym','art. 659–692; najem nieruchomości > 1 roku wymaga formy pisemnej, inaczej czas nieoznaczony (art. 660)'],
-['Forma umowy','pisemna pod rygorem nieważności (art. 709²)','pisemna pod rygorem nieważności (art. 709²)','kredyt – forma pisemna (art. 69 ust. 2 Prawa bankowego); zabezpieczenia: przewłaszczenie, zastaw rejestrowy, weksel','dowolna (ruchomości), praktycznie pisemna'],
+['Forma umowy','dokumentowa (art. 709² w brzmieniu od 13.07.2025); umowy wcześniejsze – pisemna pod rygorem nieważności','dokumentowa (art. 709² w brzmieniu od 13.07.2025); umowy wcześniejsze – pisemna pod rygorem nieważności','kredyt – forma pisemna (art. 69 ust. 2 Prawa bankowego); zabezpieczenia: przewłaszczenie, zastaw rejestrowy, weksel','dowolna (ruchomości), praktycznie pisemna'],
 ['Własność w trakcie','finansujący','finansujący','kupujący od wydania; bank ma zabezpieczenie (przewłaszczenie lub zastaw)','wynajmujący'],
-['Ryzyko utraty / wady','ryzyko przypadkowej utraty na korzystającym (art. 709¹²); za wady odpowiada zbywca, finansujący przekazuje uprawnienia','jak w LF','kupujący (art. 548); rękojmia sprzedawcy; bank nie odpowiada za rzecz','jak najem; często pakiet serwisowy w czynszu'],
+['Ryzyko utraty / wady','utrata rzeczy po wydaniu z przyczyn niezależnych od finansującego: umowa wygasa, a finansujący może żądać natychmiastowej zapłaty pozostałych rat pomniejszonych o korzyści i odszkodowanie (art. 709⁵); za wady odpowiada zbywca – uprawnienia przechodzą na korzystającego (art. 709⁸)','jak w LF','kupujący (art. 548); rękojmia sprzedawcy; bank nie odpowiada za rzecz','jak najem; często pakiet serwisowy w czynszu'],
 ['Koniec umowy','przeniesienie własności / wykup','zwrot lub wykup (opcja)','spłata kredytu, zwolnienie zabezpieczeń','zwrot rzeczy'],
 ['VAT','dostawa towarów (art. 7 ust. 1 pkt 2, ust. 9): VAT od sumy opłat – kapitał i odsetki (art. 29a) – na fakturze przy wydaniu; przy użytku mieszanym nieodliczony VAT od odsetek podwyższa wartość początkową','usługa: VAT od każdej opłaty (art. 8 ust. 1, art. 19a ust. 5 pkt 4); łączny VAT jak w LF, ale rozłożony w czasie','dostawa od sprzedawcy: VAT od ceny przy wydaniu; odsetki i prowizja kredytu – usługa zwolniona (art. 43 ust. 1 pkt 38)','usługa: VAT od czynszu'],
 ['PCC','nie (czynność objęta VAT)','nie','umowa kredytu bankowego nie podlega PCC; pożyczka pozabankowa – PCC, chyba że objęta VAT/zwolniona','nie podlega'],
 ['Kto amortyzuje podatkowo','korzystający (art. 17f)','finansujący (art. 17b)','kredytobiorca (właściciel)','wynajmujący (gdy umowa spełnia 17b – formalnie „leasing” podatkowy)'],
 ['KUP korzystającego','amortyzacja + odsetki','całe opłaty w podstawowym okresie, w tym opłata wstępna; po wykupie amortyzacja','amortyzacja + odsetki zapłacone; prowizja bankowa – KUP (rozliczana w czasie lub jednorazowo wg praktyki)','czynsz'],
-['Samochód osobowy 2026','amortyzacja do limitu 100/150/225 tys. zł (wartość z VAT nieodliczonym od całej faktury); odsetki bez limitu wartości, przy użytku mieszanym 100% albo 75% – kwestia sporna','limit proporcjonalny tylko do części kapitałowej (art. 16 ust. 1 pkt 49a, ust. 5c); 75% przy użytku mieszanym','amortyzacja do limitu 100/150/225 tys. zł; odsetki od kredytu bez limitu','limit proporcjonalny do całego czynszu; 75% przy użytku mieszanym'],
+['Samochód osobowy 2026','amortyzacja do limitu 100/150/225 tys. zł (wartość z VAT nieodliczonym od całej faktury); odsetki bez limitu wartości, przy użytku mieszanym 100% albo 75% – kwestia sporna','limit proporcjonalny tylko do części kapitałowej (art. 16 ust. 1 pkt 49a, ust. 5c); 75% nie dotyczy rat, tylko kosztów eksploatacji','amortyzacja do limitu 100/150/225 tys. zł; odsetki od kredytu bez limitu','limit proporcjonalny do całego czynszu; 75% przy użytku mieszanym tylko od części serwisowej'],
 ['Bilans UoR – korzystający','aktywo + zobowiązanie (art. 3 ust. 4)','zwykle też leasing finansowy w księgach (wykup poniżej rynku, PV opłat > 90%) – chyba że art. 3 ust. 6','środek trwały + zobowiązanie kredytowe; prowizja w efektywnej stopie (jednostki stosujące zamortyzowany koszt)','koszt, chyba że spełnia art. 3 ust. 4 (okres ≥ ¾ użyteczności, PV > 90%)'],
 ['MSSF – korzystający','MSSF 16: prawo do użytkowania + zobowiązanie','MSSF 16: jak LF; opcja wystarczająco pewna → amortyzacja przez okres użyteczności','MSR 16 (aktywo) + MSSF 9 (zobowiązanie w zamortyzowanym koszcie, EIR)','MSSF 16: prawo do użytkowania + zobowiązanie'],
 ['Finansujący / zbywca – bilans','należność leasingowa, przychód odsetkowy','UoR/MSSF 16: zwykle należność (LF), mimo amortyzacji podatkowej → podatek odroczony','bank: należność kredytowa wg MSSF 9 (EIR, odpisy ECL); sprzedawca – przychód ze sprzedaży jednorazowo','jak najem, chyba że kwalifikacja finansowa u wynajmującego'],
@@ -489,10 +491,10 @@ $('mx').innerHTML=`<thead><tr><th>Kryterium</th>${FORMS.map(f=>`<th><span class=
 const LAW=[
 ['Prawo cywilne – Kodeks cywilny',[
 ['art. 709¹','definicja umowy leasingu: finansujący nabywa rzecz od zbywcy i oddaje ją do używania (albo używania i pobierania pożytków) za wynagrodzenie co najmniej równe cenie lub wynagrodzeniu z tytułu nabycia'],
-['art. 709²','forma pisemna pod rygorem nieważności'],
-['art. 709³–709⁹','wydanie rzeczy, odpowiedzialność zbywcy za wady (finansujący przekazuje uprawnienia), używanie i utrzymanie rzeczy, nakłady'],
-['art. 709¹⁰–709¹⁴','obowiązki korzystającego, ryzyko przypadkowej utraty (art. 709¹²), oddanie rzeczy osobie trzeciej, naruszenia umowy'],
-['art. 709¹⁵–709¹⁸','wypowiedzenie przy zwłoce z zapłatą, zwrot rzeczy po zakończeniu, odpowiednie stosowanie przepisów'],
+['art. 709²','forma dokumentowa (od 13.07.2025; wcześniej pisemna pod rygorem nieważności)'],
+['art. 709³–709⁹','wydanie rzeczy, utrata rzeczy i wygaśnięcie umowy (709⁵), ubezpieczenie (709⁶), utrzymanie rzeczy (709⁷), wady (709⁸), sposób używania (709⁹)'],
+['art. 709¹⁰–709¹⁴','zmiany w rzeczy (709¹⁰), wypowiedzenie za naruszenia (709¹¹), oddanie rzeczy osobie trzeciej (709¹²), zapłata rat i zwłoka (709¹³), zbycie rzeczy przez finansującego (709¹⁴)'],
+['art. 709¹⁵–709¹⁸','natychmiastowa zapłata rat po wypowiedzeniu (709¹⁵), przeniesienie własności (709¹⁶), odesłania do najmu i sprzedaży na raty (709¹⁷), umowy podobne (709¹⁸)'],
 ['art. 535–602','sprzedaż – zakup przedmiotu od dostawcy (także finansowany kredytem); zastrzeżenie własności art. 589–591'],
 ['art. 659–709','najem (659–692) i dzierżawa (693–709)'],
 ['art. 720–724','pożyczka – finansowanie pozabankowe (forma dokumentowa powyżej 1000 zł)'],
@@ -514,7 +516,7 @@ const LAW=[
 ['VAT, PCC, KSeF',[
 ['VAT art. 7 ust. 1 pkt 2, ust. 9','leasing z przeniesieniem własności jako dostawa towarów'],
 ['VAT art. 8 ust. 1','leasing operacyjny i najem jako świadczenie usług'],
-['VAT art. 19a, 29a','obowiązek podatkowy (przy najmie i leasingu – termin płatności), podstawa opodatkowania'],
+['VAT art. 19a, 29a','obowiązek podatkowy (przy najmie i leasingu operacyjnym – wystawienie faktury, najpóźniej termin płatności), podstawa opodatkowania'],
 ['VAT art. 43 ust. 1 pkt 38','zwolnienie usług kredytowych – odsetki od kredytu bankowego i wyodrębnionego kredytu kupieckiego; nie dotyczy odsetek w leasingu finansowym, które wchodzą do podstawy opodatkowania dostawy'],
 ['VAT art. 86, 86a, 90','odliczenie, ograniczenie do 50% dla samochodów osobowych, proporcja'],
 ['Ustawa o PCC','sprzedaż i pożyczki opodatkowane, gdy czynność nie jest objęta VAT (wyłączenie art. 2 pkt 4); cesje i umowy towarzyszące'],
@@ -531,7 +533,7 @@ const LAW=[
 ['Regulacje rynku i nadzór',[
 ['Prawo bankowe','umowa kredytu (art. 69), zdolność kredytowa (art. 70), tajemnica bankowa; spółki leasingowe w grupach bankowych – wymogi konsolidowane'],
 ['Ustawa AML (2018)','identyfikacja klienta i beneficjenta rzeczywistego, monitorowanie transakcji'],
-['Ustawa o kredycie konsumenckim (2011)','leasing konsumencki objęty, gdy umowa przewiduje obowiązek nabycia; projekt nowej ustawy (CCD2) w toku'],
+['Ustawa o kredycie konsumenckim (2011)','leasing konsumencki objęty, gdy umowa przewiduje obowiązek nabycia; pierwszy projekt nowej ustawy (CCD2) wycofano w maju 2026 r., nowy projekt UC171 w wykazie prac rządu'],
 ['Ustawa o ochronie konkurencji i konsumentów','praktyki naruszające zbiorowe interesy konsumentów, klauzule niedozwolone'],
 ['RODO, BIG','przetwarzanie danych, wymiana informacji gospodarczych']]],
 ['Orzecznictwo i interpretacje',[
@@ -542,13 +544,15 @@ const LAW=[
 ['NSA i stanowiska KSR','kwalifikacja umów, opłata wstępna, wykup, przeniesienie umowy']]]];
 $('law').innerHTML=LAW.map(([h,L])=>`<div class="card"><h3>${h}</h3><ul>${L.map(([a,t])=>`<li><span class="art">${a}</span> – ${t}</li>`).join('')}</ul></div>`).join('');
 const UPD=[
+['Forma umowy leasingu','Od 13.07.2025 umowa leasingu wymaga formy dokumentowej (art. 709² KC), a nie pisemnej pod rygorem nieważności. Umowę można zawrzeć zdalnie bez podpisu kwalifikowanego. Do umów zawartych wcześniej stosuje się dotychczasowe przepisy.'],
+['75% a raty leasingowe','Przy użytku mieszanym limit 75% obejmuje koszty eksploatacji samochodu, a nie raty leasingu operacyjnego ani czynsz najmu (objaśnienia MF z 9.04.2020; interpretacja 0114-KDIP2-2.4011.539.2022.1.A). Raty ogranicza tylko proporcja do limitu 100/150/225 tys. zł.'],
 ['Limity samochodowe 2026','Lista źródeł wymienia 150 tys. zł i 225 tys. zł. Od 1.01.2026 obowiązują trzy progi: 225 tys. zł (EV, wodór), 150 tys. zł (emisja poniżej 50 g CO₂/km), 100 tys. zł (pozostałe). Według MF dotyczą także trwających leasingów i najmu, chyba że auto było w ewidencji ŚT przed 2026 r.'],
 ['Numeracja rozdziału 4a CIT','Art. 17g nie dotyczy amortyzacji u korzystającego. Leasing finansowy to art. 17f, art. 17g i 17h regulują przeniesienie własności, a art. 17c i 17d – przeniesienie własności po leasingu operacyjnym. Grunty to art. 17i, nie 17d.'],
 ['PIT','Rozdział 4a ustawy o PIT zaczyna się od art. 23a; poszczególne przepisy są odpowiednikami art. 17a–17l CIT. Teksty jednolite: CIT Dz.U. 2026 poz. 554, PIT Dz.U. 2026 poz. 592.'],
-['VAT','Lista pomija art. 7 ust. 9 i art. 29a: w leasingu finansowym podstawą jest suma opłat (kapitał i odsetki), więc VAT – i przy aucie VAT nieodliczony – jest wyższy niż przy zakupie za gotówkę lub na kredyt. Leasing operacyjny to usługa z art. 8 ust. 1, a obowiązek podatkowy przy racie powstaje z upływem terminu płatności (art. 19a ust. 5 pkt 4). Od 2026 r. faktury wystawia się w KSeF.'],
+['VAT','Lista pomija art. 7 ust. 9 i art. 29a: w leasingu finansowym podstawą jest suma opłat (kapitał i odsetki), więc VAT – i przy aucie VAT nieodliczony – jest wyższy niż przy zakupie za gotówkę lub na kredyt. Leasing operacyjny to usługa z art. 8 ust. 1, a obowiązek podatkowy przy racie powstaje z chwilą wystawienia faktury, nie później niż z upływem terminu płatności (art. 19a ust. 5 pkt 4 i ust. 7). Od 2026 r. faktury wystawia się w KSeF.'],
 ['UoR','Do art. 3 ust. 4–5 należy dodać art. 3 ust. 6 – uproszczenie, które pozwala mniejszym jednostkom ująć leasing w księgach według zasad podatkowych. To ono decyduje, czy leasing operacyjny trafi do bilansu korzystającego.'],
-['Kredyt konsumencki – CCD2','Dyrektywa 2023/2225 ma być stosowana od 20.11.2026. Polska nie uchwaliła jeszcze nowej ustawy, więc obowiązuje ustawa z 2011 r., która obejmuje leasing tylko przy obowiązku nabycia. Projekt rozszerza definicję na leasing i najem z opcją nabycia.'],
-['Prawo handlowe','Lista nie obejmuje prawa handlowego, choć o to prosiłeś. Dodano: KSH, ustawę o przeciwdziałaniu nadmiernym opóźnieniom, art. 83 Prawa upadłościowego, art. 256 Prawa restrukturyzacyjnego i typowe zabezpieczenia.'],
+['Kredyt konsumencki – CCD2','Dyrektywa 2023/2225 miała być stosowana od 20.11.2026. Polska nie uchwaliła ustawy wdrażającej (nowy projekt UC171, planowany na Radę Ministrów w II kw. 2027 r.), więc obowiązuje ustawa z 2011 r., która obejmuje leasing tylko przy obowiązku nabycia. Dyrektywa rozszerza definicję na leasing i najem z opcją nabycia.'],
+['Prawo handlowe','Lista źródeł nie obejmuje prawa handlowego. Dodano: KSH, ustawę o przeciwdziałaniu nadmiernym opóźnieniom, art. 83 Prawa upadłościowego, art. 256 Prawa restrukturyzacyjnego i typowe zabezpieczenia.'],
 ['Kredyt i najem','Lista koncentruje się na leasingu. Dodano: KC art. 659–709 i 720–724, Prawo bankowe art. 69–70, PCC przy pożyczce poza VAT, MSR 16 i MSSF 9.']];
 $('upd').innerHTML=UPD.map(([h,t])=>`<div class="card fix"><h3>${h}</h3><p>${t}</p></div>`).join('');
 
