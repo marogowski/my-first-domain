@@ -148,7 +148,7 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Skumulowane koszty uzyskania przychodów w kolejnych latach"></svg></div>
 <h3>Porównanie czterech form – ta sama transakcja</h3>
 <div class="scroll"><table id="sum"></table></div>
-<p class="note">Wartość bieżąca liczona stopą umowną. „Koszt po podatku” = PV płatności netto + VAT nieodliczony − tarcza podatkowa. Najem nie daje własności, więc jego koszt nie jest porównywalny 1:1 z formami kończącymi się nabyciem. Kredyt: VAT od zakupu i wkład własny ze środków własnych, bez prowizji bankowej.</p>
+<p class="note">Wartość bieżąca liczona stopą dyskontową (WACC) z sekcji okresu analizy, w pełnym cyklu życia przedmiotu bez jego sprzedaży. „Koszt po podatku” = PV płatności netto + VAT nieodliczony − tarcza podatkowa. Najem nie daje własności, więc jego koszt nie jest porównywalny 1:1 z formami kończącymi się nabyciem. Kredyt: VAT od zakupu i wkład własny ze środków własnych, bez prowizji bankowej.</p>
 <h3 id="okres">Opłacalność w okresie analizy</h3>
 <form class="inp hz" id="fh" onsubmit="return false">
 <label for="ah">Okres analizy, lata</label><input id="ah" type="number" min="1" max="15">
@@ -157,7 +157,8 @@ footer{color:var(--mute);font-size:14px;border-top:1px solid var(--line)}
 </form>
 <p class="find" id="hfind" style="margin-top:14px"></p>
 <div class="scroll"><table id="htab"></table></div>
-<p class="note">Założenie: na koniec okresu przedmiot jest sprzedawany po wartości rynkowej (netto), pozostały dług spłacany, a od nadwyżki ceny nad podatkową wartością nieumorzoną płacony CIT. Przy samochodzie wartość nieumorzona jest kosztem tylko w proporcji limitu do wartości początkowej. W leasingu operacyjnym przed końcem umowy przyjęto przedterminowy wykup po saldzie kapitału. Najem: pozostałe raty umowy po podatku doliczone jako zobowiązanie nieodwołalne, brak przedmiotu na koniec. Pominięto VAT przy sprzedaży i korekty VAT, a w PIT – zasady sprzedaży po wykupie na cele prywatne.</p>
+<p class="note" id="hnote"></p>
+<p class="note">Założenie: na koniec okresu przedmiot jest sprzedawany po wartości rynkowej (netto), pozostały dług spłacany, a od nadwyżki ceny nad podatkową wartością nieumorzoną płacony CIT. Przy samochodzie wartość nieumorzona jest kosztem tylko w proporcji limitu do wartości początkowej. Leasing operacyjny jest oceniany tylko w okresie co najmniej równym umowie – przedterminowy wykup w podstawowym okresie zmienia kwalifikację podatkową. Najem jest w rankingu tylko, gdy okres analizy równa się okresowi najmu. Najem: pozostałe raty umowy po podatku doliczone jako zobowiązanie nieodwołalne, brak przedmiotu na koniec; czynsz nie obejmuje tu serwisu ani ubezpieczenia. Pominięto VAT przy sprzedaży i korekty VAT, a w PIT – zasady sprzedaży po wykupie na cele prywatne.</p>
 <h3>KUP w kolejnych latach</h3>
 <div class="scroll"><table id="ytab"></table></div>
 
@@ -300,7 +301,8 @@ function compute(p){
   // ---- aggregates ----
   for(const f of FORMS){
     const r=R[f.k]; r.years=[]; let cB=0,cF=0,cK=0,pvS=0,pvC=0,tc=0,tk=0,tb=0,tn=0;
-    for(let t=0;t<=T;t++){const nc=r.cash[t]+r.vatP[t]-r.vatD[t];pvS+=r.kup[t]*cit*(1+i)**-t;pvC+=(nc-r.kup[t]*cit)*(1+i)**-t;tc+=r.cash[t];tk+=r.kup[t];tb+=r.bil[t];tn+=r.vatP[t]-r.vatD[t];}
+    const dr=(p.wacc??p.rate)/1200;
+    for(let t=0;t<=T;t++){const nc=r.cash[t]+r.vatP[t]-r.vatD[t];pvS+=r.kup[t]*cit*(1+dr)**-t;pvC+=(nc-r.kup[t]*cit)*(1+dr)**-t;tc+=r.cash[t];tk+=r.kup[t];tb+=r.bil[t];tn+=r.vatP[t]-r.vatD[t];}
     for(let y=1;y<=H;y++){
       const a=y===1?0:12*(y-1)+1,b=12*y; const o={y,cash:0,vat:0,vatD:0,kup:0,kupF:0,bil:0,ifrs:0};
       for(let t=a;t<=b;t++){o.cash+=r.cash[t];o.vat+=r.vatP[t];o.vatD+=r.vatD[t];o.kup+=r.kup[t];o.kupF+=r.kupF[t];o.bil+=r.bil[t];o.ifrs+=r.ifrs[t];}
@@ -326,6 +328,9 @@ function horizon(o,p){
       else{let c=0;for(let t=0;t<=h;t++)c+=r.dTax[t];x.kupExit=Math.max(0,r.B-c)*r.rl;x.debt=h<r.kn?r.sched.bal[h]:0;}
       x.exitTax=cit*(MV-x.kupExit);
     }
+    x.ok=true;
+    if(f.k==='lo'&&h<o.n){x.ok=false;x.why='wymaga wykupu w podstawowym okresie umowy (ryzyko utraty warunków art. 17b CIT i korekty kosztów)';}
+    if(f.k==='nd'&&h!==p.nl){x.ok=false;x.why=`umowa najmu trwa ${p.nl} m-cy, a okres analizy ${h} m-cy – koszt nieporównywalny`;}
     x.exitNet=x.MV-x.debt-x.exitTax;
     x.net=pc-ps-x.exitNet*DF(h)+x.rest;
     out[f.k]=x;}
@@ -433,16 +438,16 @@ function detail(){
 }
 function summary(){
  const rows=FORMS.map(f=>{const r=O.R[f.k],t=r.tot;return `<tr><td><span class="sw" style="background:${COL[f.k]}"></span>${f.n}</td><td class="n">${fmt(t.cash)}</td><td class="n">${fmt(t.vatN)}</td><td class="n">${fmt(t.kup)}</td><td class="n">${fmt(t.perm)}</td><td class="n">${fmt(t.pvS)}</td><td class="n">${fmt(t.pvC)}</td><td>${r.cls.uor?'w bilansie':'koszt'}</td><td>${f.k==='kr'?'MSR 16':r.cls.ifrs?'w bilansie':'koszt'}</td></tr>`}).join('');
- $('sum').innerHTML=`<thead><tr><th>Forma</th><th class="n">Płatności netto</th><th class="n">VAT nieodl.</th><th class="n">KUP łącznie</th><th class="n">NKUP trwałe</th><th class="n">PV tarczy</th><th class="n">Koszt po podatku (PV)</th><th>UoR</th><th>MSSF</th></tr></thead><tbody>${rows}</tbody>`;
+ $('sum').innerHTML=`<thead><tr><th>Forma</th><th class="n">Płatności netto</th><th class="n">VAT nieodl.</th><th class="n">KUP łącznie</th><th class="n">NKUP trwałe</th><th class="n">PV tarczy (pełny cykl)</th><th class="n">Koszt po podatku (PV, pełny cykl)</th><th>UoR</th><th>MSSF</th></tr></thead><tbody>${rows}</tbody>`;
  const R=O.R,best=[...FORMS].filter(f=>f.k!=='nd').sort((a,b)=>R[b.k].tot.pvS-R[a.k].tot.pvS);
  const a=R[best[0].k],b=R[best[best.length-1].k],h=R.lo.years.findIndex(o=>o.cumK>=R.lo.tot.kup*0.5)+1,hf=R.lf.years.findIndex(o=>o.cumK>=R.lf.tot.kup*0.5)+1;
- $('finding').textContent=`${best[0].n} daje najwyższą wartość bieżącą tarczy podatkowej: ${fmt(a.tot.pvS)} zł wobec ${fmt(b.tot.pvS)} zł (${best[best.length-1].n.toLowerCase()}).`;
+ $('finding').textContent=`W pełnym cyklu (do końca amortyzacji, bez sprzedaży) najwyższą tarczę podatkową daje ${best[0].n.toLowerCase()}: ${fmt(a.tot.pvS)} zł PV wobec ${fmt(b.tot.pvS)} zł (${best[best.length-1].n.toLowerCase()}). Wynik w wybranym okresie – w sekcji „Opłacalność w okresie analizy”.`;
  $('subfind').textContent=`Połowę KUP leasing operacyjny rozlicza do końca roku ${h}, leasing finansowy – do końca roku ${hf}. Księgowo obie umowy ${R.lo.cls.uor?'trafiają do bilansu korzystającego':'różnią się – LO pozostaje poza bilansem'+(P.simp?' dzięki uproszczeniu':' (nie spełnia warunków art. 3 ust. 4 UoR)')}.`+(O.car&&O.L<Infinity?` Limit ${fmt(O.L)} zł trwale wyłącza z KUP ${fmt(R.lo.limPerm)} zł w LO i ${fmt(R.lf.tot.perm)} zł w LF.`:'');
  $('legend').innerHTML=FORMS.map(f=>`<span><i style="background:${COL[f.k]}"></i>${f.s}</span>`).join('')+'<span>– skumulowane KUP, zł</span>';
 }
 
 function horiz(){
- const h=HZ,F=FORMS,best=[...F].sort((a,b)=>h[a.k].net-h[b.k].net),y=h.h/12;
+ const h=HZ,F=FORMS,best=[...F].filter(f=>h[f.k].ok).sort((a,b)=>h[a.k].net-h[b.k].net),y=h.h/12;
  const row=(lab,fn,cls='')=>`<tr class="${cls}"><td>${lab}</td>${F.map(f=>`<td class="n${cls==='lead2'&&f.k===best[0].k?' win':''}">${fn(h[f.k],f)}</td>`).join('')}</tr>`;
  $('htab').innerHTML=`<thead><tr><th>Po ${y} ${y===1?'roku':'latach'} (PV na dziś, zł)</th>${F.map(f=>`<th class="n"><span class="sw" style="background:${COL[f.k]}"></span>${f.s}</th>`).join('')}</tr></thead><tbody>
  ${row('KUP w okresie (nominalnie)',x=>fmt(x.kup))}
@@ -453,10 +458,13 @@ function horiz(){
  ${row('− dług do spłaty na koniec',x=>x.MV?fmt(x.debt):'–')}
  ${row('KUP przy sprzedaży (wartość nieumorzona)',x=>x.MV?fmt(x.kupExit):'–')}
  ${row('− CIT od sprzedaży',x=>x.MV?fmt(x.exitTax):'–')}
- ${row('Koszt netto w okresie',x=>fmt(x.net),'lead2')}
- ${row('Ranking',x=>best.findIndex(b=>b.k===x.k)+1)}</tbody>`;
+ ${row('Koszt netto w okresie',x=>fmt(x.net)+(x.ok?'':' *'),'lead2')}
+ ${row('Ranking',x=>x.ok?best.findIndex(b=>b.k===x.k)+1:'–')}</tbody>`;
+ const nok=F.filter(f=>!h[f.k].ok);
+ $('hnote').textContent=nok.length?'* Poza rankingiem: '+nok.map(f=>f.s+' – '+h[f.k].why).join('; ')+'.':'';
  const lo=h.lo,lf=h.lf;
- $('hfind').textContent=`W horyzoncie ${y} ${y===1?'roku':'lat'} najtańszy jest ${best[0].n.toLowerCase()} (${fmt(h[best[0].k].net)} zł). Leasing operacyjny daje w tym okresie ${lo.kup>=lf.kup?'o '+fmt(lo.kup-lf.kup)+' zł wyższe':'o '+fmt(lf.kup-lo.kup)+' zł niższe'} KUP niż finansowy, a przy sprzedaży płaci ${lo.exitTax>=lf.exitTax?'o '+fmt(lo.exitTax-lf.exitTax)+' zł wyższy':'o '+fmt(lf.exitTax-lo.exitTax)+' zł niższy'} CIT; per saldo ${lo.net<=lf.net?'LO jest tańszy o '+fmt(lf.net-lo.net):'LF jest tańszy o '+fmt(lo.net-lf.net)} zł.`;
+ const sh=[...F].filter(f=>f.k!=='nd'&&h[f.k].ok).sort((a,b)=>h[b.k].pvShield-h[a.k].pvShield);
+ $('hfind').textContent=`W horyzoncie ${y} ${y===1?'roku':'lat'} najtańszy jest ${best[0].n.toLowerCase()} (${fmt(h[best[0].k].net)} zł). Najwyższą tarczę podatkową w tym okresie daje ${sh[0].n.toLowerCase()} (${fmt(h[sh[0].k].pvShield)} zł PV).`+(lo.ok?` Leasing operacyjny ma ${lo.kup>=lf.kup?'o '+fmt(lo.kup-lf.kup)+' zł wyższe':'o '+fmt(lf.kup-lo.kup)+' zł niższe'} KUP niż finansowy, a przy sprzedaży płaci ${lo.exitTax>=lf.exitTax?'o '+fmt(lo.exitTax-lf.exitTax)+' zł wyższy':'o '+fmt(lf.exitTax-lo.exitTax)+' zł niższy'} CIT; per saldo ${lo.net<=lf.net?'LO jest tańszy o '+fmt(lf.net-lo.net):'LF jest tańszy o '+fmt(lo.net-lf.net)} zł.`:` Leasing operacyjny pominięto: okres analizy jest krótszy niż umowa (${O.n} m-cy).`);
  const Y=O.H,cr=(()=>{for(let j=0;j<Y;j++){if(O.R.lf.years[j].cumK>O.R.lo.years[j].cumK)return j+1;}return 0})();
  $('ytab').innerHTML=`<thead><tr><th>Forma</th>${O.R.lf.years.map(o=>`<th class="n">Rok ${o.y}</th>`).join('')}</tr></thead><tbody>${F.map(f=>`<tr><td><span class="sw" style="background:${COL[f.k]}"></span>${f.s}</td>${O.R[f.k].years.map(o=>`<td class="n">${fmt(o.kup)}<br><span class="note">Σ ${fmt(o.cumK)}</span></td>`).join('')}</tr>`).join('')}</tbody>`+
  `<caption class="note" style="caption-side:bottom;text-align:left;padding-top:6px">${cr?`Skumulowane KUP leasingu finansowego przewyższają operacyjny dopiero w roku ${cr}.`:'Skumulowane KUP leasingu operacyjnego są wyższe w całym horyzoncie.'}</caption>`;
