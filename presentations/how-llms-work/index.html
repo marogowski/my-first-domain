@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<script>(function(){var h=(location.hash||'').slice(1),m={pl:'/prezentacje/jak-dziala-llm/'};if(m[h])location.replace(m[h]);})();</script>
+<title>How a language model turns numbers into answers – Mariusz Rogowski</title>
+<meta name="description" content="A step-by-step presentation on how large language models work: tokens, vectors, neurons, layers, attention and training, with one example followed through all six stages.">
+<link rel="canonical" href="https://mariusz-rogowski.pl/presentations/how-llms-work/">
+<link rel="alternate" hreflang="pl" href="https://mariusz-rogowski.pl/prezentacje/jak-dziala-llm/"><link rel="alternate" hreflang="en" href="https://mariusz-rogowski.pl/presentations/how-llms-work/"><link rel="alternate" hreflang="x-default" href="https://mariusz-rogowski.pl/prezentacje/jak-dziala-llm/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Mariusz Rogowski">
+<meta property="og:locale" content="en_GB">
+<meta property="og:locale:alternate" content="pl_PL">
+<meta property="og:title" content="How a language model turns numbers into answers">
+<meta property="og:description" content="A step-by-step presentation on how large language models work: tokens, vectors, neurons, layers, attention and training, with one example followed through all six stages.">
+<meta property="og:url" content="https://mariusz-rogowski.pl/presentations/how-llms-work/">
+<meta property="og:image" content="https://mariusz-rogowski.pl/og/llm-en.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="How a language model turns numbers into answers">
+<meta property="article:published_time" content="2026-12-27">
+<meta property="article:author" content="Mariusz Rogowski">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300..700&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root {--bg:#F4F7F9;--ink:#16233B;--muted:#46566B;--blue:#2B6799;--tint:#DCE8F1;--orange:#C8451B;--peach:#FBE3D9;--line:#A9BACA}
+.stage {font-family:"Inter", Arial, sans-serif;line-height:1.35}
+.stage section {padding:128px 128px 160px;background:var(--bg);color:var(--ink);display:flex;flex-direction:column;gap:48px}
+.stage h1,.stage h2,.stage h3 {font-family:"Space Grotesk", Arial, sans-serif}
+.stage h1 {font-size:88px;line-height:1.1;font-weight:700}
+.stage h2 {font-size:64px;line-height:1.1;font-weight:700}
+.stage .dark {background:var(--ink);color:#F4F7F9}
+.stage .lab {position:absolute;font-size:28px;font-weight:600}
+.stage .note {position:absolute;font-size:26px;color:var(--muted)}
+.stage .src {position:absolute;left:128px;top:888px;width:1664px;font-size:24px;color:var(--muted)}
+.stage .box {position:absolute;box-sizing:border-box;background:var(--tint);border-radius:12px;padding:18px 24px}
+.stage .box h3 {font-size:32px;line-height:1.25;font-weight:700}
+.stage .box p {font-size:28px;line-height:1.3}
+.stage .hot {background:var(--peach)}
+.stage .solid {background:var(--blue);color:#F4F7F9}
+.stage .swap {background:var(--orange);color:#FFF8F4}
+.stage .node {padding:12px 16px}
+.stage .node h3 {font-size:36px;text-align:center}
+.stage .node p {font-size:24px;text-align:center}
+.stage .terms {position:absolute;left:128px;top:680px;width:1664px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.stage .terms div {border-top:3px solid var(--blue);padding-top:12px}
+.stage .terms h3 {font-size:28px;line-height:1.3;font-weight:700;color:var(--blue)}
+.stage .terms p {font-size:26px;line-height:1.3}
+.stage .tok {position:absolute;box-sizing:border-box;height:56px;top:462px;font-size:28px;line-height:56px;text-align:center;background:var(--tint);border-radius:8px}
+.stage .steps {position:absolute;left:128px;top:600px;width:1664px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:24px}
+.stage .steps div {background:#243859;border-radius:12px;padding:28px 24px 32px}
+.stage .steps h3 {font-size:36px;line-height:1.2;font-weight:700;color:#FFB59B;margin-bottom:12px}
+.stage .steps p {font-size:28px;line-height:1.35}
+.stage .cols {display:grid;grid-template-columns:minmax(0,600px) minmax(0,1fr);gap:72px}
+.stage .lim {display:flex;flex-direction:column;gap:36px}
+.stage .lim h3 {font-size:36px;line-height:1.2;font-weight:700;margin-bottom:8px;color:var(--orange)}
+.stage .lim p {font-size:28px}
+.stage .refs {display:flex;flex-direction:column;gap:14px;background:var(--tint);border-radius:12px;padding:32px 36px}
+.stage .refs h3 {font-size:32px;font-weight:700}
+.stage .refs p {font-size:24px;line-height:1.3}
+.stage .refs a {color:#1F5580}
+.stage section.s {padding-top:116px}
+.stage .nav {position:absolute;left:128px;top:44px;width:1664px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px}
+.stage .nav p {font-size:24px;line-height:42px;text-align:center;border-radius:8px;background:#E9EFF4;color:#46566B}
+.stage .nav .done {background:#C9DAE7;color:#16233B}
+.stage .nav .on {background:#C8451B;color:#FFF8F4;font-weight:600}
+.stage .s .terms {top:672px}
+.stage .s .src {top:944px}
+.stage .inn {position:absolute;box-sizing:border-box;left:128px;top:872px;width:800px;font-size:26px;line-height:52px;padding:0 20px;background:#DCE8F1;border-radius:8px}
+.stage .out {position:absolute;box-sizing:border-box;left:992px;top:872px;width:800px;font-size:26px;line-height:52px;padding:0 20px;background:#2B6799;color:#F4F7F9;border-radius:8px}
+.stage .cell {position:absolute;box-sizing:border-box;font-size:28px;line-height:52px;text-align:center;background:#DCE8F1;border-radius:8px}
+.stage .cell.hot {background:#FBE3D9;font-weight:600}
+.stage .cell.solid {background:#2B6799;color:#F4F7F9;font-weight:600}
+.stage .cell.swap {background:#C8451B;color:#FFF8F4;font-weight:600}
+.stage .map {position:absolute;box-sizing:border-box;width:257px;height:126px;background:#243859;border-radius:12px;padding:12px 16px}
+.stage .map h3 {font-size:30px;line-height:1.25;font-weight:700;color:#FFB59B}
+.stage .map p {font-size:24px;line-height:1.25}
+.stage .cards {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px}
+.stage .cards div {background:#DCE8F1;border-radius:12px;padding:36px}
+.stage .cards h3 {font-size:40px;line-height:1.2;font-weight:700;margin-bottom:20px}
+.stage .cards p {font-size:30px;margin-bottom:20px}
+.stage .cards .why {color:#A83813;font-weight:600;margin-bottom:0}
+.stage .full {font-size:28px;width:1664px}
+.stage .full td {padding:16px 20px}
+.stage .full th {padding:16px 20px;color:#F4F7F9;text-align:left}
+.stage .reflist {display:flex;flex-direction:column;gap:18px}
+.stage .reflist p {font-size:26px;line-height:1.3}
+.stage .reflist a {color:#1F5580}
+
+.stage p,.stage h2,.stage h3{margin:0}
+.stage p{font-size:32px}
+.stage .cx{position:absolute;left:0;top:0;width:1920px;height:1080px;pointer-events:none;fill:none}
+.stage section{position:relative;box-sizing:border-box;width:1920px;height:1080px;overflow:hidden}
+.stage table{border-collapse:collapse;border:1px solid #D5DFE7}
+.stage td{border-bottom:1px solid #D5DFE7;line-height:1.35}
+/* page */
+html{scroll-padding-top:64px;-webkit-text-size-adjust:100%}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+body{margin:0;background:#E3EAF0;color:#16233B;font:17px/1.6 Inter,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:1320px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+:focus-visible{outline:3px solid #C8451B;outline-offset:3px}
+.topline{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:22px 0 26px}
+.home{color:#46566B;text-decoration:none;font-size:15px}.home:hover{color:#16233B;text-decoration:underline}
+.langs{display:flex;gap:4px;font-size:14px}
+.langs a,.langs span{padding:6px 12px;border:1px solid #A9BACA;border-radius:6px;color:#46566B;text-decoration:none;background:#F4F7F9}
+.langs span{background:#2B6799;border-color:#2B6799;color:#fff;font-weight:600}
+header h1{font:700 clamp(30px,4.4vw,52px)/1.1 "Space Grotesk",Inter,sans-serif;margin:0;max-width:20ch;text-wrap:balance}
+.lead{color:#46566B;font-size:18px;max-width:64ch;margin:14px 0 20px}
+button{font:600 16px/1.2 Inter,Arial,sans-serif;cursor:pointer}
+.go{background:#C8451B;color:#fff;border:0;border-radius:8px;padding:13px 20px;margin:0 0 24px}.go:hover{background:#A83813}
+.hint{display:none;color:#46566B;font-size:15px;margin:0 0 14px}
+nav.chapters{position:sticky;top:0;z-index:5;background:#E3EAF0;border-bottom:1px solid #A9BACA;margin-bottom:20px}
+nav.chapters .wrap{display:flex;gap:2px;overflow-x:auto;scrollbar-width:none}
+nav.chapters a{flex:none;color:#46566B;text-decoration:none;padding:13px 11px;font-size:15px;border-bottom:3px solid transparent}
+nav.chapters a:hover,nav.chapters a.on{color:#16233B;border-color:#C8451B}
+.scroller{margin:0 0 22px;border-radius:10px;overflow-x:auto;overflow-y:hidden;box-shadow:0 1px 3px rgba(22,35,59,.18);background:#F4F7F9}
+.frame{position:relative;aspect-ratio:16/9;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;transform:scale(var(--k,.6))}
+footer{color:#46566B;font-size:14px;padding:12px 0 40px}footer p{max-width:90ch;margin:0 0 10px}footer a{color:#1F5580}
+.bar{display:none}
+body.present{overflow:hidden}
+body.present #deck{position:fixed;inset:0;z-index:50;background:#0D1626;max-width:none;padding:0}
+body.present .scroller{display:none;margin:0;border-radius:0;box-shadow:none;background:none;overflow:hidden}
+body.present .scroller.cur{display:block;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:min(100vw,177.778vh)}
+body.present .scroller .frame{min-width:0}
+body.present .bar{display:flex;gap:6px;align-items:center;position:fixed;right:max(12px,env(safe-area-inset-right,0px));bottom:max(12px,env(safe-area-inset-bottom,0px));z-index:60;background:rgba(13,22,38,.86);color:#fff;border-radius:10px;padding:6px 8px;opacity:.35;transition:opacity .2s}
+body.present .bar:hover,body.present .bar:focus-within{opacity:1}
+@media (hover:none){body.present .bar{opacity:.9}}
+.bar button{background:none;border:0;color:#fff;min-width:44px;min-height:44px;font-size:20px;border-radius:6px}.bar button:hover{background:rgba(255,255,255,.16)}
+.bar span{font-size:15px;min-width:64px;text-align:center}
+@media (max-width:820px){.frame{min-width:860px}.hint{display:block}}
+@media print{@page{size:1920px 1080px;margin:0}header,nav.chapters,footer,.bar{display:none!important}body{background:#fff}.wrap{max-width:none;padding:0}.scroller{margin:0;border-radius:0;box-shadow:none;break-after:page;overflow:hidden}.frame{width:1920px;height:1080px}.stage{transform:none}*{print-color-adjust:exact;-webkit-print-color-adjust:exact}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<div class="topline"><a class="home" href="/">← mariusz-rogowski.pl</a><nav class="langs" aria-label="Language version"><a href="/prezentacje/jak-dziala-llm/" hreflang="pl" lang="pl">PL</a><span aria-current="true">EN</span></nav></div>
+<h1>How a language model turns numbers into answers</h1>
+<p class="lead">What happens between your question and the answer: tokens, vectors, neurons, layers, attention and training, with one example followed from start to finish.</p>
+<button class="go" type="button" id="go">Present full screen</button>
+<p class="hint">On a phone, swipe a slide sideways to read it, or turn the phone.</p>
+</div></header>
+<nav class="chapters" aria-label="Stages"><div class="wrap"><a href="#slide-1">Overview</a><a href="#slide-3">1 Receive</a><a href="#slide-4">2 Cut</a><a href="#slide-5">3 Look up</a><a href="#slide-6">4 Calculate</a><a href="#slide-17">5 Pick</a><a href="#slide-18">6 Show</a><a href="#slide-19">Training</a><a href="#slide-21">Summary</a><a href="#slide-23">References</a></div></nav>
+<main class="wrap" id="deck">
+<div class="scroller" id="slide-1" role="group" aria-label="Slide 1"><div class="frame"><div class="stage"><section data-id="overview" class="dark">
+<h2 style="position:absolute;left:128px;top:128px;width:900px;font-size:76px">How billions of<br>numbers become<br>an answer</h2>
+<p style="position:absolute;left:128px;top:404px;width:850px;font-size:32px;color:#C9D6E4">A trained model’s weights still look like noise to the eye. The knowledge lies in how they work together.</p>
+<svg width="312" height="312" viewBox="0 0 312 312" aria-label="Grid of squares in random colors: untrained weights" style="position:absolute;left:1080px;top:128px"><rect x="0" y="0" width="24" height="24" fill="#3E648B"/><rect x="26" y="0" width="24" height="24" fill="#588FBB"/><rect x="52" y="0" width="24" height="24" fill="#66515C"/><rect x="78" y="0" width="24" height="24" fill="#63A2D2"/><rect x="104" y="0" width="24" height="24" fill="#343E5A"/><rect x="130" y="0" width="24" height="24" fill="#38597F"/><rect x="156" y="0" width="24" height="24" fill="#65A6D6"/><rect x="182" y="0" width="24" height="24" fill="#273959"/><rect x="208" y="0" width="24" height="24" fill="#68ABDB"/><rect x="234" y="0" width="24" height="24" fill="#2E486C"/><rect x="260" y="0" width="24" height="24" fill="#64A3D2"/><rect x="286" y="0" width="24" height="24" fill="#619ECC"/><rect x="0" y="26" width="24" height="24" fill="#2F4B6E"/><rect x="26" y="26" width="24" height="24" fill="#B36F60"/><rect x="52" y="26" width="24" height="24" fill="#5C95C3"/><rect x="78" y="26" width="24" height="24" fill="#4D7DA7"/><rect x="104" y="26" width="24" height="24" fill="#5C4D5C"/><rect x="130" y="26" width="24" height="24" fill="#E88363"/><rect x="156" y="26" width="24" height="24" fill="#46455B"/><rect x="182" y="26" width="24" height="24" fill="#335276"/><rect x="208" y="26" width="24" height="24" fill="#F58863"/><rect x="234" y="26" width="24" height="24" fill="#67A8D9"/><rect x="260" y="26" width="24" height="24" fill="#C17461"/><rect x="286" y="26" width="24" height="24" fill="#436C94"/><rect x="0" y="52" width="24" height="24" fill="#5990BD"/><rect x="26" y="52" width="24" height="24" fill="#5D97C5"/><rect x="52" y="52" width="24" height="24" fill="#40678F"/><rect x="78" y="52" width="24" height="24" fill="#AE6D60"/><rect x="104" y="52" width="24" height="24" fill="#5387B3"/><rect x="130" y="52" width="24" height="24" fill="#48465B"/><rect x="156" y="52" width="24" height="24" fill="#614F5C"/><rect x="182" y="52" width="24" height="24" fill="#37587D"/><rect x="208" y="52" width="24" height="24" fill="#39405A"/><rect x="234" y="52" width="24" height="24" fill="#65A4D4"/><rect x="260" y="52" width="24" height="24" fill="#65A5D5"/><rect x="286" y="52" width="24" height="24" fill="#5081AC"/><rect x="0" y="78" width="24" height="24" fill="#73565D"/><rect x="26" y="78" width="24" height="24" fill="#2F4A6D"/><rect x="52" y="78" width="24" height="24" fill="#40668D"/><rect x="78" y="78" width="24" height="24" fill="#49465B"/><rect x="104" y="78" width="24" height="24" fill="#2B4466"/><rect x="130" y="78" width="24" height="24" fill="#426A91"/><rect x="156" y="78" width="24" height="24" fill="#A5695F"/><rect x="182" y="78" width="24" height="24" fill="#7B595D"/><rect x="208" y="78" width="24" height="24" fill="#4A77A1"/><rect x="234" y="78" width="24" height="24" fill="#45455B"/><rect x="260" y="78" width="24" height="24" fill="#2F3C5A"/><rect x="286" y="78" width="24" height="24" fill="#C87761"/><rect x="0" y="104" width="24" height="24" fill="#885F5E"/><rect x="26" y="104" width="24" height="24" fill="#436D95"/><rect x="52" y="104" width="24" height="24" fill="#F68964"/><rect x="78" y="104" width="24" height="24" fill="#5D97C5"/><rect x="104" y="104" width="24" height="24" fill="#304C70"/><rect x="130" y="104" width="24" height="24" fill="#95635F"/><rect x="156" y="104" width="24" height="24" fill="#588EBB"/><rect x="182" y="104" width="24" height="24" fill="#263B5C"/><rect x="208" y="104" width="24" height="24" fill="#68AADB"/><rect x="234" y="104" width="24" height="24" fill="#6E545D"/><rect x="260" y="104" width="24" height="24" fill="#98645F"/><rect x="286" y="104" width="24" height="24" fill="#44445B"/><rect x="0" y="130" width="24" height="24" fill="#C87761"/><rect x="26" y="130" width="24" height="24" fill="#40668E"/><rect x="52" y="130" width="24" height="24" fill="#7A595D"/><rect x="78" y="130" width="24" height="24" fill="#4D485B"/><rect x="104" y="130" width="24" height="24" fill="#47455B"/><rect x="130" y="130" width="24" height="24" fill="#2A4365"/><rect x="156" y="130" width="24" height="24" fill="#B97160"/><rect x="182" y="130" width="24" height="24" fill="#E78363"/><rect x="208" y="130" width="24" height="24" fill="#283E60"/><rect x="234" y="130" width="24" height="24" fill="#6C545D"/><rect x="260" y="130" width="24" height="24" fill="#65A5D5"/><rect x="286" y="130" width="24" height="24" fill="#7C5A5D"/><rect x="0" y="156" width="24" height="24" fill="#64515C"/><rect x="26" y="156" width="24" height="24" fill="#FC8B64"/><rect x="52" y="156" width="24" height="24" fill="#B16E60"/><rect x="78" y="156" width="24" height="24" fill="#446D96"/><rect x="104" y="156" width="24" height="24" fill="#355479"/><rect x="130" y="156" width="24" height="24" fill="#6E545D"/><rect x="156" y="156" width="24" height="24" fill="#6BAEE0"/><rect x="182" y="156" width="24" height="24" fill="#2A4164"/><rect x="208" y="156" width="24" height="24" fill="#558AB7"/><rect x="234" y="156" width="24" height="24" fill="#5D97C5"/><rect x="260" y="156" width="24" height="24" fill="#65A5D5"/><rect x="286" y="156" width="24" height="24" fill="#99655F"/><rect x="0" y="182" width="24" height="24" fill="#5B94C2"/><rect x="26" y="182" width="24" height="24" fill="#4977A0"/><rect x="52" y="182" width="24" height="24" fill="#345378"/><rect x="78" y="182" width="24" height="24" fill="#C77661"/><rect x="104" y="182" width="24" height="24" fill="#62A0CF"/><rect x="130" y="182" width="24" height="24" fill="#2C4567"/><rect x="156" y="182" width="24" height="24" fill="#3A405A"/><rect x="182" y="182" width="24" height="24" fill="#CC7861"/><rect x="208" y="182" width="24" height="24" fill="#B06E60"/><rect x="234" y="182" width="24" height="24" fill="#C37561"/><rect x="260" y="182" width="24" height="24" fill="#456F97"/><rect x="286" y="182" width="24" height="24" fill="#314D71"/><rect x="0" y="208" width="24" height="24" fill="#395B81"/><rect x="26" y="208" width="24" height="24" fill="#CC7961"/><rect x="52" y="208" width="24" height="24" fill="#EC8563"/><rect x="78" y="208" width="24" height="24" fill="#588FBB"/><rect x="104" y="208" width="24" height="24" fill="#5488B4"/><rect x="130" y="208" width="24" height="24" fill="#4C7AA5"/><rect x="156" y="208" width="24" height="24" fill="#4B7AA4"/><rect x="182" y="208" width="24" height="24" fill="#263C5D"/><rect x="208" y="208" width="24" height="24" fill="#4B475B"/><rect x="234" y="208" width="24" height="24" fill="#47739C"/><rect x="260" y="208" width="24" height="24" fill="#6DB3E5"/><rect x="286" y="208" width="24" height="24" fill="#304C70"/><rect x="0" y="234" width="24" height="24" fill="#37587E"/><rect x="26" y="234" width="24" height="24" fill="#41435A"/><rect x="52" y="234" width="24" height="24" fill="#EA8463"/><rect x="78" y="234" width="24" height="24" fill="#77585D"/><rect x="104" y="234" width="24" height="24" fill="#2B3B59"/><rect x="130" y="234" width="24" height="24" fill="#584C5C"/><rect x="156" y="234" width="24" height="24" fill="#71565D"/><rect x="182" y="234" width="24" height="24" fill="#66A7D7"/><rect x="208" y="234" width="24" height="24" fill="#D37B62"/><rect x="234" y="234" width="24" height="24" fill="#9F675F"/><rect x="260" y="234" width="24" height="24" fill="#C87761"/><rect x="286" y="234" width="24" height="24" fill="#A66A60"/><rect x="0" y="260" width="24" height="24" fill="#345377"/><rect x="26" y="260" width="24" height="24" fill="#335175"/><rect x="52" y="260" width="24" height="24" fill="#5F9AC9"/><rect x="78" y="260" width="24" height="24" fill="#5F4F5C"/><rect x="104" y="260" width="24" height="24" fill="#65A5D4"/><rect x="130" y="260" width="24" height="24" fill="#64A3D3"/><rect x="156" y="260" width="24" height="24" fill="#4F80AB"/><rect x="182" y="260" width="24" height="24" fill="#568CB8"/><rect x="208" y="260" width="24" height="24" fill="#3C6086"/><rect x="234" y="260" width="24" height="24" fill="#66A7D7"/><rect x="260" y="260" width="24" height="24" fill="#6EB4E6"/><rect x="286" y="260" width="24" height="24" fill="#588EBB"/><rect x="0" y="286" width="24" height="24" fill="#5F9BC9"/><rect x="26" y="286" width="24" height="24" fill="#385A7F"/><rect x="52" y="286" width="24" height="24" fill="#6AAEDF"/><rect x="78" y="286" width="24" height="24" fill="#C87761"/><rect x="104" y="286" width="24" height="24" fill="#564B5C"/><rect x="130" y="286" width="24" height="24" fill="#588FBC"/><rect x="156" y="286" width="24" height="24" fill="#49759F"/><rect x="182" y="286" width="24" height="24" fill="#3B5E84"/><rect x="208" y="286" width="24" height="24" fill="#385A7F"/><rect x="234" y="286" width="24" height="24" fill="#5C96C3"/><rect x="260" y="286" width="24" height="24" fill="#BD7361"/><rect x="286" y="286" width="24" height="24" fill="#FC8B64"/></svg>
+<svg width="312" height="312" viewBox="0 0 312 312" aria-label="Grid of squares forming smooth patterns: trained weights" style="position:absolute;left:1480px;top:128px"><rect x="0" y="0" width="24" height="24" fill="#243859"/><rect x="26" y="0" width="24" height="24" fill="#A76A60"/><rect x="52" y="0" width="24" height="24" fill="#FE8C64"/><rect x="78" y="0" width="24" height="24" fill="#FF8C64"/><rect x="104" y="0" width="24" height="24" fill="#D97D62"/><rect x="130" y="0" width="24" height="24" fill="#73565D"/><rect x="156" y="0" width="24" height="24" fill="#2E496C"/><rect x="182" y="0" width="24" height="24" fill="#49769F"/><rect x="208" y="0" width="24" height="24" fill="#5286B1"/><rect x="234" y="0" width="24" height="24" fill="#4B79A3"/><rect x="260" y="0" width="24" height="24" fill="#3A5C82"/><rect x="286" y="0" width="24" height="24" fill="#294062"/><rect x="0" y="26" width="24" height="24" fill="#5B4D5C"/><rect x="26" y="26" width="24" height="24" fill="#CC7861"/><rect x="52" y="26" width="24" height="24" fill="#FF8C64"/><rect x="78" y="26" width="24" height="24" fill="#FF8C64"/><rect x="104" y="26" width="24" height="24" fill="#C57661"/><rect x="130" y="26" width="24" height="24" fill="#47465B"/><rect x="156" y="26" width="24" height="24" fill="#456F98"/><rect x="182" y="26" width="24" height="24" fill="#66A6D6"/><rect x="208" y="26" width="24" height="24" fill="#6EB4E6"/><rect x="234" y="26" width="24" height="24" fill="#63A1D1"/><rect x="260" y="26" width="24" height="24" fill="#456F98"/><rect x="286" y="26" width="24" height="24" fill="#273959"/><rect x="0" y="52" width="24" height="24" fill="#65515C"/><rect x="26" y="52" width="24" height="24" fill="#AF6D60"/><rect x="52" y="52" width="24" height="24" fill="#DA7E62"/><rect x="78" y="52" width="24" height="24" fill="#CD7961"/><rect x="104" y="52" width="24" height="24" fill="#815C5E"/><rect x="130" y="52" width="24" height="24" fill="#2C4669"/><rect x="156" y="52" width="24" height="24" fill="#568CB8"/><rect x="182" y="52" width="24" height="24" fill="#6EB4E6"/><rect x="208" y="52" width="24" height="24" fill="#6EB4E6"/><rect x="234" y="52" width="24" height="24" fill="#63A1D1"/><rect x="260" y="52" width="24" height="24" fill="#3B5F85"/><rect x="286" y="52" width="24" height="24" fill="#63505C"/><rect x="0" y="78" width="24" height="24" fill="#303D5A"/><rect x="26" y="78" width="24" height="24" fill="#524A5B"/><rect x="52" y="78" width="24" height="24" fill="#6E545D"/><rect x="78" y="78" width="24" height="24" fill="#6B535D"/><rect x="104" y="78" width="24" height="24" fill="#3D425A"/><rect x="130" y="78" width="24" height="24" fill="#37577C"/><rect x="156" y="78" width="24" height="24" fill="#5488B4"/><rect x="182" y="78" width="24" height="24" fill="#67A8D8"/><rect x="208" y="78" width="24" height="24" fill="#66A7D7"/><rect x="234" y="78" width="24" height="24" fill="#4F80AB"/><rect x="260" y="78" width="24" height="24" fill="#273D5E"/><rect x="286" y="78" width="24" height="24" fill="#9E675F"/><rect x="0" y="104" width="24" height="24" fill="#426A92"/><rect x="26" y="104" width="24" height="24" fill="#3E638A"/><rect x="52" y="104" width="24" height="24" fill="#324F73"/><rect x="78" y="104" width="24" height="24" fill="#273D5E"/><rect x="104" y="104" width="24" height="24" fill="#243859"/><rect x="130" y="104" width="24" height="24" fill="#2C4669"/><rect x="156" y="104" width="24" height="24" fill="#3A5D84"/><rect x="182" y="104" width="24" height="24" fill="#467099"/><rect x="208" y="104" width="24" height="24" fill="#457098"/><rect x="234" y="104" width="24" height="24" fill="#355479"/><rect x="260" y="104" width="24" height="24" fill="#4A465B"/><rect x="286" y="104" width="24" height="24" fill="#AC6C60"/><rect x="0" y="130" width="24" height="24" fill="#65A4D4"/><rect x="26" y="130" width="24" height="24" fill="#609DCB"/><rect x="52" y="130" width="24" height="24" fill="#4B79A2"/><rect x="78" y="130" width="24" height="24" fill="#2F4A6E"/><rect x="104" y="130" width="24" height="24" fill="#45455B"/><rect x="130" y="130" width="24" height="24" fill="#62505C"/><rect x="156" y="130" width="24" height="24" fill="#584C5C"/><rect x="182" y="130" width="24" height="24" fill="#39405A"/><rect x="208" y="130" width="24" height="24" fill="#263B5C"/><rect x="234" y="130" width="24" height="24" fill="#253A5B"/><rect x="260" y="130" width="24" height="24" fill="#42445B"/><rect x="286" y="130" width="24" height="24" fill="#76575D"/><rect x="0" y="156" width="24" height="24" fill="#6EB4E6"/><rect x="26" y="156" width="24" height="24" fill="#6DB2E4"/><rect x="52" y="156" width="24" height="24" fill="#4D7CA7"/><rect x="78" y="156" width="24" height="24" fill="#263959"/><rect x="104" y="156" width="24" height="24" fill="#90625E"/><rect x="130" y="156" width="24" height="24" fill="#CA7861"/><rect x="156" y="156" width="24" height="24" fill="#C77761"/><rect x="182" y="156" width="24" height="24" fill="#94635F"/><rect x="208" y="156" width="24" height="24" fill="#4F485B"/><rect x="234" y="156" width="24" height="24" fill="#294062"/><rect x="260" y="156" width="24" height="24" fill="#314D71"/><rect x="286" y="156" width="24" height="24" fill="#2D476A"/><rect x="0" y="182" width="24" height="24" fill="#6EB4E6"/><rect x="26" y="182" width="24" height="24" fill="#629FCE"/><rect x="52" y="182" width="24" height="24" fill="#3C6187"/><rect x="78" y="182" width="24" height="24" fill="#64515C"/><rect x="104" y="182" width="24" height="24" fill="#D97D62"/><rect x="130" y="182" width="24" height="24" fill="#FF8C64"/><rect x="156" y="182" width="24" height="24" fill="#FF8C64"/><rect x="182" y="182" width="24" height="24" fill="#B16E60"/><rect x="208" y="182" width="24" height="24" fill="#40435A"/><rect x="234" y="182" width="24" height="24" fill="#3E638A"/><rect x="260" y="182" width="24" height="24" fill="#5386B2"/><rect x="286" y="182" width="24" height="24" fill="#5589B6"/><rect x="0" y="208" width="24" height="24" fill="#578DB9"/><rect x="26" y="208" width="24" height="24" fill="#47739C"/><rect x="52" y="208" width="24" height="24" fill="#273D5E"/><rect x="78" y="208" width="24" height="24" fill="#90615E"/><rect x="104" y="208" width="24" height="24" fill="#F08663"/><rect x="130" y="208" width="24" height="24" fill="#FF8C64"/><rect x="156" y="208" width="24" height="24" fill="#F48863"/><rect x="182" y="208" width="24" height="24" fill="#8E615E"/><rect x="208" y="208" width="24" height="24" fill="#2E496C"/><rect x="234" y="208" width="24" height="24" fill="#578EBB"/><rect x="260" y="208" width="24" height="24" fill="#6EB4E6"/><rect x="286" y="208" width="24" height="24" fill="#6EB4E6"/><rect x="0" y="234" width="24" height="24" fill="#324F74"/><rect x="26" y="234" width="24" height="24" fill="#2D486B"/><rect x="52" y="234" width="24" height="24" fill="#3B415A"/><rect x="78" y="234" width="24" height="24" fill="#825C5E"/><rect x="104" y="234" width="24" height="24" fill="#BF7461"/><rect x="130" y="234" width="24" height="24" fill="#D37B62"/><rect x="156" y="234" width="24" height="24" fill="#AB6C60"/><rect x="182" y="234" width="24" height="24" fill="#4C475B"/><rect x="208" y="234" width="24" height="24" fill="#40678F"/><rect x="234" y="234" width="24" height="24" fill="#65A5D5"/><rect x="260" y="234" width="24" height="24" fill="#6EB4E6"/><rect x="286" y="234" width="24" height="24" fill="#6EB4E6"/><rect x="0" y="260" width="24" height="24" fill="#4F485B"/><rect x="26" y="260" width="24" height="24" fill="#283959"/><rect x="52" y="260" width="24" height="24" fill="#263B5C"/><rect x="78" y="260" width="24" height="24" fill="#333E5A"/><rect x="104" y="260" width="24" height="24" fill="#544A5B"/><rect x="130" y="260" width="24" height="24" fill="#66525C"/><rect x="156" y="260" width="24" height="24" fill="#554B5B"/><rect x="182" y="260" width="24" height="24" fill="#273D5F"/><rect x="208" y="260" width="24" height="24" fill="#436B93"/><rect x="234" y="260" width="24" height="24" fill="#5C95C3"/><rect x="260" y="260" width="24" height="24" fill="#67A8D8"/><rect x="286" y="260" width="24" height="24" fill="#5C96C4"/><rect x="0" y="286" width="24" height="24" fill="#68525C"/><rect x="26" y="286" width="24" height="24" fill="#2C4669"/><rect x="52" y="286" width="24" height="24" fill="#416890"/><rect x="78" y="286" width="24" height="24" fill="#467099"/><rect x="104" y="286" width="24" height="24" fill="#3D6289"/><rect x="130" y="286" width="24" height="24" fill="#2F4B6E"/><rect x="156" y="286" width="24" height="24" fill="#253A5C"/><rect x="182" y="286" width="24" height="24" fill="#253A5C"/><rect x="208" y="286" width="24" height="24" fill="#2F4B6E"/><rect x="234" y="286" width="24" height="24" fill="#3C6187"/><rect x="260" y="286" width="24" height="24" fill="#436D95"/><rect x="286" y="286" width="24" height="24" fill="#3D6289"/></svg>
+<p class="lab" style="left:1080px;top:448px;width:320px;">Before training: random</p>
+<p class="lab" style="left:1480px;top:448px;width:320px;">After: organized</p>
+<p class="note" style="left:1080px;top:488px;width:712px;font-size:24px;color:#C9D6E4">Schematic: each square is one weight</p>
+<svg style="position:absolute;left:1408px;top:270px;width:56px;height:28px;" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 30H55V0L100 50L55 100V70H0Z" fill="#FFB59B"/></svg>
+<p class="lab" style="left:128px;top:556px;width:1100px;">Answering a question: six stages</p>
+<div class="map" style="left:128px;top:600px"><h3>1. Receive</h3><p>your question arrives as text</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M386 663L397.8 663.0" stroke="#FFB59B" stroke-width="4"/><path d="M408 663L395.2 668.4L395.2 657.6Z" fill="#FFB59B"/></svg>
+<div class="map" style="left:409px;top:600px"><h3>2. Cut</h3><p>text becomes tokens and IDs</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M667 663L678.8 663.0" stroke="#FFB59B" stroke-width="4"/><path d="M689 663L676.2 668.4L676.2 657.6Z" fill="#FFB59B"/></svg>
+<div class="map" style="left:690px;top:600px"><h3>3. Look up</h3><p>each ID becomes a vector</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M948 663L959.8 663.0" stroke="#FFB59B" stroke-width="4"/><path d="M970 663L957.2 668.4L957.2 657.6Z" fill="#FFB59B"/></svg>
+<div class="map" style="left:971px;top:600px"><h3>4. Calculate</h3><p>vectors run through the layers</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1229 663L1240.8 663.0" stroke="#FFB59B" stroke-width="4"/><path d="M1251 663L1238.2 668.4L1238.2 657.6Z" fill="#FFB59B"/></svg>
+<div class="map" style="left:1252px;top:600px"><h3>5. Pick</h3><p>the next token is chosen</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1510 663L1521.8 663.0" stroke="#FFB59B" stroke-width="4"/><path d="M1532 663L1519.2 668.4L1519.2 657.6Z" fill="#FFB59B"/></svg>
+<div class="map" style="left:1533px;top:600px"><h3>6. Show</h3><p>the ID becomes text again</p></div>
+<p class="lab" style="left:128px;top:752px;width:500px;">One example throughout</p>
+<div style="position:absolute;box-sizing:border-box;left:128px;top:796px;width:538px;height:126px;background:#F4F7F9;color:#16233B;border-radius:12px;padding:24px 28px"><p style="font-size:28px;font-weight:600">The state containing Dallas has its capital in …</p></div>
+<p class="lab" style="left:690px;top:752px;width:380px;">Prepared in advance</p>
+<div class="map" style="left:690px;top:796px"><h3>Training</h3><p>corrects billions of weights</p></div>
+<div class="map" style="left:971px;top:796px"><h3>Weights</h3><p>stored result, used in stages 3–5</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M948 859L959.8 859.0" stroke="#FFB59B" stroke-width="4"/><path d="M970 859L957.2 864.4L957.2 853.6Z" fill="#FFB59B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1100 792L1100.0 742.8" stroke="#FFB59B" stroke-width="5"/><path d="M1100 730L1106.7 746.0L1093.3 746.0Z" fill="#FFB59B"/></svg>
+<p style="position:absolute;left:1262px;top:806px;width:530px;font-size:28px;color:#C9D6E4">Slides 3 to 18 follow the six stages. Slides 19 and 20 explain training.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-2" role="group" aria-label="Slide 2"><div class="frame"><div class="stage"><section data-id="start" class="s">
+<div class="nav"><p class="next">1 Receive</p><p class="next">2 Cut</p><p class="next">3 Look up</p><p class="next">4 Calculate</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>Six stages from your question to the answer</h2>
+<div class="box " style="left:128px;top:252px;width:257px;height:226px;padding:14px 18px"><h3 style="font-size:30px">1. Receive</h3><p style="font-size:26px;margin-bottom:8px">Your question arrives as text</p><p style="font-size:26px;font-weight:600;margin-bottom:8px">“… capital in”</p><p style="font-size:24px">Slide 3</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M386 365L397.8 365.0" stroke="#16233B" stroke-width="4"/><path d="M408 365L395.2 370.4L395.2 359.6Z" fill="#16233B"/></svg>
+<div class="box " style="left:409px;top:252px;width:257px;height:226px;padding:14px 18px"><h3 style="font-size:30px">2. Cut</h3><p style="font-size:26px;margin-bottom:8px">Text becomes tokens and IDs</p><p style="font-size:26px;font-weight:600;margin-bottom:8px">Dallas = 8533</p><p style="font-size:24px">Slide 4</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M667 365L678.8 365.0" stroke="#16233B" stroke-width="4"/><path d="M689 365L676.2 370.4L676.2 359.6Z" fill="#16233B"/></svg>
+<div class="box hot" style="left:690px;top:252px;width:257px;height:226px;padding:14px 18px"><h3 style="font-size:30px">3. Look up</h3><p style="font-size:26px;margin-bottom:8px">Each ID becomes a vector</p><p style="font-size:26px;font-weight:600;margin-bottom:8px">0.2, −0.7, …</p><p style="font-size:24px">Slide 5</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M948 365L959.8 365.0" stroke="#16233B" stroke-width="4"/><path d="M970 365L957.2 370.4L957.2 359.6Z" fill="#16233B"/></svg>
+<div class="box solid" style="left:971px;top:252px;width:257px;height:226px;padding:14px 18px"><h3 style="font-size:30px">4. Calculate</h3><p style="font-size:26px;margin-bottom:8px">Vectors run through all layers</p><p style="font-size:26px;font-weight:600;margin-bottom:8px">96 layers</p><p style="font-size:24px">Slides 6–16</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1229 365L1240.8 365.0" stroke="#16233B" stroke-width="4"/><path d="M1251 365L1238.2 370.4L1238.2 359.6Z" fill="#16233B"/></svg>
+<div class="box hot" style="left:1252px;top:252px;width:257px;height:226px;padding:14px 18px"><h3 style="font-size:30px">5. Pick</h3><p style="font-size:26px;margin-bottom:8px">The next token is chosen</p><p style="font-size:26px;font-weight:600;margin-bottom:8px">ID 9533</p><p style="font-size:24px">Slide 17</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1510 365L1521.8 365.0" stroke="#16233B" stroke-width="4"/><path d="M1532 365L1519.2 370.4L1519.2 359.6Z" fill="#16233B"/></svg>
+<div class="box " style="left:1533px;top:252px;width:257px;height:226px;padding:14px 18px"><h3 style="font-size:30px">6. Show</h3><p style="font-size:26px;margin-bottom:8px">The ID becomes text again</p><p style="font-size:26px;font-weight:600;margin-bottom:8px">“Austin”</p><p style="font-size:24px">Slide 18</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1380 248L1380.0 220.0" stroke="#46566B" stroke-width="3" stroke-dasharray="9 6"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1380 220L818.0 220.0" stroke="#46566B" stroke-width="3" stroke-dasharray="9 6"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M818 220L818.0 238.4" stroke="#46566B" stroke-width="3" stroke-dasharray="9 6"/><path d="M818 248L813.0 236.0L823.0 236.0Z" fill="#46566B"/></svg>
+<p class="note" style="left:1400px;top:202px;width:392px;font-weight:600">Repeat for every new token</p>
+<p class="cell " style="left:128px;top:488px;width:257px;font-size:26px;line-height:42px">Server software</p>
+<p class="cell " style="left:409px;top:488px;width:257px;font-size:26px;line-height:42px">Tokenizer</p>
+<p class="cell solid" style="left:690px;top:488px;width:819px;font-size:26px;line-height:42px">Inference engine, on graphics chips (GPU)</p>
+<p class="cell " style="left:1533px;top:488px;width:257px;font-size:26px;line-height:42px">Tokenizer</p>
+<div class="box " style="left:128px;top:560px;width:312px;height:94px;padding:8px 20px"><h3>Training</h3><p>slides 19–20</p></div>
+<div class="box hot" style="left:484px;top:560px;width:416px;height:94px;padding:8px 20px"><h3>Weights file</h3><p>billions of numbers on disk</p></div>
+<div class="box hot" style="left:944px;top:560px;width:312px;height:94px;padding:8px 20px"><h3>Chip memory</h3><p>weights loaded</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M443 607L470.8 607.0" stroke="#16233B" stroke-width="4"/><path d="M481 607L468.2 612.4L468.2 601.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M903 607L930.8 607.0" stroke="#16233B" stroke-width="4"/><path d="M941 607L928.2 612.4L928.2 601.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1100 556L1100.0 546.8" stroke="#C8451B" stroke-width="5"/><path d="M1100 534L1106.7 550.0L1093.3 550.0Z" fill="#C8451B"/></svg>
+<p class="note" style="left:1290px;top:562px;width:502px;color:#16233B">The weights are only read, never changed. They come from training, done in advance.</p>
+<div class="terms"><div><h3>Tokenizer</h3><p>A small rule-based program that splits text and looks up IDs; it is not a neural network</p></div><div><h3>Inference engine</h3><p>The program that runs the model: it reads the weights and runs the layers in fixed order</p></div><div><h3>Weights</h3><p>What was learned in training; passive data until the engine uses them</p></div><div><h3>GPU</h3><p>The chip that does the actual multiplying and adding, many at a time</p></div></div>
+<p class="inn"><b>Arrives:</b> the map from the overview</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> your question, as plain text</p>
+<p class="src">IDs and layer count: GPT-3 [1]. Vector numbers are invented.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-3" role="group" aria-label="Slide 3"><div class="frame"><div class="stage"><section data-id="posting" class="s">
+<div class="nav"><p class="on">1 Receive</p><p class="next">2 Cut</p><p class="next">3 Look up</p><p class="next">4 Calculate</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>Receive: your question reaches the model</h2>
+<div class="box " style="left:128px;top:220px;width:380px;height:154px;"><h3>You type</h3><p>Your question starts as plain text</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M512 297L541.8 297.0" stroke="#16233B" stroke-width="4"/><path d="M552 297L539.2 302.4L539.2 291.6Z" fill="#16233B"/></svg>
+<div class="box " style="left:556px;top:220px;width:380px;height:154px;"><h3>App sends</h3><p>It travels over the internet to a server</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M940 297L969.8 297.0" stroke="#16233B" stroke-width="4"/><path d="M980 297L967.2 302.4L967.2 291.6Z" fill="#16233B"/></svg>
+<div class="box hot" style="left:984px;top:220px;width:380px;height:154px;"><h3>Server receives</h3><p>It is joined with the rest of the chat</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1368 297L1397.8 297.0" stroke="#16233B" stroke-width="4"/><path d="M1408 297L1395.2 302.4L1395.2 291.6Z" fill="#16233B"/></svg>
+<div class="box solid" style="left:1412px;top:220px;width:380px;height:154px;"><h3>Handed over</h3><p>The full text goes to the tokenizer</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1174 378L1174.0 417.8" stroke="#16233B" stroke-width="4"/><path d="M1174 428L1168.6 415.2L1179.4 415.2Z" fill="#16233B"/></svg>
+<p class="lab" style="left:128px;top:432px;width:700px;">Meanwhile, the model is already waiting</p>
+<p class="lab" style="left:984px;top:432px;width:808px;">What the model really gets</p>
+<div class="box " style="left:128px;top:478px;width:380px;height:160px;"><h3>Disk</h3><p>The weights file: billions of numbers at rest</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M512 558L539.2 558.0" stroke="#C8451B" stroke-width="5"/><path d="M552 558L536.0 564.7L536.0 551.3Z" fill="#C8451B"/></svg>
+<div class="box hot" style="left:556px;top:478px;width:380px;height:160px;"><h3>Chip memory</h3><p>Weights are loaded once and stay ready</p></div>
+<div class="box " style="left:984px;top:478px;width:808px;height:160px;"><h3>One long text</h3><p>Your new message, the earlier messages in this chat, and any instructions or files</p></div>
+<div class="terms"><div><h3>Server</h3><p>A powerful computer in a data center that runs the model</p></div><div><h3>Loading</h3><p>Copying the weights from disk to fast memory; numbers on disk do no work</p></div><div><h3>Context window</h3><p>The most tokens a model can read at once, chat history included</p></div><div><h3>No memory of its own</h3><p>A chat does not change the weights; the app re-sends the history each time</p></div></div>
+<p class="inn"><b>Arrives:</b> your question, as plain text</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> the full text, ready to be cut</p>
+<p class="src">A typical setup for an online chat assistant, simplified. Details differ between providers.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-4" role="group" aria-label="Slide 4"><div class="frame"><div class="stage"><section data-id="tokens" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="on">2 Cut</p><p class="next">3 Look up</p><p class="next">4 Calculate</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>Cut: text is split into known tokens</h2>
+<p class="lab" style="left:128px;top:224px;width:130px;">Text</p>
+<p class="cell " style="left:258px;top:216px;width:1534px;font-weight:600">The state containing Dallas has its capital in</p>
+<p class="lab" style="left:128px;top:312px;width:130px;">Tokens</p>
+<p class="lab" style="left:128px;top:400px;width:130px;">IDs</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M346 270L346.0 292.4" stroke="#16233B" stroke-width="3"/><path d="M346 302L341.0 290.0L351.0 290.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:258px;top:304px;width:176px;">The</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M346 358L346.0 380.4" stroke="#16233B" stroke-width="3"/><path d="M346 390L341.0 378.0L351.0 378.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:258px;top:392px;width:176px;">464</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M540 270L540.0 292.4" stroke="#16233B" stroke-width="3"/><path d="M540 302L535.0 290.0L545.0 290.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:452px;top:304px;width:176px;">state</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M540 358L540.0 380.4" stroke="#16233B" stroke-width="3"/><path d="M540 390L535.0 378.0L545.0 378.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:452px;top:392px;width:176px;">1181</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M734 270L734.0 292.4" stroke="#16233B" stroke-width="3"/><path d="M734 302L729.0 290.0L739.0 290.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:646px;top:304px;width:176px;">containing</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M734 358L734.0 380.4" stroke="#16233B" stroke-width="3"/><path d="M734 390L729.0 378.0L739.0 378.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:646px;top:392px;width:176px;">7268</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M928 270L928.0 292.4" stroke="#16233B" stroke-width="3"/><path d="M928 302L923.0 290.0L933.0 290.0Z" fill="#16233B"/></svg>
+<p class="cell hot" style="left:840px;top:304px;width:176px;">Dallas</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M928 358L928.0 380.4" stroke="#16233B" stroke-width="3"/><path d="M928 390L923.0 378.0L933.0 378.0Z" fill="#16233B"/></svg>
+<p class="cell solid" style="left:840px;top:392px;width:176px;">8533</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1122 270L1122.0 292.4" stroke="#16233B" stroke-width="3"/><path d="M1122 302L1117.0 290.0L1127.0 290.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:1034px;top:304px;width:176px;">has</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1122 358L1122.0 380.4" stroke="#16233B" stroke-width="3"/><path d="M1122 390L1117.0 378.0L1127.0 378.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:1034px;top:392px;width:176px;">468</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1316 270L1316.0 292.4" stroke="#16233B" stroke-width="3"/><path d="M1316 302L1311.0 290.0L1321.0 290.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:1228px;top:304px;width:176px;">its</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1316 358L1316.0 380.4" stroke="#16233B" stroke-width="3"/><path d="M1316 390L1311.0 378.0L1321.0 378.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:1228px;top:392px;width:176px;">663</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1510 270L1510.0 292.4" stroke="#16233B" stroke-width="3"/><path d="M1510 302L1505.0 290.0L1515.0 290.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:1422px;top:304px;width:176px;">capital</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1510 358L1510.0 380.4" stroke="#16233B" stroke-width="3"/><path d="M1510 390L1505.0 378.0L1515.0 378.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:1422px;top:392px;width:176px;">3139</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1704 270L1704.0 292.4" stroke="#16233B" stroke-width="3"/><path d="M1704 302L1699.0 290.0L1709.0 290.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:1616px;top:304px;width:176px;">in</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1704 358L1704.0 380.4" stroke="#16233B" stroke-width="3"/><path d="M1704 390L1699.0 378.0L1709.0 378.0Z" fill="#16233B"/></svg>
+<p class="cell " style="left:1616px;top:392px;width:176px;">287</p>
+<p class="lab" style="left:128px;top:466px;width:800px;">Rarer words are split into several tokens</p>
+<p class="note" style="left:128px;top:512px;width:250px;color:#16233B">tokenization</p>
+<p class="cell hot" style="left:390px;top:510px;width:111px;font-size:26px;line-height:40px">token</p>
+<p class="cell hot" style="left:511px;top:510px;width:141px;font-size:26px;line-height:40px">ization</p>
+<p class="note" style="left:128px;top:560px;width:250px;color:#16233B">backpropagation</p>
+<p class="cell hot" style="left:390px;top:558px;width:96px;font-size:26px;line-height:40px">back</p>
+<p class="cell hot" style="left:496px;top:558px;width:96px;font-size:26px;line-height:40px">prop</p>
+<p class="cell hot" style="left:602px;top:558px;width:66px;font-size:26px;line-height:40px">ag</p>
+<p class="cell hot" style="left:678px;top:558px;width:111px;font-size:26px;line-height:40px">ation</p>
+<p class="note" style="left:128px;top:608px;width:250px;color:#16233B">Warszawa</p>
+<p class="cell hot" style="left:390px;top:606px;width:96px;font-size:26px;line-height:40px">Wars</p>
+<p class="cell hot" style="left:496px;top:606px;width:51px;font-size:26px;line-height:40px">z</p>
+<p class="cell hot" style="left:557px;top:606px;width:81px;font-size:26px;line-height:40px">awa</p>
+<p class="lab" style="left:980px;top:466px;width:812px;">How the pieces were chosen [2]</p>
+<div class="box " style="left:980px;top:512px;width:252px;height:138px;padding:12px 20px"><h3>1. Start</h3><p>from single characters</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1234 581L1247.8 581.0" stroke="#16233B" stroke-width="4"/><path d="M1258 581L1245.2 586.4L1245.2 575.6Z" fill="#16233B"/></svg>
+<div class="box " style="left:1260px;top:512px;width:252px;height:138px;padding:12px 20px"><h3>2. Merge</h3><p>the pair seen most often</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1514 581L1527.8 581.0" stroke="#16233B" stroke-width="4"/><path d="M1538 581L1525.2 586.4L1525.2 575.6Z" fill="#16233B"/></svg>
+<div class="box " style="left:1540px;top:512px;width:252px;height:138px;padding:12px 20px"><h3>3. Repeat</h3><p>until the list is full</p></div>
+<div class="terms"><div><h3>Token</h3><p>A word or word piece; the unit a model reads and writes</p></div><div><h3>Token ID</h3><p>The token’s row number in the vocabulary; it carries no meaning yet</p></div><div><h3>Vocabulary</h3><p>The fixed list of all known tokens; GPT-3’s tokenizer has 50,257</p></div><div><h3>Byte pair encoding</h3><p>The merging method shown above; it lets a fixed list cover any word [2]</p></div></div>
+<p class="inn"><b>Arrives:</b> the full text, ready to be cut</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> 8 token IDs, one per token</p>
+<p class="src">Source: [2] Sennrich et al., 2016. Splits and IDs are real output of the GPT-3 tokenizer (r50k_base).</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-5" role="group" aria-label="Slide 5"><div class="frame"><div class="stage"><section data-id="vectors" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="on">3 Look up</p><p class="next">4 Calculate</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>Look up: each ID becomes a list of numbers</h2>
+<p class="cell hot" style="left:128px;top:330px;width:170px;">Dallas</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M213 384L213.0 423.8" stroke="#16233B" stroke-width="4"/><path d="M213 434L207.6 421.2L218.4 421.2Z" fill="#16233B"/></svg>
+<p class="cell solid" style="left:128px;top:436px;width:170px;">8533</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M302 462L373.8 462.0" stroke="#16233B" stroke-width="4"/><path d="M384 462L371.2 467.4L371.2 456.6Z" fill="#16233B"/></svg>
+<p class="note" style="left:128px;top:292px;width:170px;font-size:24px">Token</p>
+<p class="note" style="left:128px;top:496px;width:230px;font-size:24px">Token ID = row number</p>
+<p class="lab" style="left:390px;top:224px;width:620px;">Embedding table (learned in training)</p>
+<p class="cell " style="left:390px;top:280px;width:240px;line-height:44px;font-size:26px">1181 state</p>
+<svg width="384" height="32" viewBox="0 0 384 32" aria-label="Vector for state, shown as colored cells" style="position:absolute;left:640px;top:286px"><rect x="0" y="0" width="32" height="32" fill="#C2D4E2" stroke="#FFFFFF" stroke-width="2"/><rect x="32" y="0" width="32" height="32" fill="#EAEFF3" stroke="#FFFFFF" stroke-width="2"/><rect x="64" y="0" width="32" height="32" fill="#EACFC6" stroke="#FFFFFF" stroke-width="2"/><rect x="96" y="0" width="32" height="32" fill="#E1977D" stroke="#FFFFFF" stroke-width="2"/><rect x="128" y="0" width="32" height="32" fill="#E0947A" stroke="#FFFFFF" stroke-width="2"/><rect x="160" y="0" width="32" height="32" fill="#6594BC" stroke="#FFFFFF" stroke-width="2"/><rect x="192" y="0" width="32" height="32" fill="#ECF1F4" stroke="#FFFFFF" stroke-width="2"/><rect x="224" y="0" width="32" height="32" fill="#95B5D0" stroke="#FFFFFF" stroke-width="2"/><rect x="256" y="0" width="32" height="32" fill="#EBD4CC" stroke="#FFFFFF" stroke-width="2"/><rect x="288" y="0" width="32" height="32" fill="#6B98BE" stroke="#FFFFFF" stroke-width="2"/><rect x="320" y="0" width="32" height="32" fill="#D9704A" stroke="#FFFFFF" stroke-width="2"/><rect x="352" y="0" width="32" height="32" fill="#84AAC9" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="cell " style="left:390px;top:332px;width:240px;line-height:44px;font-size:26px">3139 capital</p>
+<svg width="384" height="32" viewBox="0 0 384 32" aria-label="Vector for capital, shown as colored cells" style="position:absolute;left:640px;top:338px"><rect x="0" y="0" width="32" height="32" fill="#6C9ABF" stroke="#FFFFFF" stroke-width="2"/><rect x="32" y="0" width="32" height="32" fill="#E8C2B5" stroke="#FFFFFF" stroke-width="2"/><rect x="64" y="0" width="32" height="32" fill="#5489B5" stroke="#FFFFFF" stroke-width="2"/><rect x="96" y="0" width="32" height="32" fill="#A5C1D7" stroke="#FFFFFF" stroke-width="2"/><rect x="128" y="0" width="32" height="32" fill="#407CAD" stroke="#FFFFFF" stroke-width="2"/><rect x="160" y="0" width="32" height="32" fill="#C4D6E4" stroke="#FFFFFF" stroke-width="2"/><rect x="192" y="0" width="32" height="32" fill="#BBCFE0" stroke="#FFFFFF" stroke-width="2"/><rect x="224" y="0" width="32" height="32" fill="#E9CABF" stroke="#FFFFFF" stroke-width="2"/><rect x="256" y="0" width="32" height="32" fill="#DC7C59" stroke="#FFFFFF" stroke-width="2"/><rect x="288" y="0" width="32" height="32" fill="#E5ECF1" stroke="#FFFFFF" stroke-width="2"/><rect x="320" y="0" width="32" height="32" fill="#407CAD" stroke="#FFFFFF" stroke-width="2"/><rect x="352" y="0" width="32" height="32" fill="#D9E4EC" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="cell " style="left:390px;top:384px;width:240px;line-height:44px;font-size:26px">6995 Houston</p>
+<svg width="384" height="32" viewBox="0 0 384 32" aria-label="Vector for Houston, shown as colored cells" style="position:absolute;left:640px;top:390px"><rect x="0" y="0" width="32" height="32" fill="#E5B3A1" stroke="#FFFFFF" stroke-width="2"/><rect x="32" y="0" width="32" height="32" fill="#99B8D1" stroke="#FFFFFF" stroke-width="2"/><rect x="64" y="0" width="32" height="32" fill="#E5B09D" stroke="#FFFFFF" stroke-width="2"/><rect x="96" y="0" width="32" height="32" fill="#E2A18A" stroke="#FFFFFF" stroke-width="2"/><rect x="128" y="0" width="32" height="32" fill="#DF9074" stroke="#FFFFFF" stroke-width="2"/><rect x="160" y="0" width="32" height="32" fill="#6D9AC0" stroke="#FFFFFF" stroke-width="2"/><rect x="192" y="0" width="32" height="32" fill="#CDDCE7" stroke="#FFFFFF" stroke-width="2"/><rect x="224" y="0" width="32" height="32" fill="#6796BD" stroke="#FFFFFF" stroke-width="2"/><rect x="256" y="0" width="32" height="32" fill="#8AAECC" stroke="#FFFFFF" stroke-width="2"/><rect x="288" y="0" width="32" height="32" fill="#E7BAAB" stroke="#FFFFFF" stroke-width="2"/><rect x="320" y="0" width="32" height="32" fill="#3E7AAC" stroke="#FFFFFF" stroke-width="2"/><rect x="352" y="0" width="32" height="32" fill="#F1F4F6" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="cell solid" style="left:390px;top:436px;width:240px;line-height:44px;font-size:26px">8533 Dallas</p>
+<svg width="384" height="32" viewBox="0 0 384 32" aria-label="Vector for Dallas, shown as colored cells" style="position:absolute;left:640px;top:442px"><rect x="0" y="0" width="32" height="32" fill="#EEE2DF" stroke="#FFFFFF" stroke-width="2"/><rect x="32" y="0" width="32" height="32" fill="#93B4CF" stroke="#FFFFFF" stroke-width="2"/><rect x="64" y="0" width="32" height="32" fill="#E0957B" stroke="#FFFFFF" stroke-width="2"/><rect x="96" y="0" width="32" height="32" fill="#E9C8BD" stroke="#FFFFFF" stroke-width="2"/><rect x="128" y="0" width="32" height="32" fill="#EBD2C9" stroke="#FFFFFF" stroke-width="2"/><rect x="160" y="0" width="32" height="32" fill="#87ACCA" stroke="#FFFFFF" stroke-width="2"/><rect x="192" y="0" width="32" height="32" fill="#CFDDE8" stroke="#FFFFFF" stroke-width="2"/><rect x="224" y="0" width="32" height="32" fill="#4982B1" stroke="#FFFFFF" stroke-width="2"/><rect x="256" y="0" width="32" height="32" fill="#AFC7DB" stroke="#FFFFFF" stroke-width="2"/><rect x="288" y="0" width="32" height="32" fill="#E09377" stroke="#FFFFFF" stroke-width="2"/><rect x="320" y="0" width="32" height="32" fill="#467FAF" stroke="#FFFFFF" stroke-width="2"/><rect x="352" y="0" width="32" height="32" fill="#E8C2B5" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="cell " style="left:390px;top:488px;width:240px;line-height:44px;font-size:26px">9533 Austin</p>
+<svg width="384" height="32" viewBox="0 0 384 32" aria-label="Vector for Austin, shown as colored cells" style="position:absolute;left:640px;top:494px"><rect x="0" y="0" width="32" height="32" fill="#E5B19F" stroke="#FFFFFF" stroke-width="2"/><rect x="32" y="0" width="32" height="32" fill="#A5C0D7" stroke="#FFFFFF" stroke-width="2"/><rect x="64" y="0" width="32" height="32" fill="#E5B3A1" stroke="#FFFFFF" stroke-width="2"/><rect x="96" y="0" width="32" height="32" fill="#E29E85" stroke="#FFFFFF" stroke-width="2"/><rect x="128" y="0" width="32" height="32" fill="#EBD0C7" stroke="#FFFFFF" stroke-width="2"/><rect x="160" y="0" width="32" height="32" fill="#7EA6C7" stroke="#FFFFFF" stroke-width="2"/><rect x="192" y="0" width="32" height="32" fill="#EEE4E1" stroke="#FFFFFF" stroke-width="2"/><rect x="224" y="0" width="32" height="32" fill="#6897BD" stroke="#FFFFFF" stroke-width="2"/><rect x="256" y="0" width="32" height="32" fill="#D9E4EC" stroke="#FFFFFF" stroke-width="2"/><rect x="288" y="0" width="32" height="32" fill="#E6B8A8" stroke="#FFFFFF" stroke-width="2"/><rect x="320" y="0" width="32" height="32" fill="#6C99BF" stroke="#FFFFFF" stroke-width="2"/><rect x="352" y="0" width="32" height="32" fill="#ECD5CE" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="cell " style="left:390px;top:540px;width:240px;line-height:44px;font-size:26px">42150 leasing</p>
+<svg width="384" height="32" viewBox="0 0 384 32" aria-label="Vector for leasing, shown as colored cells" style="position:absolute;left:640px;top:546px"><rect x="0" y="0" width="32" height="32" fill="#EACEC4" stroke="#FFFFFF" stroke-width="2"/><rect x="32" y="0" width="32" height="32" fill="#DC805F" stroke="#FFFFFF" stroke-width="2"/><rect x="64" y="0" width="32" height="32" fill="#C7D7E4" stroke="#FFFFFF" stroke-width="2"/><rect x="96" y="0" width="32" height="32" fill="#6292BB" stroke="#FFFFFF" stroke-width="2"/><rect x="128" y="0" width="32" height="32" fill="#F1F2F3" stroke="#FFFFFF" stroke-width="2"/><rect x="160" y="0" width="32" height="32" fill="#457FAF" stroke="#FFFFFF" stroke-width="2"/><rect x="192" y="0" width="32" height="32" fill="#DFE8EF" stroke="#FFFFFF" stroke-width="2"/><rect x="224" y="0" width="32" height="32" fill="#DB7B58" stroke="#FFFFFF" stroke-width="2"/><rect x="256" y="0" width="32" height="32" fill="#BED2E1" stroke="#FFFFFF" stroke-width="2"/><rect x="288" y="0" width="32" height="32" fill="#CEDCE7" stroke="#FFFFFF" stroke-width="2"/><rect x="320" y="0" width="32" height="32" fill="#E1987E" stroke="#FFFFFF" stroke-width="2"/><rect x="352" y="0" width="32" height="32" fill="#5287B4" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="note" style="left:390px;top:600px;width:640px;font-size:24px">12 numbers shown per row; GPT-3 uses 12,288 [1]</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1030 462L1081.8 462.0" stroke="#16233B" stroke-width="4"/><path d="M1092 462L1079.2 467.4L1079.2 456.6Z" fill="#16233B"/></svg>
+<p class="lab" style="left:1100px;top:224px;width:692px;">The numbers act as coordinates</p>
+<svg width="692" height="308" viewBox="0 0 692 308" aria-label="Map of meaning: Dallas, Houston and Austin lie close together, leasing lies far away, and the arrows from Texas to Austin and California to Sacramento are parallel" style="position:absolute;left:1100px;top:280px"><rect width="692" height="308" rx="12" fill="#E8EFF5"/><path d="M0 77H692M0 154H692M0 231H692M138 0V308M277 0V308M415 0V308M554 0V308" stroke="#CBD8E3" stroke-width="2"/><g stroke="#C8451B" stroke-width="5" fill="none"><path d="M88 222L202 104M184 106L205 101L203 122"/><path d="M288 256L402 138M384 140L405 135L403 156"/></g><g fill="#2B6799"><circle cx="82" cy="228" r="10"/><circle cx="212" cy="94" r="10"/><circle cx="282" cy="262" r="10"/><circle cx="412" cy="128" r="10"/><circle cx="152" cy="60" r="10"/><circle cx="600" cy="240" r="10"/></g><circle cx="230" cy="40" r="13" fill="#C8451B"/></svg>
+<p class="lab" style="left:1130px;top:524px;width:170px;font-size:26px">Texas</p>
+<p class="lab" style="left:1324px;top:362px;width:170px;font-size:26px">Austin</p>
+<p class="lab" style="left:1398px;top:532px;width:170px;font-size:26px">California</p>
+<p class="lab" style="left:1524px;top:390px;width:170px;font-size:26px">Sacramento</p>
+<p class="lab" style="left:1130px;top:322px;width:170px;font-size:26px">Houston</p>
+<p class="lab" style="left:1346px;top:300px;width:170px;font-size:26px">Dallas</p>
+<p class="lab" style="left:1654px;top:466px;width:170px;font-size:26px">leasing</p>
+<p class="note" style="left:1100px;top:600px;width:692px;font-size:24px">Same arrow, same relation: “has as its capital”</p>
+<div class="terms"><div><h3>Vector</h3><p>An ordered list of numbers, read as a position in space</p></div><div><h3>Embedding</h3><p>The vector stored for one token; similar meanings get similar numbers</p></div><div><h3>Direction</h3><p>A relation can be a direction: king − man + woman lands near queen [3]</p></div><div><h3>Position signal</h3><p>Extra information about word order, so “A sued B” differs from “B sued A” [4]</p></div></div>
+<p class="inn"><b>Arrives:</b> 8 token IDs, one per token</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> 8 vectors, one per token, not yet aware of context</p>
+<p class="src">Sources: [1] Brown et al., 2020. [3] Mikolov et al., 2013. [4] Vaswani et al., 2017. Colors and map are schematic.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-6" role="group" aria-label="Slide 6"><div class="frame"><div class="stage"><section data-id="neuron" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="on">4 Calculate 1/11</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>Calculate: a neuron multiplies, adds, decides</h2>
+<div class="box" style="left:128px;top:262px;width:340px;height:96px;padding:10px 20px"><p style="font-size:26px">Mentions a place</p><p style="font-size:30px;font-weight:600">0.9</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M472 310L546.0 310.0" stroke="#C8451B" stroke-width="9"/></svg>
+<p class="cell hot" style="left:550px;top:284px;width:140px;">× 2.0</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M694 310L837.2 394.8" stroke="#C8451B" stroke-width="4"/><path d="M846 400L832.2 398.1L837.7 388.9Z" fill="#C8451B"/></svg>
+<div class="box" style="left:128px;top:392px;width:340px;height:96px;padding:10px 20px"><p style="font-size:26px">Mentions a state</p><p style="font-size:30px;font-weight:600">0.8</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M472 440L546.0 440.0" stroke="#C8451B" stroke-width="7"/></svg>
+<p class="cell hot" style="left:550px;top:414px;width:140px;">× 1.5</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M694 440L835.8 440.0" stroke="#C8451B" stroke-width="4"/><path d="M846 440L833.2 445.4L833.2 434.6Z" fill="#C8451B"/></svg>
+<div class="box" style="left:128px;top:522px;width:340px;height:96px;padding:10px 20px"><p style="font-size:26px">Mentions food</p><p style="font-size:30px;font-weight:600">0.1</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M472 570L546.0 570.0" stroke="#2B6799" stroke-width="5"/></svg>
+<p class="cell solid" style="left:550px;top:544px;width:140px;">× −3.0</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M694 570L837.2 485.2" stroke="#2B6799" stroke-width="4"/><path d="M846 480L837.7 491.1L832.2 481.9Z" fill="#2B6799"/></svg>
+<p class="lab" style="left:128px;top:220px;width:340px;">Inputs (temporary)</p>
+<p class="lab" style="left:550px;top:220px;width:270px;">Weights (stored)</p>
+<p class="lab" style="left:850px;top:220px;width:300px;">Add up</p>
+<div class="box " style="left:850px;top:340px;width:330px;height:200px;"><h3>1.7</h3><p>1.8 + 1.2 − 0.3, then a fixed −1.0</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1184 440L1225.8 440.0" stroke="#16233B" stroke-width="4"/><path d="M1236 440L1223.2 445.4L1223.2 434.6Z" fill="#16233B"/></svg>
+<p class="lab" style="left:1240px;top:220px;width:260px;">Decide</p>
+<div class="box" style="left:1240px;top:340px;width:250px;height:200px;padding:14px 18px"><svg width="214" height="96" viewBox="0 0 214 96" aria-label="Activation curve: flat at zero for negative sums, then rising in a straight line"><path d="M0 86H214M107 6V92" stroke="#8FA3B5" stroke-width="2"/><path d="M4 86H107L186 10" fill="none" stroke="#C8451B" stroke-width="6"/></svg><p style="font-size:24px">Below 0: silent<br>Above 0: passes</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1494 440L1535.8 440.0" stroke="#16233B" stroke-width="4"/><path d="M1546 440L1533.2 445.4L1533.2 434.6Z" fill="#16233B"/></svg>
+<p class="lab" style="left:1550px;top:220px;width:242px;">Output</p>
+<div class="box solid" style="left:1550px;top:340px;width:242px;height:200px;"><h3>1.7</h3><p>“About a place in a state”</p></div>
+<p class="note" style="left:850px;top:566px;width:942px;">Changing a weight changes what makes this neuron respond. That is all that learning does.</p>
+<div class="terms"><div><h3>Neuron</h3><p>A tiny calculator: several numbers in, one number out</p></div><div><h3>Weight</h3><p>How much one input counts; negative weights argue against</p></div><div><h3>Bias</h3><p>A fixed number that shifts the threshold; here it is −1.0</p></div><div><h3>Activation function</h3><p>The bend that lets a neuron stay silent or pass on its signal [5]</p></div></div>
+<p class="inn"><b>Arrives:</b> 8 vectors, one per token, not yet aware of context</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> one number; many neurons form a layer</p>
+<p class="src">Source: [5] LeCun et al., 2015. Values are a worked example; real neurons rarely have such tidy labels.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-7" role="group" aria-label="Slide 7"><div class="frame"><div class="stage"><section data-id="layers" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="on">4 Calculate 2/11</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>Stacked layers turn simple signals into concepts</h2>
+<svg width="1020" height="380" viewBox="0 0 1020 380" aria-label="Neural network: five columns of neurons, every neuron connected to all neurons in the next column, with one active path highlighted" style="position:absolute;left:128px;top:212px"><path d="M70 66L290 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 66L290 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 66L290 159" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 66L290 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 66L290 283" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 66L290 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 128L290 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 128L290 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 128L290 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 190L290 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 190L290 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 190L290 159" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 190L290 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 190L290 283" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 190L290 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 252L290 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 252L290 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 252L290 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 314L290 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 314L290 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 314L290 159" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 314L290 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 314L290 283" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 314L290 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 35L510 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 35L510 159" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 35L510 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 35L510 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 97L510 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 97L510 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 97L510 159" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 97L510 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 97L510 283" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 97L510 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 159L510 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 159L510 159" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 159L510 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 159L510 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 221L510 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 221L510 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 221L510 159" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 221L510 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 221L510 283" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 221L510 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 283L510 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 283L510 159" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 283L510 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 283L510 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 345L510 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 345L510 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 345L510 159" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 345L510 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 345L510 283" stroke="#B9C8D5" stroke-width="1.5"/><path d="M290 345L510 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 35L730 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 35L730 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 35L730 159" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 35L730 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 35L730 283" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 35L730 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 97L730 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 97L730 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 97L730 283" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 97L730 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 159L730 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 159L730 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 159L730 159" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 159L730 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 159L730 283" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 159L730 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 221L730 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 221L730 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 221L730 159" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 221L730 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 221L730 283" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 221L730 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 283L730 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 283L730 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 283L730 283" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 283L730 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 345L730 35" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 345L730 97" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 345L730 159" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 345L730 221" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 345L730 283" stroke="#B9C8D5" stroke-width="1.5"/><path d="M510 345L730 345" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 35L950 128" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 35L950 190" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 35L950 252" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 97L950 128" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 97L950 190" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 97L950 252" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 159L950 128" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 159L950 252" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 221L950 128" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 221L950 252" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 283L950 128" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 283L950 190" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 283L950 252" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 345L950 128" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 345L950 190" stroke="#B9C8D5" stroke-width="1.5"/><path d="M730 345L950 252" stroke="#B9C8D5" stroke-width="1.5"/><path d="M70 128L290 35" stroke="#C8451B" stroke-width="4"/><path d="M70 128L290 159" stroke="#C8451B" stroke-width="4"/><path d="M70 128L290 283" stroke="#C8451B" stroke-width="4"/><path d="M70 252L290 35" stroke="#C8451B" stroke-width="4"/><path d="M70 252L290 159" stroke="#C8451B" stroke-width="4"/><path d="M70 252L290 283" stroke="#C8451B" stroke-width="4"/><path d="M290 35L510 97" stroke="#C8451B" stroke-width="4"/><path d="M290 35L510 283" stroke="#C8451B" stroke-width="4"/><path d="M290 159L510 97" stroke="#C8451B" stroke-width="4"/><path d="M290 159L510 283" stroke="#C8451B" stroke-width="4"/><path d="M290 283L510 97" stroke="#C8451B" stroke-width="4"/><path d="M290 283L510 283" stroke="#C8451B" stroke-width="4"/><path d="M510 97L730 159" stroke="#C8451B" stroke-width="4"/><path d="M510 97L730 221" stroke="#C8451B" stroke-width="4"/><path d="M510 283L730 159" stroke="#C8451B" stroke-width="4"/><path d="M510 283L730 221" stroke="#C8451B" stroke-width="4"/><path d="M730 159L950 190" stroke="#C8451B" stroke-width="4"/><path d="M730 221L950 190" stroke="#C8451B" stroke-width="4"/><circle cx="70" cy="66" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="70" cy="128" r="20" fill="#C8451B" stroke="#16233B" stroke-width="2.5"/><circle cx="70" cy="190" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="70" cy="252" r="20" fill="#C8451B" stroke="#16233B" stroke-width="2.5"/><circle cx="70" cy="314" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="290" cy="35" r="20" fill="#C8451B" stroke="#16233B" stroke-width="2.5"/><circle cx="290" cy="97" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="290" cy="159" r="20" fill="#C8451B" stroke="#16233B" stroke-width="2.5"/><circle cx="290" cy="221" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="290" cy="283" r="20" fill="#C8451B" stroke="#16233B" stroke-width="2.5"/><circle cx="290" cy="345" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="510" cy="35" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="510" cy="97" r="20" fill="#C8451B" stroke="#16233B" stroke-width="2.5"/><circle cx="510" cy="159" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="510" cy="221" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="510" cy="283" r="20" fill="#C8451B" stroke="#16233B" stroke-width="2.5"/><circle cx="510" cy="345" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="730" cy="35" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="730" cy="97" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="730" cy="159" r="20" fill="#C8451B" stroke="#16233B" stroke-width="2.5"/><circle cx="730" cy="221" r="20" fill="#C8451B" stroke="#16233B" stroke-width="2.5"/><circle cx="730" cy="283" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="730" cy="345" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="950" cy="128" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/><circle cx="950" cy="190" r="20" fill="#C8451B" stroke="#16233B" stroke-width="2.5"/><circle cx="950" cy="252" r="20" fill="#DCE8F1" stroke="#16233B" stroke-width="2.5"/></svg>
+<p class="lab" style="left:108px;top:592px;width:180px;text-align:center;font-size:26px">Input</p>
+<p class="lab" style="left:328px;top:592px;width:180px;text-align:center;font-size:26px">Layer 1</p>
+<p class="lab" style="left:548px;top:592px;width:180px;text-align:center;font-size:26px">Layer 2</p>
+<p class="lab" style="left:768px;top:592px;width:180px;text-align:center;font-size:26px">Layer 3</p>
+<p class="lab" style="left:988px;top:592px;width:180px;text-align:center;font-size:26px">Output</p>
+<p class="note" style="left:128px;top:626px;width:1020px;font-size:24px">Each circle is one neuron; each line is one weight. Orange: active for this input.</p>
+<p class="lab" style="left:1200px;top:216px;width:592px;">What stacking adds (simplified)</p>
+<div class="box " style="left:1200px;top:262px;width:592px;height:104px;padding:10px 24px"><h3>Early: simple signals</h3><p>“Dallas” is a place name</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1496 368L1496.0 379.8" stroke="#16233B" stroke-width="4"/><path d="M1496 390L1490.6 377.2L1501.4 377.2Z" fill="#16233B"/></svg>
+<div class="box hot" style="left:1200px;top:392px;width:592px;height:104px;padding:10px 24px"><h3>Middle: combinations</h3><p>Dallas is a city in Texas</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1496 498L1496.0 509.8" stroke="#16233B" stroke-width="4"/><path d="M1496 520L1490.6 507.2L1501.4 507.2Z" fill="#16233B"/></svg>
+<div class="box solid" style="left:1200px;top:522px;width:592px;height:104px;padding:10px 24px"><h3>Late: concepts</h3><p>The capital of Texas is needed</p></div>
+<div class="terms"><div><h3>Layer</h3><p>A row of neurons working side by side on the same input</p></div><div><h3>Depth (stacking)</h3><p>Each layer builds on the findings of the one before, so ideas get more abstract [5]</p></div><div><h3>Hidden layer</h3><p>Any layer between input and output; its patterns are learned, not programmed</p></div><div><h3>Parameters</h3><p>All weights and biases together; GPT-3 has 175 billion [1]</p></div></div>
+<p class="inn"><b>Arrives:</b> one number; many neurons form a layer</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> each layer, stored as a table of weights</p>
+<p class="src">Sources: [1] Brown et al., 2020. [5] LeCun et al., 2015.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-8" role="group" aria-label="Slide 8"><div class="frame"><div class="stage"><section data-id="table" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="on">4 Calculate 3/11</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>A layer is a table that multiplies its inputs</h2>
+<p class="lab" style="left:128px;top:262px;width:340px;">Inputs (temporary)</p>
+<p class="lab" style="left:128px;top:414px;width:340px;">Weights (stored)</p>
+<p class="note" style="left:640px;top:212px;width:114px;text-align:center">place</p>
+<p class="note" style="left:770px;top:212px;width:114px;text-align:center">state</p>
+<p class="note" style="left:900px;top:212px;width:114px;text-align:center">food</p>
+<p class="note" style="left:1030px;top:212px;width:114px;text-align:center">bias</p>
+<p class="cell hot" style="left:640px;top:250px;width:114px;">0.9</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M697 304L697.0 326.4" stroke="#16233B" stroke-width="3"/><path d="M697 336L692.0 324.0L702.0 324.0Z" fill="#16233B"/></svg>
+<p class="cell hot" style="left:770px;top:250px;width:114px;">0.8</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M827 304L827.0 326.4" stroke="#16233B" stroke-width="3"/><path d="M827 336L822.0 324.0L832.0 324.0Z" fill="#16233B"/></svg>
+<p class="cell hot" style="left:900px;top:250px;width:114px;">0.1</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M957 304L957.0 326.4" stroke="#16233B" stroke-width="3"/><path d="M957 336L952.0 324.0L962.0 324.0Z" fill="#16233B"/></svg>
+<p class="lab" style="left:1190px;top:262px;width:360px;">Multiply and add</p>
+<p class="lab" style="left:1610px;top:262px;width:182px;">Output</p>
+<p class="note" style="left:470px;top:348px;width:160px;color:#16233B">Neuron 1</p>
+<p class="cell " style="left:640px;top:340px;width:114px;">2.0</p>
+<p class="cell " style="left:770px;top:340px;width:114px;">1.5</p>
+<p class="cell " style="left:900px;top:340px;width:114px;">−3.0</p>
+<p class="cell " style="left:1030px;top:340px;width:114px;">−1.0</p>
+<p class="note" style="left:1190px;top:348px;width:370px;color:#16233B">1.8 + 1.2 − 0.3 − 1.0</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1550 366L1590.4 366.0" stroke="#16233B" stroke-width="3"/><path d="M1600 366L1588.0 371.0L1588.0 361.0Z" fill="#16233B"/></svg>
+<p class="cell solid" style="left:1610px;top:340px;width:182px;">1.7</p>
+<p class="note" style="left:470px;top:410px;width:160px;color:#16233B">Neuron 2</p>
+<p class="cell " style="left:640px;top:402px;width:114px;">−1.0</p>
+<p class="cell " style="left:770px;top:402px;width:114px;">−0.5</p>
+<p class="cell " style="left:900px;top:402px;width:114px;">4.0</p>
+<p class="cell " style="left:1030px;top:402px;width:114px;">0.0</p>
+<p class="note" style="left:1190px;top:410px;width:370px;color:#16233B">−0.9 − 0.4 + 0.4 + 0.0</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1550 428L1590.4 428.0" stroke="#16233B" stroke-width="3"/><path d="M1600 428L1588.0 433.0L1588.0 423.0Z" fill="#16233B"/></svg>
+<p class="cell solid" style="left:1610px;top:402px;width:182px;">0</p>
+<p class="note" style="left:470px;top:472px;width:160px;color:#16233B">Neuron 3</p>
+<p class="cell " style="left:640px;top:464px;width:114px;">1.0</p>
+<p class="cell " style="left:770px;top:464px;width:114px;">0.5</p>
+<p class="cell " style="left:900px;top:464px;width:114px;">0.5</p>
+<p class="cell " style="left:1030px;top:464px;width:114px;">−0.5</p>
+<p class="note" style="left:1190px;top:472px;width:370px;color:#16233B">0.9 + 0.4 + 0.05 − 0.5</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1550 490L1590.4 490.0" stroke="#16233B" stroke-width="3"/><path d="M1600 490L1588.0 495.0L1588.0 485.0Z" fill="#16233B"/></svg>
+<p class="cell solid" style="left:1610px;top:464px;width:182px;">0.85</p>
+<div class="box " style="left:128px;top:538px;width:534px;height:112px;padding:12px 24px"><h3>The table never changes</h3><p>Same weights for every question</p></div>
+<div class="box " style="left:693px;top:538px;width:534px;height:112px;padding:12px 24px"><h3>All rows run at once</h3><p>Trillions of operations a second</p></div>
+<div class="box " style="left:1258px;top:538px;width:534px;height:112px;padding:12px 24px"><h3>Outputs move on</h3><p>They feed the next table</p></div>
+<div class="terms"><div><h3>Matrix</h3><p>A table of numbers; one row here is one neuron</p></div><div><h3>Matrix multiplication</h3><p>Every input times every weight in its column, added up per row</p></div><div><h3>Weights file</h3><p>All tables together; GPT-3’s 175 billion weights take about 350 GB at 2 bytes each [1]</p></div><div><h3>Work per token</h3><p>Each weight is used about once: roughly 175 billion multiplications in GPT-3</p></div></div>
+<p class="inn"><b>Arrives:</b> each layer, stored as a table of weights</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> a layer, ready to meet an input</p>
+<p class="src">Source: [1] Brown et al., 2020; size and work are calculated from its weight count. Neuron 1 is the one from slide 6; neuron 2’s −0.9 becomes 0.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-9" role="group" aria-label="Slide 9"><div class="frame"><div class="stage"><section data-id="respond" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="on">4 Calculate 4/11</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>Which neurons respond? The input decides</h2>
+<p class="lab" style="left:128px;top:212px;width:812px;font-size:32px">Input: “Dallas”</p>
+<p class="cell hot" style="left:128px;top:260px;width:204px;">place 0.9</p>
+<p class="cell hot" style="left:348px;top:260px;width:204px;">state 0.8</p>
+<p class="cell hot" style="left:568px;top:260px;width:204px;">food 0.1</p>
+<p class="note" style="left:128px;top:324px;width:330px;font-size:24px">Neuron</p>
+<p class="note" style="left:448px;top:324px;width:130px;font-size:24px;text-align:right">Total</p>
+<p class="note" style="left:608px;top:324px;width:300px;font-size:24px">Output signal</p>
+<p class="note" style="left:128px;top:362px;width:330px;color:#16233B;font-size:28px">1 Places in states</p>
+<p class="note" style="left:448px;top:362px;width:130px;color:#16233B;font-size:28px;text-align:right">1.7</p>
+<div style="position:absolute;left:608px;top:364px;width:105px;height:34px;background:#C8451B"></div>
+<p class="note" style="left:727px;top:362px;width:90px;color:#16233B;font-size:28px;font-weight:600">1.7</p>
+<p class="note" style="left:128px;top:416px;width:330px;color:#16233B;font-size:28px">2 Food</p>
+<p class="note" style="left:448px;top:416px;width:130px;color:#16233B;font-size:28px;text-align:right">−0.9</p>
+<p class="note" style="left:608px;top:416px;width:200px;font-size:28px">0, silent</p>
+<p class="note" style="left:128px;top:470px;width:330px;color:#16233B;font-size:28px">3 A little of both</p>
+<p class="note" style="left:448px;top:470px;width:130px;color:#16233B;font-size:28px;text-align:right">0.85</p>
+<div style="position:absolute;left:608px;top:472px;width:53px;height:34px;background:#C8451B"></div>
+<p class="note" style="left:675px;top:470px;width:90px;color:#16233B;font-size:28px;font-weight:600">0.85</p>
+<p class="lab" style="left:980px;top:212px;width:812px;font-size:32px">Input: “pizza”</p>
+<p class="cell hot" style="left:980px;top:260px;width:204px;">place 0.1</p>
+<p class="cell hot" style="left:1200px;top:260px;width:204px;">state 0.0</p>
+<p class="cell hot" style="left:1420px;top:260px;width:204px;">food 0.9</p>
+<p class="note" style="left:980px;top:324px;width:330px;font-size:24px">Neuron</p>
+<p class="note" style="left:1300px;top:324px;width:130px;font-size:24px;text-align:right">Total</p>
+<p class="note" style="left:1460px;top:324px;width:300px;font-size:24px">Output signal</p>
+<p class="note" style="left:980px;top:362px;width:330px;color:#16233B;font-size:28px">1 Places in states</p>
+<p class="note" style="left:1300px;top:362px;width:130px;color:#16233B;font-size:28px;text-align:right">−3.5</p>
+<p class="note" style="left:1460px;top:362px;width:200px;font-size:28px">0, silent</p>
+<p class="note" style="left:980px;top:416px;width:330px;color:#16233B;font-size:28px">2 Food</p>
+<p class="note" style="left:1300px;top:416px;width:130px;color:#16233B;font-size:28px;text-align:right">3.5</p>
+<div style="position:absolute;left:1460px;top:418px;width:217px;height:34px;background:#C8451B"></div>
+<p class="note" style="left:1691px;top:416px;width:90px;color:#16233B;font-size:28px;font-weight:600">3.5</p>
+<p class="note" style="left:980px;top:470px;width:330px;color:#16233B;font-size:28px">3 A little of both</p>
+<p class="note" style="left:1300px;top:470px;width:130px;color:#16233B;font-size:28px;text-align:right">0.05</p>
+<div style="position:absolute;left:1460px;top:472px;width:4px;height:34px;background:#C8451B"></div>
+<p class="note" style="left:1478px;top:470px;width:90px;color:#16233B;font-size:28px;font-weight:600">0.05</p>
+<div class="box " style="left:128px;top:540px;width:534px;height:112px;padding:12px 24px"><h3>1. Multiply and add</h3><p>inputs times weights, plus bias</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M664 596L680.8 596.0" stroke="#16233B" stroke-width="4"/><path d="M691 596L678.2 601.4L678.2 590.6Z" fill="#16233B"/></svg>
+<div class="box " style="left:693px;top:540px;width:534px;height:112px;padding:12px 24px"><h3>2. Compare with zero</h3><p>below: silent; above: pass it on</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1229 596L1245.8 596.0" stroke="#16233B" stroke-width="4"/><path d="M1256 596L1243.2 601.4L1243.2 590.6Z" fill="#16233B"/></svg>
+<div class="box solid" style="left:1258px;top:540px;width:534px;height:112px;padding:12px 24px"><h3>Result</h3><p>the best match is the loudest</p></div>
+<div class="terms"><div><h3>Nobody chooses</h3><p>Every neuron calculates for every token; only the results differ</p></div><div><h3>Match</h3><p>How well the input fits the pattern held in a neuron’s weights</p></div><div><h3>Where patterns come from</h3><p>Training strengthens reactions that help prediction; nobody assigns topics</p></div><div><h3>Real neurons</h3><p>Often use a smoother cutoff, and react to several unrelated things</p></div></div>
+<p class="inn"><b>Arrives:</b> a layer, ready to meet an input</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> a few active neurons, each with its own signal</p>
+<p class="src">Same three neurons and weights as on slide 8. Inputs and neuron topics are a simplified example.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-10" role="group" aria-label="Slide 10"><div class="frame"><div class="stage"><section data-id="votes" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="on">4 Calculate 5/11</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>Active neurons push together, layer after layer</h2>
+<p class="lab" style="left:128px;top:212px;width:1664px;">The answer takes shape gradually: score of each candidate after …</p>
+<div class="box" style="left:128px;top:254px;width:392px;height:186px;padding:12px 20px"><h3 style="font-size:30px">Layer 1</h3><div style="display:flex;align-items:center;gap:10px;height:40px"><p style="width:112px;font-size:26px;font-weight:600">Austin</p><div style="width:10px;height:26px;background:#C8451B"></div><p style="font-size:26px;font-weight:600">0.6</p></div><div style="display:flex;align-items:center;gap:10px;height:40px"><p style="width:112px;font-size:26px">Houston</p><div style="width:14px;height:26px;background:#8FA3B5"></div><p style="font-size:26px">0.8</p></div><div style="display:flex;align-items:center;gap:10px;height:40px"><p style="width:112px;font-size:26px">Dallas</p><div style="width:15px;height:26px;background:#8FA3B5"></div><p style="font-size:26px">0.9</p></div></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M522 347L539.8 347.0" stroke="#16233B" stroke-width="4"/><path d="M550 347L537.2 352.4L537.2 341.6Z" fill="#16233B"/></svg>
+<div class="box" style="left:552px;top:254px;width:392px;height:186px;padding:12px 20px"><h3 style="font-size:30px">Layer 32</h3><div style="display:flex;align-items:center;gap:10px;height:40px"><p style="width:112px;font-size:26px;font-weight:600">Austin</p><div style="width:36px;height:26px;background:#C8451B"></div><p style="font-size:26px;font-weight:600">2.1</p></div><div style="display:flex;align-items:center;gap:10px;height:40px"><p style="width:112px;font-size:26px">Houston</p><div style="width:44px;height:26px;background:#8FA3B5"></div><p style="font-size:26px">2.6</p></div><div style="display:flex;align-items:center;gap:10px;height:40px"><p style="width:112px;font-size:26px">Dallas</p><div style="width:51px;height:26px;background:#8FA3B5"></div><p style="font-size:26px">3.0</p></div></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M946 347L963.8 347.0" stroke="#16233B" stroke-width="4"/><path d="M974 347L961.2 352.4L961.2 341.6Z" fill="#16233B"/></svg>
+<div class="box" style="left:976px;top:254px;width:392px;height:186px;padding:12px 20px"><h3 style="font-size:30px">Layer 64</h3><div style="display:flex;align-items:center;gap:10px;height:40px"><p style="width:112px;font-size:26px;font-weight:600">Austin</p><div style="width:88px;height:26px;background:#C8451B"></div><p style="font-size:26px;font-weight:600">5.2</p></div><div style="display:flex;align-items:center;gap:10px;height:40px"><p style="width:112px;font-size:26px">Houston</p><div style="width:70px;height:26px;background:#8FA3B5"></div><p style="font-size:26px">4.1</p></div><div style="display:flex;align-items:center;gap:10px;height:40px"><p style="width:112px;font-size:26px">Dallas</p><div style="width:66px;height:26px;background:#8FA3B5"></div><p style="font-size:26px">3.9</p></div></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1370 347L1387.8 347.0" stroke="#16233B" stroke-width="4"/><path d="M1398 347L1385.2 352.4L1385.2 341.6Z" fill="#16233B"/></svg>
+<div class="box" style="left:1400px;top:254px;width:392px;height:186px;padding:12px 20px"><h3 style="font-size:30px">Layer 96</h3><div style="display:flex;align-items:center;gap:10px;height:40px"><p style="width:112px;font-size:26px;font-weight:600">Austin</p><div style="width:153px;height:26px;background:#C8451B"></div><p style="font-size:26px;font-weight:600">9.0</p></div><div style="display:flex;align-items:center;gap:10px;height:40px"><p style="width:112px;font-size:26px">Houston</p><div style="width:87px;height:26px;background:#8FA3B5"></div><p style="font-size:26px">5.1</p></div><div style="display:flex;align-items:center;gap:10px;height:40px"><p style="width:112px;font-size:26px">Dallas</p><div style="width:75px;height:26px;background:#8FA3B5"></div><p style="font-size:26px">4.4</p></div></div>
+<p class="lab" style="left:128px;top:456px;width:1664px;">What happens inside each layer’s neuron step</p>
+<div class="box " style="left:128px;top:500px;width:380px;height:152px;"><h3>Vector arrives</h3><p>from the layer before</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M512 576L541.8 576.0" stroke="#16233B" stroke-width="4"/><path d="M552 576L539.2 581.4L539.2 570.6Z" fill="#16233B"/></svg>
+<div class="box hot" style="left:556px;top:500px;width:380px;height:152px;"><h3>All neurons at once</h3><p>each one calculates its signal</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M940 576L969.8 576.0" stroke="#16233B" stroke-width="4"/><path d="M980 576L967.2 581.4L967.2 570.6Z" fill="#16233B"/></svg>
+<div class="box hot" style="left:984px;top:500px;width:380px;height:152px;"><h3>Pushes are added</h3><p>active neurons nudge the vector, like votes</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1368 576L1397.8 576.0" stroke="#16233B" stroke-width="4"/><path d="M1408 576L1395.2 581.4L1395.2 570.6Z" fill="#16233B"/></svg>
+<div class="box solid" style="left:1412px;top:500px;width:380px;height:152px;"><h3>Vector moves on</h3><p>to the next layer, in fixed order</p></div>
+<div class="terms"><div><h3>Push</h3><p>An active neuron’s signal times its output weights, added to the vector</p></div><div><h3>No starting neuron</h3><p>The first word of the answer needs all layers; so does each later word</p></div><div><h3>Fixed order</h3><p>The program runs layer 1, then 2, and so on; the model does not decide this</p></div><div><h3>Mixture of experts</h3><p>Some newer models send each token to only a few groups of neurons, to save work</p></div></div>
+<p class="inn"><b>Arrives:</b> a few active neurons, each with its own signal</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> the neuron part; next comes the attention part</p>
+<p class="src">Scores after layers 1, 32 and 64 are invented to show the idea; layer 96 uses the example from slide 17.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-11" role="group" aria-label="Slide 11"><div class="frame"><div class="stage"><section data-id="context" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="on">4 Calculate 6/11</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>Attention: each word gathers meaning from others</h2>
+<p class="lab" style="left:128px;top:216px;width:900px;">“capital” reads the words before it</p>
+<svg width="940" height="166" viewBox="0 0 940 166" aria-label="Arcs from the word capital back to each earlier word; the thickest go to state and Dallas" style="position:absolute;left:128px;top:252px"><g fill="none"><path d="M789 162Q414 -138 40 162" stroke="#A9BACA" stroke-width="3"/><path d="M789 162Q547 -32 305 162" stroke="#A9BACA" stroke-width="3"/><path d="M789 162Q684 77 578 162" stroke="#A9BACA" stroke-width="3"/><path d="M789 162Q731 116 673 162" stroke="#A9BACA" stroke-width="3"/><path d="M789 162Q470 -93 152 162" stroke="#C8451B" stroke-width="10"/><path d="M789 162Q626 31 462 162" stroke="#C8451B" stroke-width="8"/></g></svg>
+<p class="cell " style="left:128px;top:420px;width:80px;">The</p>
+<svg width="22" height="110" viewBox="0 0 22 110" aria-label="Vector of The" style="position:absolute;left:157px;top:480px"><rect x="0" y="0" width="22" height="22" fill="#5388B4" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="22" width="22" height="22" fill="#ECD9D2" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="44" width="22" height="22" fill="#EFE8E7" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="66" width="22" height="22" fill="#D86A42" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="88" width="22" height="22" fill="#E9C7BB" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="note" style="left:118px;top:598px;width:100px;text-align:center;">1%</p>
+<p class="cell hot" style="left:228px;top:420px;width:104px;">state</p>
+<svg width="22" height="110" viewBox="0 0 22 110" aria-label="Vector of state" style="position:absolute;left:269px;top:480px"><rect x="0" y="0" width="22" height="22" fill="#C2D4E2" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="22" width="22" height="22" fill="#EAEFF3" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="44" width="22" height="22" fill="#EACFC6" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="66" width="22" height="22" fill="#E1977D" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="88" width="22" height="22" fill="#E0947A" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="note" style="left:218px;top:598px;width:124px;text-align:center;color:#C8451B;font-weight:600">45%</p>
+<p class="cell " style="left:352px;top:420px;width:162px;">containing</p>
+<svg width="22" height="110" viewBox="0 0 22 110" aria-label="Vector of containing" style="position:absolute;left:422px;top:480px"><rect x="0" y="0" width="22" height="22" fill="#E19B82" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="22" width="22" height="22" fill="#C5D6E4" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="44" width="22" height="22" fill="#DD8464" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="66" width="22" height="22" fill="#4D84B2" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="88" width="22" height="22" fill="#ECD6CF" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="note" style="left:342px;top:598px;width:182px;text-align:center;">6%</p>
+<p class="cell hot" style="left:534px;top:420px;width:112px;">Dallas</p>
+<svg width="22" height="110" viewBox="0 0 22 110" aria-label="Vector of Dallas" style="position:absolute;left:579px;top:480px"><rect x="0" y="0" width="22" height="22" fill="#EEE2DF" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="22" width="22" height="22" fill="#93B4CF" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="44" width="22" height="22" fill="#E0957B" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="66" width="22" height="22" fill="#E9C8BD" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="88" width="22" height="22" fill="#EBD2C9" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="note" style="left:524px;top:598px;width:132px;text-align:center;color:#C8451B;font-weight:600">35%</p>
+<p class="cell " style="left:666px;top:420px;width:80px;">has</p>
+<svg width="22" height="110" viewBox="0 0 22 110" aria-label="Vector of has" style="position:absolute;left:695px;top:480px"><rect x="0" y="0" width="22" height="22" fill="#C5D6E4" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="22" width="22" height="22" fill="#E3A590" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="44" width="22" height="22" fill="#DFE8EF" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="66" width="22" height="22" fill="#8DB0CD" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="88" width="22" height="22" fill="#ABC4D9" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="note" style="left:656px;top:598px;width:100px;text-align:center;">3%</p>
+<p class="cell " style="left:766px;top:420px;width:70px;">its</p>
+<svg width="22" height="110" viewBox="0 0 22 110" aria-label="Vector of its" style="position:absolute;left:790px;top:480px"><rect x="0" y="0" width="22" height="22" fill="#F0F1F2" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="22" width="22" height="22" fill="#568AB6" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="44" width="22" height="22" fill="#DE8B6E" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="66" width="22" height="22" fill="#759FC3" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="88" width="22" height="22" fill="#EBF0F3" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="note" style="left:756px;top:598px;width:90px;text-align:center;">4%</p>
+<p class="cell solid" style="left:856px;top:420px;width:122px;">capital</p>
+<svg width="22" height="110" viewBox="0 0 22 110" aria-label="Vector of capital" style="position:absolute;left:906px;top:480px"><rect x="0" y="0" width="22" height="22" fill="#6C9ABF" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="22" width="22" height="22" fill="#E8C2B5" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="44" width="22" height="22" fill="#5489B5" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="66" width="22" height="22" fill="#A5C1D7" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="88" width="22" height="22" fill="#407CAD" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="note" style="left:846px;top:598px;width:142px;text-align:center;">6%</p>
+<p class="cell " style="left:998px;top:420px;width:60px;">in</p>
+<svg width="22" height="110" viewBox="0 0 22 110" aria-label="Vector of in" style="position:absolute;left:1017px;top:480px"><rect x="0" y="0" width="22" height="22" fill="#C4D5E3" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="22" width="22" height="22" fill="#4F86B3" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="44" width="22" height="22" fill="#93B4CF" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="66" width="22" height="22" fill="#D4E0EA" stroke="#FFFFFF" stroke-width="2"/><rect x="0" y="88" width="22" height="22" fill="#E9C5B9" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="note" style="left:128px;top:630px;width:960px;font-size:24px">Share of attention “capital” gives each word, itself included (illustrative)</p>
+<div class="box " style="left:1130px;top:216px;width:662px;height:126px;padding:10px 24px"><h3>1. Ask (query)</h3><p>“capital” signals what it needs: capital of what?</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1461 343L1461.0 352.8" stroke="#16233B" stroke-width="4"/><path d="M1461 363L1455.6 350.2L1466.4 350.2Z" fill="#16233B"/></svg>
+<div class="box hot" style="left:1130px;top:364px;width:662px;height:126px;padding:10px 24px"><h3>2. Match (keys)</h3><p>Each earlier word is scored for fit: “state” and “Dallas” win</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1461 491L1461.0 500.8" stroke="#16233B" stroke-width="4"/><path d="M1461 511L1455.6 498.2L1466.4 498.2Z" fill="#16233B"/></svg>
+<div class="box solid" style="left:1130px;top:512px;width:662px;height:126px;padding:10px 24px"><h3>3. Blend (values)</h3><p>Their information is added to the vector of “capital”</p></div>
+<div class="terms"><div><h3>Attention</h3><p>Decides which other words matter to this one, and by how much [4]</p></div><div><h3>Query, key, value</h3><p>Three vectors made from each word by learned weights: ask, offer, content</p></div><div><h3>Attention head</h3><p>One such search; GPT-3 runs 96 side by side in every layer [1]</p></div><div><h3>Looking back only</h3><p>Chat models read left to right; a word cannot see what comes later</p></div></div>
+<p class="inn"><b>Arrives:</b> the neuron part; next comes the attention part</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> 8 vectors, now aware of their context</p>
+<p class="src">Sources: [1] Brown et al., 2020. [4] Vaswani et al., 2017.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-12" role="group" aria-label="Slide 12"><div class="frame"><div class="stage"><section data-id="block" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="on">4 Calculate 7/11</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>Inside one layer: words share, then neurons add</h2>
+<p class="lab" style="left:128px;top:212px;width:250px;text-align:center">Arrives</p>
+<p class="lab" style="left:782px;top:212px;width:330px;text-align:center">After step 1</p>
+<p class="lab" style="left:1476px;top:212px;width:316px;text-align:center">Leaves</p>
+<p class="lab" style="left:430px;top:212px;width:300px;text-align:center;color:#C8451B">Step 1</p>
+<p class="lab" style="left:1164px;top:212px;width:260px;text-align:center;color:#2B6799">Step 2</p>
+<div class="box hot" style="left:430px;top:258px;width:300px;height:356px;padding:24px"><h3>Attention</h3><p>The words exchange information.<br><br>Each word takes in what it needs from earlier words.</p></div>
+<div class="box solid" style="left:1164px;top:258px;width:260px;height:356px;padding:24px"><h3>Neurons</h3><p>Each word is processed on its own.<br><br>Matching neurons add what they know.</p></div>
+<p class="cell " style="left:128px;top:322px;width:250px;line-height:46px;font-weight:600">Dallas</p>
+<p class="cell " style="left:782px;top:296px;width:330px;line-height:46px;font-weight:600">Dallas</p>
+<p class="cell swap" style="left:782px;top:348px;width:330px;line-height:46px">+ inside a state</p>
+<p class="cell " style="left:1476px;top:270px;width:316px;line-height:46px;font-weight:600">Dallas</p>
+<p class="cell " style="left:1476px;top:322px;width:316px;line-height:46px">+ inside a state</p>
+<p class="cell swap" style="left:1476px;top:374px;width:316px;line-height:46px">+ Texas</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M382 346L415.8 346.0" stroke="#16233B" stroke-width="4"/><path d="M426 346L413.2 351.4L413.2 340.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M734 346L767.8 346.0" stroke="#16233B" stroke-width="4"/><path d="M778 346L765.2 351.4L765.2 340.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1116 346L1149.8 346.0" stroke="#16233B" stroke-width="4"/><path d="M1160 346L1147.2 351.4L1147.2 340.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1428 346L1461.8 346.0" stroke="#16233B" stroke-width="4"/><path d="M1472 346L1459.2 351.4L1459.2 340.6Z" fill="#16233B"/></svg>
+<p class="cell " style="left:128px;top:502px;width:250px;line-height:46px;font-weight:600">capital</p>
+<p class="cell " style="left:782px;top:476px;width:330px;line-height:46px;font-weight:600">capital</p>
+<p class="cell swap" style="left:782px;top:528px;width:330px;line-height:46px">+ of Dallas’s state</p>
+<p class="cell " style="left:1476px;top:450px;width:316px;line-height:46px;font-weight:600">capital</p>
+<p class="cell " style="left:1476px;top:502px;width:316px;line-height:46px">+ of Dallas’s state</p>
+<p class="cell swap" style="left:1476px;top:554px;width:316px;line-height:46px">+ a city, not money</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M382 526L415.8 526.0" stroke="#16233B" stroke-width="4"/><path d="M426 526L413.2 531.4L413.2 520.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M734 526L767.8 526.0" stroke="#16233B" stroke-width="4"/><path d="M778 526L765.2 531.4L765.2 520.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1116 526L1149.8 526.0" stroke="#16233B" stroke-width="4"/><path d="M1160 526L1147.2 531.4L1147.2 520.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1428 526L1461.8 526.0" stroke="#16233B" stroke-width="4"/><path d="M1472 526L1459.2 531.4L1459.2 520.6Z" fill="#16233B"/></svg>
+<p class="note" style="left:128px;top:626px;width:1664px;color:#C8451B;font-weight:600">Nothing is replaced. Each step adds something (orange), and everything from before stays in the vector.</p>
+<div class="terms"><div><h3>Layer, or block</h3><p>In a language model, one layer is both steps together: attention, then neurons</p></div><div><h3>Feed-forward network</h3><p>The technical name for the neuron step; it works like a memory of patterns [6]</p></div><div><h3>Residual connection</h3><p>The technical name for adding to the vector instead of replacing it [7]</p></div><div><h3>Vector size</h3><p>Stays the same; each step changes the numbers but not how many there are</p></div></div>
+<p class="inn"><b>Arrives:</b> 8 vectors, now aware of their context</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> one complete layer, ready to be repeated</p>
+<p class="src">Sources: [6] Geva et al., 2021. [7] He et al., 2015. Words stand in for numbers here. The other six words go through the same steps.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-13" role="group" aria-label="Slide 13"><div class="frame"><div class="stage"><section data-id="stack" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="on">4 Calculate 8/11</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>96 layers in a row: each adds to the last</h2>
+<p class="cell " style="left:128px;top:300px;width:150px;">8 vectors</p>
+<div style="position:absolute;box-sizing:border-box;left:322px;top:216px;width:230px;height:220px;background:#E8EFF5;border:3px solid #2B6799;border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:12px"><p style="font-size:30px;font-weight:600;text-align:center">Layer 1</p><p style="font-size:26px;line-height:54px;text-align:center;background:#FBE3D9;border-radius:8px">1. Attention</p><p style="font-size:26px;line-height:54px;text-align:center;background:#2B6799;color:#F4F7F9;border-radius:8px">2. Neurons</p></div>
+<div style="position:absolute;box-sizing:border-box;left:596px;top:216px;width:230px;height:220px;background:#E8EFF5;border:3px solid #2B6799;border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:12px"><p style="font-size:30px;font-weight:600;text-align:center">Layer 2</p><p style="font-size:26px;line-height:54px;text-align:center;background:#FBE3D9;border-radius:8px">1. Attention</p><p style="font-size:26px;line-height:54px;text-align:center;background:#2B6799;color:#F4F7F9;border-radius:8px">2. Neurons</p></div>
+<div style="position:absolute;box-sizing:border-box;left:870px;top:216px;width:230px;height:220px;background:#E8EFF5;border:3px solid #2B6799;border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:12px"><p style="font-size:30px;font-weight:600;text-align:center">Layer 3</p><p style="font-size:26px;line-height:54px;text-align:center;background:#FBE3D9;border-radius:8px">1. Attention</p><p style="font-size:26px;line-height:54px;text-align:center;background:#2B6799;color:#F4F7F9;border-radius:8px">2. Neurons</p></div>
+<div style="position:absolute;box-sizing:border-box;left:1224px;top:216px;width:230px;height:220px;background:#E8EFF5;border:3px solid #2B6799;border-radius:14px;padding:12px 16px;display:flex;flex-direction:column;gap:12px"><p style="font-size:30px;font-weight:600;text-align:center">Layer 96</p><p style="font-size:26px;line-height:54px;text-align:center;background:#FBE3D9;border-radius:8px">1. Attention</p><p style="font-size:26px;line-height:54px;text-align:center;background:#2B6799;color:#F4F7F9;border-radius:8px">2. Neurons</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M282 326L307.8 326.0" stroke="#16233B" stroke-width="4"/><path d="M318 326L305.2 331.4L305.2 320.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M556 326L581.8 326.0" stroke="#16233B" stroke-width="4"/><path d="M592 326L579.2 331.4L579.2 320.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M830 326L855.8 326.0" stroke="#16233B" stroke-width="4"/><path d="M866 326L853.2 331.4L853.2 320.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1104 326L1134.0 326.0" stroke="#16233B" stroke-width="4"/></svg>
+<p class="lab" style="left:1136px;top:300px;width:52px;text-align:center;font-size:36px">…</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1190 326L1209.8 326.0" stroke="#16233B" stroke-width="4"/><path d="M1220 326L1207.2 331.4L1207.2 320.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1458 326L1485.8 326.0" stroke="#16233B" stroke-width="4"/><path d="M1496 326L1483.2 331.4L1483.2 320.6Z" fill="#16233B"/></svg>
+<p class="cell solid" style="left:1500px;top:300px;width:292px;font-size:26px">Last vector, to stage 5</p>
+<p class="note" style="left:322px;top:444px;width:560px;">Early: mostly surface patterns [6]</p>
+<p class="note" style="left:1000px;top:444px;width:792px;text-align:right">Late: more about meaning [6]</p>
+<div class="box " style="left:128px;top:502px;width:534px;height:146px;"><h3>Same in every layer</h3><p>The two steps, their order and the size of the vectors</p></div>
+<div class="box hot" style="left:693px;top:502px;width:534px;height:146px;"><h3>Different in every layer</h3><p>The weights, so each layer adds something of its own</p></div>
+<div class="box " style="left:1258px;top:502px;width:534px;height:146px;"><h3>What moves along</h3><p>Only the vectors: one layer’s output is the next one’s input</p></div>
+<div class="terms"><div><h3>Transformer</h3><p>The name for this whole design: attention and neurons, layer after layer [4]</p></div><div><h3>Number of layers</h3><p>96 in GPT-3 [1]; other models have fewer or more</p></div><div><h3>Fixed order</h3><p>The program always runs them from first to last; none is skipped or chosen</p></div><div><h3>Next token</h3><p>For every new token, the whole row of layers runs again</p></div></div>
+<p class="inn"><b>Arrives:</b> one complete layer, ready to be repeated</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> one layer design, repeated 96 times</p>
+<p class="src">Sources: [1] Brown et al., 2020. [4] Vaswani et al., 2017. [6] Geva et al., 2021.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-14" role="group" aria-label="Slide 14"><div class="frame"><div class="stage"><section data-id="parts" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="on">4 Calculate 9/11</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>Different numbers serve different purposes</h2>
+<p class="lab" style="left:128px;top:212px;width:1100px;">All of GPT-3’s weights, drawn to scale</p>
+<p class="note" style="left:1192px;top:214px;width:600px;text-align:right">Embedding and the rest: under 1%</p>
+<p class="cell solid" style="left:128px;top:254px;width:1105px;line-height:72px;border-radius:0">Neurons: 116 billion (66%)</p>
+<p class="cell " style="left:1233px;top:254px;width:552px;line-height:72px;border-radius:0;background:#F3B79F;font-weight:600">Attention: 58 billion (33%)</p>
+<div style="position:absolute;left:1785px;top:254px;width:7px;height:72px;background:#16233B"></div>
+<p class="lab" style="left:552px;top:350px;width:816px;text-align:center;color:#C8451B;font-size:26px">These two are repeated in all 96 layers</p>
+<div class="box " style="left:128px;top:394px;width:392px;height:246px"><h3>Embedding table</h3><p style="font-weight:600;margin-bottom:8px">0.6 billion</p><p>Turns tokens into vectors (stage 3)</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M522 517L539.8 517.0" stroke="#16233B" stroke-width="4"/><path d="M550 517L537.2 522.4L537.2 511.6Z" fill="#16233B"/></svg>
+<div class="box hot" style="left:552px;top:394px;width:392px;height:246px"><h3>Attention tables</h3><p style="font-weight:600;margin-bottom:8px">58 billion</p><p>Decide which words affect each other (stage 4)</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M946 517L963.8 517.0" stroke="#16233B" stroke-width="4"/><path d="M974 517L961.2 522.4L961.2 511.6Z" fill="#16233B"/></svg>
+<div class="box solid" style="left:976px;top:394px;width:392px;height:246px"><h3>Neuron tables</h3><p style="font-weight:600;margin-bottom:8px">116 billion</p><p>Spot patterns and add learned facts (stage 4)</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1370 517L1387.8 517.0" stroke="#16233B" stroke-width="4"/><path d="M1398 517L1385.2 522.4L1385.2 511.6Z" fill="#16233B"/></svg>
+<div class="box " style="left:1400px;top:394px;width:392px;height:246px"><h3>Embedding again</h3><p style="font-weight:600;margin-bottom:8px">same numbers, reused</p><p>Turns the last vector into word scores (stage 5)</p></div>
+<div class="terms"><div><h3>Architecture</h3><p>The design: which tables exist, how big they are and in what order they work</p></div><div><h3>Fixed roles</h3><p>Engineers choose each table’s job; training fills in its numbers</p></div><div><h3>Neural network</h3><p>The name for all of these parts working together</p></div><div><h3>The small rest</h3><p>Under 0.1%: word order, and keeping numbers in a stable range</p></div></div>
+<p class="inn"><b>Arrives:</b> one layer design, repeated 96 times</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> the neuron tables, most closely tied to facts</p>
+<p class="src">Source: calculated from the GPT-3 dimensions in [1] Brown et al., 2020. Other models divide their weights differently.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-15" role="group" aria-label="Slide 15"><div class="frame"><div class="stage"><section data-id="fact" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="on">4 Calculate 10/11</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>A neuron stores a fact as a reaction</h2>
+<div class="box " style="left:128px;top:218px;width:300px;height:186px;padding:18px 20px"><h3>Vector arrives</h3><p>meaning “Dallas”</p></div>
+<svg width="252" height="21" viewBox="0 0 252 21" aria-label="Vector arrives, shown as colored cells" style="position:absolute;left:148px;top:352px"><rect x="0" y="0" width="21" height="21" fill="#EEE2DF" stroke="#FFFFFF" stroke-width="2"/><rect x="21" y="0" width="21" height="21" fill="#93B4CF" stroke="#FFFFFF" stroke-width="2"/><rect x="42" y="0" width="21" height="21" fill="#E0957B" stroke="#FFFFFF" stroke-width="2"/><rect x="63" y="0" width="21" height="21" fill="#E9C8BD" stroke="#FFFFFF" stroke-width="2"/><rect x="84" y="0" width="21" height="21" fill="#EBD2C9" stroke="#FFFFFF" stroke-width="2"/><rect x="105" y="0" width="21" height="21" fill="#87ACCA" stroke="#FFFFFF" stroke-width="2"/><rect x="126" y="0" width="21" height="21" fill="#CFDDE8" stroke="#FFFFFF" stroke-width="2"/><rect x="147" y="0" width="21" height="21" fill="#4982B1" stroke="#FFFFFF" stroke-width="2"/><rect x="168" y="0" width="21" height="21" fill="#AFC7DB" stroke="#FFFFFF" stroke-width="2"/><rect x="189" y="0" width="21" height="21" fill="#E09377" stroke="#FFFFFF" stroke-width="2"/><rect x="210" y="0" width="21" height="21" fill="#467FAF" stroke="#FFFFFF" stroke-width="2"/><rect x="231" y="0" width="21" height="21" fill="#E8C2B5" stroke="#FFFFFF" stroke-width="2"/></svg>
+<div class="box hot" style="left:469px;top:218px;width:300px;height:186px;padding:18px 20px"><h3>Input weights</h3><p><b>When</b> to respond: “a place, Dallas”</p></div>
+<div class="box " style="left:810px;top:218px;width:300px;height:186px;padding:18px 20px"><h3>Neuron fires</h3><p>The pattern matches, so it is active</p></div>
+<div class="box solid" style="left:1151px;top:218px;width:300px;height:186px;padding:18px 20px"><h3>Output weights</h3><p><b>What</b> to add: a push to “Texas”</p></div>
+<div class="box " style="left:1492px;top:218px;width:300px;height:186px;padding:18px 20px"><h3>Vector leaves</h3><p>“Dallas, in Texas”</p></div>
+<svg width="252" height="21" viewBox="0 0 252 21" aria-label="Vector leaves, shown as colored cells" style="position:absolute;left:1512px;top:352px"><rect x="0" y="0" width="21" height="21" fill="#E7EDF2" stroke="#FFFFFF" stroke-width="2"/><rect x="21" y="0" width="21" height="21" fill="#8FB1CD" stroke="#FFFFFF" stroke-width="2"/><rect x="42" y="0" width="21" height="21" fill="#DE886A" stroke="#FFFFFF" stroke-width="2"/><rect x="63" y="0" width="21" height="21" fill="#DC7F5E" stroke="#FFFFFF" stroke-width="2"/><rect x="84" y="0" width="21" height="21" fill="#8CAFCC" stroke="#FFFFFF" stroke-width="2"/><rect x="105" y="0" width="21" height="21" fill="#E8C4B7" stroke="#FFFFFF" stroke-width="2"/><rect x="126" y="0" width="21" height="21" fill="#81A8C8" stroke="#FFFFFF" stroke-width="2"/><rect x="147" y="0" width="21" height="21" fill="#4B83B1" stroke="#FFFFFF" stroke-width="2"/><rect x="168" y="0" width="21" height="21" fill="#6D9AC0" stroke="#FFFFFF" stroke-width="2"/><rect x="189" y="0" width="21" height="21" fill="#A8C3D8" stroke="#FFFFFF" stroke-width="2"/><rect x="210" y="0" width="21" height="21" fill="#8DB0CD" stroke="#FFFFFF" stroke-width="2"/><rect x="231" y="0" width="21" height="21" fill="#D96C44" stroke="#FFFFFF" stroke-width="2"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M431 311L455.8 311.0" stroke="#16233B" stroke-width="4"/><path d="M466 311L453.2 316.4L453.2 305.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M772 311L796.8 311.0" stroke="#16233B" stroke-width="4"/><path d="M807 311L794.2 316.4L794.2 305.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1113 311L1137.8 311.0" stroke="#16233B" stroke-width="4"/><path d="M1148 311L1135.2 316.4L1135.2 305.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1454 311L1478.8 311.0" stroke="#16233B" stroke-width="4"/><path d="M1489 311L1476.2 316.4L1476.2 305.6Z" fill="#16233B"/></svg>
+<p class="lab" style="left:128px;top:436px;width:1000px;">One fact is spread over many neurons (schematic)</p>
+<svg width="1010" height="170" viewBox="0 0 1010 170" aria-label="Field of neurons: one fact uses scattered orange dots, another uses scattered blue dots, and some dark dots serve both" style="position:absolute;left:128px;top:480px"><circle cx="14" cy="14" r="10" fill="#DCE5EC"/><circle cx="14" cy="42" r="10" fill="#5C9BCB"/><circle cx="14" cy="70" r="10" fill="#DCE5EC"/><circle cx="14" cy="98" r="11" fill="#16233B"/><circle cx="14" cy="126" r="10" fill="#DCE5EC"/><circle cx="14" cy="154" r="10" fill="#DCE5EC"/><circle cx="42" cy="14" r="10" fill="#DCE5EC"/><circle cx="42" cy="42" r="10" fill="#5C9BCB"/><circle cx="42" cy="70" r="10" fill="#DCE5EC"/><circle cx="42" cy="98" r="10" fill="#5C9BCB"/><circle cx="42" cy="126" r="10" fill="#C8451B"/><circle cx="42" cy="154" r="10" fill="#DCE5EC"/><circle cx="70" cy="14" r="10" fill="#DCE5EC"/><circle cx="70" cy="42" r="10" fill="#DCE5EC"/><circle cx="70" cy="70" r="10" fill="#DCE5EC"/><circle cx="70" cy="98" r="10" fill="#5C9BCB"/><circle cx="70" cy="126" r="10" fill="#5C9BCB"/><circle cx="70" cy="154" r="10" fill="#DCE5EC"/><circle cx="98" cy="14" r="10" fill="#DCE5EC"/><circle cx="98" cy="42" r="10" fill="#DCE5EC"/><circle cx="98" cy="70" r="10" fill="#DCE5EC"/><circle cx="98" cy="98" r="10" fill="#5C9BCB"/><circle cx="98" cy="126" r="10" fill="#DCE5EC"/><circle cx="98" cy="154" r="11" fill="#16233B"/><circle cx="126" cy="14" r="10" fill="#C8451B"/><circle cx="126" cy="42" r="10" fill="#DCE5EC"/><circle cx="126" cy="70" r="10" fill="#DCE5EC"/><circle cx="126" cy="98" r="10" fill="#DCE5EC"/><circle cx="126" cy="126" r="10" fill="#DCE5EC"/><circle cx="126" cy="154" r="10" fill="#DCE5EC"/><circle cx="154" cy="14" r="10" fill="#DCE5EC"/><circle cx="154" cy="42" r="10" fill="#DCE5EC"/><circle cx="154" cy="70" r="10" fill="#DCE5EC"/><circle cx="154" cy="98" r="10" fill="#DCE5EC"/><circle cx="154" cy="126" r="10" fill="#DCE5EC"/><circle cx="154" cy="154" r="10" fill="#DCE5EC"/><circle cx="182" cy="14" r="10" fill="#C8451B"/><circle cx="182" cy="42" r="10" fill="#DCE5EC"/><circle cx="182" cy="70" r="10" fill="#DCE5EC"/><circle cx="182" cy="98" r="10" fill="#DCE5EC"/><circle cx="182" cy="126" r="10" fill="#C8451B"/><circle cx="182" cy="154" r="10" fill="#DCE5EC"/><circle cx="210" cy="14" r="10" fill="#DCE5EC"/><circle cx="210" cy="42" r="10" fill="#DCE5EC"/><circle cx="210" cy="70" r="10" fill="#DCE5EC"/><circle cx="210" cy="98" r="10" fill="#DCE5EC"/><circle cx="210" cy="126" r="10" fill="#DCE5EC"/><circle cx="210" cy="154" r="10" fill="#C8451B"/><circle cx="238" cy="14" r="11" fill="#16233B"/><circle cx="238" cy="42" r="10" fill="#DCE5EC"/><circle cx="238" cy="70" r="10" fill="#5C9BCB"/><circle cx="238" cy="98" r="10" fill="#DCE5EC"/><circle cx="238" cy="126" r="10" fill="#DCE5EC"/><circle cx="238" cy="154" r="10" fill="#DCE5EC"/><circle cx="266" cy="14" r="10" fill="#DCE5EC"/><circle cx="266" cy="42" r="10" fill="#DCE5EC"/><circle cx="266" cy="70" r="10" fill="#DCE5EC"/><circle cx="266" cy="98" r="10" fill="#DCE5EC"/><circle cx="266" cy="126" r="10" fill="#DCE5EC"/><circle cx="266" cy="154" r="10" fill="#5C9BCB"/><circle cx="294" cy="14" r="10" fill="#DCE5EC"/><circle cx="294" cy="42" r="10" fill="#5C9BCB"/><circle cx="294" cy="70" r="10" fill="#DCE5EC"/><circle cx="294" cy="98" r="10" fill="#DCE5EC"/><circle cx="294" cy="126" r="10" fill="#DCE5EC"/><circle cx="294" cy="154" r="10" fill="#5C9BCB"/><circle cx="322" cy="14" r="10" fill="#DCE5EC"/><circle cx="322" cy="42" r="10" fill="#DCE5EC"/><circle cx="322" cy="70" r="10" fill="#DCE5EC"/><circle cx="322" cy="98" r="10" fill="#DCE5EC"/><circle cx="322" cy="126" r="10" fill="#DCE5EC"/><circle cx="322" cy="154" r="10" fill="#5C9BCB"/><circle cx="350" cy="14" r="10" fill="#DCE5EC"/><circle cx="350" cy="42" r="10" fill="#DCE5EC"/><circle cx="350" cy="70" r="10" fill="#DCE5EC"/><circle cx="350" cy="98" r="10" fill="#5C9BCB"/><circle cx="350" cy="126" r="10" fill="#DCE5EC"/><circle cx="350" cy="154" r="10" fill="#C8451B"/><circle cx="378" cy="14" r="10" fill="#DCE5EC"/><circle cx="378" cy="42" r="10" fill="#DCE5EC"/><circle cx="378" cy="70" r="10" fill="#5C9BCB"/><circle cx="378" cy="98" r="10" fill="#DCE5EC"/><circle cx="378" cy="126" r="10" fill="#DCE5EC"/><circle cx="378" cy="154" r="10" fill="#5C9BCB"/><circle cx="406" cy="14" r="10" fill="#DCE5EC"/><circle cx="406" cy="42" r="10" fill="#DCE5EC"/><circle cx="406" cy="70" r="10" fill="#DCE5EC"/><circle cx="406" cy="98" r="10" fill="#DCE5EC"/><circle cx="406" cy="126" r="10" fill="#DCE5EC"/><circle cx="406" cy="154" r="10" fill="#DCE5EC"/><circle cx="434" cy="14" r="10" fill="#DCE5EC"/><circle cx="434" cy="42" r="10" fill="#DCE5EC"/><circle cx="434" cy="70" r="10" fill="#DCE5EC"/><circle cx="434" cy="98" r="10" fill="#DCE5EC"/><circle cx="434" cy="126" r="10" fill="#DCE5EC"/><circle cx="434" cy="154" r="10" fill="#DCE5EC"/><circle cx="462" cy="14" r="10" fill="#DCE5EC"/><circle cx="462" cy="42" r="10" fill="#DCE5EC"/><circle cx="462" cy="70" r="10" fill="#DCE5EC"/><circle cx="462" cy="98" r="10" fill="#DCE5EC"/><circle cx="462" cy="126" r="10" fill="#DCE5EC"/><circle cx="462" cy="154" r="10" fill="#C8451B"/><circle cx="490" cy="14" r="10" fill="#DCE5EC"/><circle cx="490" cy="42" r="10" fill="#DCE5EC"/><circle cx="490" cy="70" r="10" fill="#5C9BCB"/><circle cx="490" cy="98" r="10" fill="#DCE5EC"/><circle cx="490" cy="126" r="10" fill="#DCE5EC"/><circle cx="490" cy="154" r="10" fill="#DCE5EC"/><circle cx="518" cy="14" r="10" fill="#DCE5EC"/><circle cx="518" cy="42" r="10" fill="#DCE5EC"/><circle cx="518" cy="70" r="10" fill="#DCE5EC"/><circle cx="518" cy="98" r="10" fill="#DCE5EC"/><circle cx="518" cy="126" r="10" fill="#5C9BCB"/><circle cx="518" cy="154" r="10" fill="#DCE5EC"/><circle cx="546" cy="14" r="10" fill="#C8451B"/><circle cx="546" cy="42" r="10" fill="#C8451B"/><circle cx="546" cy="70" r="10" fill="#DCE5EC"/><circle cx="546" cy="98" r="10" fill="#5C9BCB"/><circle cx="546" cy="126" r="10" fill="#5C9BCB"/><circle cx="546" cy="154" r="10" fill="#C8451B"/><circle cx="574" cy="14" r="10" fill="#DCE5EC"/><circle cx="574" cy="42" r="10" fill="#C8451B"/><circle cx="574" cy="70" r="10" fill="#DCE5EC"/><circle cx="574" cy="98" r="10" fill="#DCE5EC"/><circle cx="574" cy="126" r="10" fill="#DCE5EC"/><circle cx="574" cy="154" r="10" fill="#DCE5EC"/><circle cx="602" cy="14" r="10" fill="#DCE5EC"/><circle cx="602" cy="42" r="10" fill="#5C9BCB"/><circle cx="602" cy="70" r="10" fill="#DCE5EC"/><circle cx="602" cy="98" r="10" fill="#DCE5EC"/><circle cx="602" cy="126" r="11" fill="#16233B"/><circle cx="602" cy="154" r="10" fill="#C8451B"/><circle cx="630" cy="14" r="10" fill="#5C9BCB"/><circle cx="630" cy="42" r="10" fill="#DCE5EC"/><circle cx="630" cy="70" r="10" fill="#DCE5EC"/><circle cx="630" cy="98" r="10" fill="#C8451B"/><circle cx="630" cy="126" r="10" fill="#DCE5EC"/><circle cx="630" cy="154" r="10" fill="#C8451B"/><circle cx="658" cy="14" r="10" fill="#DCE5EC"/><circle cx="658" cy="42" r="10" fill="#DCE5EC"/><circle cx="658" cy="70" r="10" fill="#DCE5EC"/><circle cx="658" cy="98" r="10" fill="#5C9BCB"/><circle cx="658" cy="126" r="10" fill="#DCE5EC"/><circle cx="658" cy="154" r="11" fill="#16233B"/><circle cx="686" cy="14" r="10" fill="#DCE5EC"/><circle cx="686" cy="42" r="10" fill="#DCE5EC"/><circle cx="686" cy="70" r="10" fill="#DCE5EC"/><circle cx="686" cy="98" r="10" fill="#DCE5EC"/><circle cx="686" cy="126" r="10" fill="#DCE5EC"/><circle cx="686" cy="154" r="10" fill="#DCE5EC"/><circle cx="714" cy="14" r="10" fill="#C8451B"/><circle cx="714" cy="42" r="10" fill="#5C9BCB"/><circle cx="714" cy="70" r="10" fill="#C8451B"/><circle cx="714" cy="98" r="10" fill="#5C9BCB"/><circle cx="714" cy="126" r="10" fill="#DCE5EC"/><circle cx="714" cy="154" r="10" fill="#DCE5EC"/><circle cx="742" cy="14" r="10" fill="#DCE5EC"/><circle cx="742" cy="42" r="10" fill="#C8451B"/><circle cx="742" cy="70" r="10" fill="#DCE5EC"/><circle cx="742" cy="98" r="10" fill="#C8451B"/><circle cx="742" cy="126" r="10" fill="#DCE5EC"/><circle cx="742" cy="154" r="10" fill="#C8451B"/><circle cx="770" cy="14" r="11" fill="#16233B"/><circle cx="770" cy="42" r="10" fill="#5C9BCB"/><circle cx="770" cy="70" r="10" fill="#DCE5EC"/><circle cx="770" cy="98" r="10" fill="#DCE5EC"/><circle cx="770" cy="126" r="10" fill="#C8451B"/><circle cx="770" cy="154" r="11" fill="#16233B"/><circle cx="798" cy="14" r="10" fill="#DCE5EC"/><circle cx="798" cy="42" r="10" fill="#5C9BCB"/><circle cx="798" cy="70" r="10" fill="#DCE5EC"/><circle cx="798" cy="98" r="10" fill="#DCE5EC"/><circle cx="798" cy="126" r="10" fill="#DCE5EC"/><circle cx="798" cy="154" r="10" fill="#DCE5EC"/><circle cx="826" cy="14" r="10" fill="#DCE5EC"/><circle cx="826" cy="42" r="10" fill="#DCE5EC"/><circle cx="826" cy="70" r="10" fill="#DCE5EC"/><circle cx="826" cy="98" r="10" fill="#C8451B"/><circle cx="826" cy="126" r="10" fill="#DCE5EC"/><circle cx="826" cy="154" r="10" fill="#DCE5EC"/><circle cx="854" cy="14" r="10" fill="#DCE5EC"/><circle cx="854" cy="42" r="10" fill="#5C9BCB"/><circle cx="854" cy="70" r="10" fill="#DCE5EC"/><circle cx="854" cy="98" r="10" fill="#DCE5EC"/><circle cx="854" cy="126" r="10" fill="#DCE5EC"/><circle cx="854" cy="154" r="10" fill="#DCE5EC"/><circle cx="882" cy="14" r="10" fill="#DCE5EC"/><circle cx="882" cy="42" r="10" fill="#DCE5EC"/><circle cx="882" cy="70" r="10" fill="#DCE5EC"/><circle cx="882" cy="98" r="10" fill="#DCE5EC"/><circle cx="882" cy="126" r="10" fill="#DCE5EC"/><circle cx="882" cy="154" r="10" fill="#DCE5EC"/><circle cx="910" cy="14" r="10" fill="#DCE5EC"/><circle cx="910" cy="42" r="10" fill="#DCE5EC"/><circle cx="910" cy="70" r="10" fill="#DCE5EC"/><circle cx="910" cy="98" r="10" fill="#5C9BCB"/><circle cx="910" cy="126" r="10" fill="#DCE5EC"/><circle cx="910" cy="154" r="10" fill="#DCE5EC"/><circle cx="938" cy="14" r="10" fill="#DCE5EC"/><circle cx="938" cy="42" r="11" fill="#16233B"/><circle cx="938" cy="70" r="10" fill="#DCE5EC"/><circle cx="938" cy="98" r="10" fill="#DCE5EC"/><circle cx="938" cy="126" r="10" fill="#C8451B"/><circle cx="938" cy="154" r="10" fill="#DCE5EC"/><circle cx="966" cy="14" r="10" fill="#DCE5EC"/><circle cx="966" cy="42" r="10" fill="#C8451B"/><circle cx="966" cy="70" r="10" fill="#DCE5EC"/><circle cx="966" cy="98" r="11" fill="#16233B"/><circle cx="966" cy="126" r="10" fill="#DCE5EC"/><circle cx="966" cy="154" r="10" fill="#DCE5EC"/><circle cx="994" cy="14" r="10" fill="#DCE5EC"/><circle cx="994" cy="42" r="11" fill="#16233B"/><circle cx="994" cy="70" r="10" fill="#DCE5EC"/><circle cx="994" cy="98" r="10" fill="#DCE5EC"/><circle cx="994" cy="126" r="10" fill="#DCE5EC"/><circle cx="994" cy="154" r="10" fill="#C8451B"/></svg>
+<p class="note" style="left:1190px;top:480px;width:602px;color:#C8451B;font-weight:600">Orange: help recall “Dallas is in Texas”</p>
+<p class="note" style="left:1190px;top:522px;width:602px;color:#2B6799;font-weight:600">Blue: help recall “Paris is in France”</p>
+<p class="note" style="left:1190px;top:564px;width:602px;color:#16233B;font-weight:600">Dark: take part in both facts</p>
+<p class="note" style="left:1190px;top:606px;width:602px;color:#46566B;font-weight:600">Pale: not involved in either</p>
+<div class="terms"><div><h3>Input weights (key)</h3><p>The pattern a neuron looks for [6]</p></div><div><h3>Output weights (value)</h3><p>What it adds to the vector when it responds [6]</p></div><div><h3>Number of neurons</h3><p>49,152 in each GPT-3 layer, about 4.7 million in total [1]</p></div><div><h3>Overlapping roles</h3><p>Attention holds some knowledge too, and neurons also handle grammar</p></div></div>
+<p class="inn"><b>Arrives:</b> the neuron tables, most closely tied to facts</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> 8 vectors, refined layer by layer</p>
+<p class="src">Sources: [1] Brown et al., 2020 (neuron count calculated). [6] Geva et al., 2021. The Dallas neuron is a simplified example.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-16" role="group" aria-label="Slide 16"><div class="frame"><div class="stage"><section data-id="answering" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="on">4 Calculate 11/11</p><p class="next">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>Recall: facts are found, then combined</h2>
+<p class="lab" style="left:128px;top:212px;width:440px;text-align:center;color:#46566B">Earlier layers</p>
+<p class="lab" style="left:740px;top:212px;width:440px;text-align:center;color:#46566B">In between</p>
+<p class="lab" style="left:1352px;top:212px;width:440px;text-align:center;color:#46566B">Later layers</p>
+<div class="box node " style="left:128px;top:254px;width:440px;height:110px"><h3>Dallas</h3><p style="font-size:26px">the word is recognized</p></div>
+<div class="box node hot" style="left:740px;top:254px;width:440px;height:110px"><h3>Texas</h3><p style="font-size:26px">recalled: Dallas lies in Texas</p></div>
+<div class="box node solid" style="left:1352px;top:254px;width:440px;height:110px"><h3>Austin</h3><p style="font-size:26px">“Texas” + “capital” combined</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M572 309L723.2 309.0" stroke="#16233B" stroke-width="5"/><path d="M736 309L720.0 315.7L720.0 302.3Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1184 309L1335.2 309.0" stroke="#16233B" stroke-width="5"/><path d="M1348 309L1332.0 315.7L1332.0 302.3Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M348 366L348.0 396.0" stroke="#46566B" stroke-width="3" stroke-dasharray="9 6"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M348 396L1572.0 396.0" stroke="#46566B" stroke-width="3" stroke-dasharray="9 6"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1572 396L1572.0 377.6" stroke="#46566B" stroke-width="3" stroke-dasharray="9 6"/><path d="M1572 368L1577.0 380.0L1567.0 380.0Z" fill="#46566B"/></svg>
+<p class="note" style="left:660px;top:402px;width:600px;text-align:center">A direct shortcut was found too</p>
+<p class="lab" style="left:128px;top:448px;width:1664px;">The test: researchers swapped the middle step, and the answer changed with it [8]</p>
+<div class="box node " style="left:128px;top:494px;width:440px;height:110px"><h3>Dallas</h3><p style="font-size:26px">same question</p></div>
+<div class="box node swap" style="left:740px;top:494px;width:440px;height:110px"><h3>California</h3><p style="font-size:26px">swapped in by hand</p></div>
+<div class="box node solid" style="left:1352px;top:494px;width:440px;height:110px"><h3>Sacramento</h3><p style="font-size:26px">new answer</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M572 549L723.2 549.0" stroke="#16233B" stroke-width="5"/><path d="M736 549L720.0 555.7L720.0 542.3Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1184 549L1335.2 549.0" stroke="#16233B" stroke-width="5"/><path d="M1348 549L1332.0 555.7L1332.0 542.3Z" fill="#16233B"/></svg>
+<p class="note" style="left:128px;top:616px;width:1664px;">So the model really used “Texas” as a step, instead of only repeating a memorized sentence.</p>
+<div class="terms"><div><h3>Recall</h3><p>No database is searched: a pattern in the vector triggers neurons that add the fact [6]</p></div><div><h3>Feature</h3><p>A pattern of activity that stands for a concept, such as “Texas”</p></div><div><h3>Multi-step reasoning</h3><p>One layer’s result becomes the next layer’s input</p></div><div><h3>Intervention</h3><p>Changing an inner signal to test what it causes</p></div></div>
+<p class="inn"><b>Arrives:</b> 8 vectors, refined layer by layer</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> the last token’s vector, now pointing to “Austin”</p>
+<p class="src">Sources: [6] Geva et al., 2021. [8] Lindsey et al., 2025, on Claude 3.5 Haiku, with the wording “the capital of the state containing Dallas is”.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-17" role="group" aria-label="Slide 17"><div class="frame"><div class="stage"><section data-id="output" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="done">4 Calculate</p><p class="on">5 Pick</p><p class="next">6 Show</p><p class="next">Training</p></div>
+<h2>Pick: every token in the vocabulary gets a score</h2>
+<p class="lab" style="left:128px;top:212px;width:300px;">Final vector</p>
+<svg width="288" height="24" viewBox="0 0 288 24" aria-label="Final vector, similar to the vector for Austin" style="position:absolute;left:128px;top:330px"><rect x="0" y="0" width="24" height="24" fill="#E5B19F" stroke="#FFFFFF" stroke-width="2"/><rect x="24" y="0" width="24" height="24" fill="#A5C0D7" stroke="#FFFFFF" stroke-width="2"/><rect x="48" y="0" width="24" height="24" fill="#E5B3A1" stroke="#FFFFFF" stroke-width="2"/><rect x="72" y="0" width="24" height="24" fill="#E29E85" stroke="#FFFFFF" stroke-width="2"/><rect x="96" y="0" width="24" height="24" fill="#EBD0C7" stroke="#FFFFFF" stroke-width="2"/><rect x="120" y="0" width="24" height="24" fill="#7EA6C7" stroke="#FFFFFF" stroke-width="2"/><rect x="144" y="0" width="24" height="24" fill="#EEE4E1" stroke="#FFFFFF" stroke-width="2"/><rect x="168" y="0" width="24" height="24" fill="#6897BD" stroke="#FFFFFF" stroke-width="2"/><rect x="192" y="0" width="24" height="24" fill="#D9E4EC" stroke="#FFFFFF" stroke-width="2"/><rect x="216" y="0" width="24" height="24" fill="#E6B8A8" stroke="#FFFFFF" stroke-width="2"/><rect x="240" y="0" width="24" height="24" fill="#6C99BF" stroke="#FFFFFF" stroke-width="2"/><rect x="264" y="0" width="24" height="24" fill="#ECD5CE" stroke="#FFFFFF" stroke-width="2"/></svg>
+<p class="note" style="left:128px;top:366px;width:300px;font-size:24px">of the last token, “in”</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M420 342L489.8 342.0" stroke="#16233B" stroke-width="4"/><path d="M500 342L487.2 347.4L487.2 336.6Z" fill="#16233B"/></svg>
+<p class="lab" style="left:506px;top:212px;width:400px;">Score for each token</p>
+<p class="note" style="left:506px;top:258px;width:190px;font-weight:600;color:#16233B;font-size:28px">Austin</p>
+<p class="note" style="left:700px;top:258px;width:90px;font-weight:600;color:#16233B;font-size:28px;text-align:right">9.0</p>
+<p class="note" style="left:1000px;top:258px;width:170px;font-weight:600;color:#16233B;font-size:28px">Austin</p>
+<div style="position:absolute;left:1170px;top:262px;width:256px;height:32px;background:#2B6799"></div>
+<p class="note" style="left:1440px;top:258px;width:90px;font-weight:600;color:#16233B;font-size:28px">95%</p>
+<p class="note" style="left:506px;top:306px;width:190px;color:#16233B;font-size:28px">Houston</p>
+<p class="note" style="left:700px;top:306px;width:90px;color:#16233B;font-size:28px;text-align:right">5.1</p>
+<p class="note" style="left:1000px;top:306px;width:170px;color:#16233B;font-size:28px">Houston</p>
+<div style="position:absolute;left:1170px;top:310px;width:5px;height:32px;background:#8FA3B5"></div>
+<p class="note" style="left:1189px;top:306px;width:90px;color:#16233B;font-size:28px">2%</p>
+<p class="note" style="left:506px;top:354px;width:190px;color:#16233B;font-size:28px">Dallas</p>
+<p class="note" style="left:700px;top:354px;width:90px;color:#16233B;font-size:28px;text-align:right">4.4</p>
+<p class="note" style="left:1000px;top:354px;width:170px;color:#16233B;font-size:28px">Dallas</p>
+<div style="position:absolute;left:1170px;top:358px;width:4px;height:32px;background:#8FA3B5"></div>
+<p class="note" style="left:1188px;top:354px;width:90px;color:#16233B;font-size:28px">1%</p>
+<p class="note" style="left:506px;top:402px;width:190px;color:#16233B;font-size:28px">all others</p>
+<p class="note" style="left:700px;top:402px;width:90px;color:#16233B;font-size:28px;text-align:right">low</p>
+<p class="note" style="left:1000px;top:402px;width:170px;color:#16233B;font-size:28px">all others</p>
+<div style="position:absolute;left:1170px;top:406px;width:5px;height:32px;background:#8FA3B5"></div>
+<p class="note" style="left:1189px;top:402px;width:90px;color:#16233B;font-size:28px">2%</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M810 342L969.8 342.0" stroke="#16233B" stroke-width="4"/><path d="M980 342L967.2 347.4L967.2 336.6Z" fill="#16233B"/></svg>
+<p class="note" style="left:810px;top:300px;width:170px;text-align:center">softmax</p>
+<p class="lab" style="left:1000px;top:212px;width:500px;">Probability (illustrative)</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1530 342L1583.8 342.0" stroke="#16233B" stroke-width="4"/><path d="M1594 342L1581.2 347.4L1581.2 336.6Z" fill="#16233B"/></svg>
+<p class="lab" style="left:1600px;top:212px;width:192px;">Choice</p>
+<p class="cell swap" style="left:1600px;top:316px;width:192px;">9533 Austin</p>
+<p class="lab" style="left:128px;top:466px;width:1664px;">How the choice is made</p>
+<div class="box " style="left:128px;top:512px;width:528px;height:130px;"><h3>Safe setting</h3><p>always takes the most likely token</p></div>
+<div class="box " style="left:696px;top:512px;width:528px;height:130px;"><h3>Varied setting</h3><p>sometimes takes a less likely token</p></div>
+<div class="box hot" style="left:1264px;top:512px;width:528px;height:130px;"><h3>The effect</h3><p>one question, different answers</p></div>
+<div class="terms"><div><h3>Score (logit)</h3><p>How well the final vector fits a token; one score for each token in the vocabulary</p></div><div><h3>Softmax</h3><p>Converts scores into probabilities that add up to 100%</p></div><div><h3>Sampling</h3><p>Drawing the next token at random, weighted by these probabilities</p></div><div><h3>Temperature</h3><p>The setting that makes the choice safer or more varied</p></div></div>
+<p class="inn"><b>Arrives:</b> the last token’s vector, now pointing to “Austin”</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> one token ID: 9533</p>
+<p class="src">Scores and probabilities are an example. 9533 is the ID of “Austin” in the GPT-3 tokenizer.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-18" role="group" aria-label="Slide 18"><div class="frame"><div class="stage"><section data-id="show" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="done">4 Calculate</p><p class="done">5 Pick</p><p class="on">6 Show</p><p class="next">Training</p></div>
+<h2>Show: the ID becomes text, and the loop repeats</h2>
+<div class="box " style="left:128px;top:220px;width:380px;height:154px;"><h3>ID arrives</h3><p>9533, the token picked in stage 5</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M512 297L541.8 297.0" stroke="#16233B" stroke-width="4"/><path d="M552 297L539.2 302.4L539.2 291.6Z" fill="#16233B"/></svg>
+<div class="box hot" style="left:556px;top:220px;width:380px;height:154px;"><h3>Reverse lookup</h3><p>The tokenizer finds row 9533 in its list</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M940 297L969.8 297.0" stroke="#16233B" stroke-width="4"/><path d="M980 297L967.2 302.4L967.2 291.6Z" fill="#16233B"/></svg>
+<div class="box solid" style="left:984px;top:220px;width:380px;height:154px;"><h3>Text</h3><p>Row 9533 says “Austin”</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1368 297L1397.8 297.0" stroke="#16233B" stroke-width="4"/><path d="M1408 297L1395.2 302.4L1395.2 291.6Z" fill="#16233B"/></svg>
+<div class="box " style="left:1412px;top:220px;width:380px;height:154px;"><h3>Your screen</h3><p>Each piece appears as soon as it is ready</p></div>
+<p class="lab" style="left:128px;top:420px;width:1664px;">The same ID also goes back to stage 3, and the loop runs again</p>
+<div class="box " style="left:128px;top:468px;width:528px;height:160px"><h3>Round 1</h3><p>reads 8 tokens</p><p style="font-weight:600">adds “Austin”</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M658 548L683.8 548.0" stroke="#16233B" stroke-width="4"/><path d="M694 548L681.2 553.4L681.2 542.6Z" fill="#16233B"/></svg>
+<div class="box " style="left:696px;top:468px;width:528px;height:160px"><h3>Round 2</h3><p>reads 9 tokens</p><p style="font-weight:600">adds “.”</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1226 548L1251.8 548.0" stroke="#16233B" stroke-width="4"/><path d="M1262 548L1249.2 553.4L1249.2 542.6Z" fill="#16233B"/></svg>
+<div class="box solid" style="left:1264px;top:468px;width:528px;height:160px"><h3>Round 3</h3><p>reads 10 tokens</p><p style="font-weight:600">adds a stop token: done</p></div>
+<div class="terms"><div><h3>Detokenization</h3><p>Turning IDs back into text; the reverse of stage 2</p></div><div><h3>Streaming</h3><p>Showing the reply piece by piece while it is still being made</p></div><div><h3>Stop token</h3><p>A special token that means “the answer ends here”</p></div><div><h3>Chain of thought</h3><p>Written-out steps are read again in the next round, which helps on harder problems [9]</p></div></div>
+<p class="inn"><b>Arrives:</b> one token ID: 9533</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> “Austin” on your screen; stages 3 to 5 repeat</p>
+<p class="src">Source: [9] Wei et al., 2022. The three rounds are an example.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-19" role="group" aria-label="Slide 19"><div class="frame"><div class="stage"><section data-id="training" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="done">4 Calculate</p><p class="done">5 Pick</p><p class="done">6 Show</p><p class="on">Training 1/2</p></div>
+<h2>Training: each wrong guess adjusts the weights</h2>
+<div class="box" style="left:128px;top:228px;width:392px;height:160px"><h3>1. Hide a word</h3><p>“The capital of France is …”</p></div>
+<div class="box" style="left:616px;top:228px;width:392px;height:160px"><h3>2. Predict it</h3><p>Says “Paris” with 0.01% probability</p></div>
+<div class="box hot" style="left:616px;top:468px;width:392px;height:160px"><h3>3. Measure the error</h3><p>The real word was “Paris”: large error</p></div>
+<div class="box solid" style="left:128px;top:468px;width:392px;height:160px"><h3>4. Nudge the weights</h3><p>In every layer, slightly, to reduce the error</p></div>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M524 308L601.8 308.0" stroke="#16233B" stroke-width="4"/><path d="M612 308L599.2 313.4L599.2 302.6Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M812 392L812.0 453.8" stroke="#16233B" stroke-width="4"/><path d="M812 464L806.6 451.2L817.4 451.2Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M612 548L534.2 548.0" stroke="#16233B" stroke-width="4"/><path d="M524 548L536.8 542.6L536.8 553.4Z" fill="#16233B"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M324 464L324.0 402.2" stroke="#16233B" stroke-width="4"/><path d="M324 392L329.4 404.8L318.6 404.8Z" fill="#16233B"/></svg>
+<p class="note" style="left:352px;top:410px;width:440px">Repeat over trillions of words</p>
+<p class="lab" style="left:1080px;top:228px;width:712px">Prediction error during training (schematic)</p>
+<svg width="712" height="300" viewBox="0 0 712 300" aria-label="Schematic curve: prediction error falls steeply at first, then levels off as the model sees more text" style="position:absolute;left:1080px;top:280px"><path d="M20 20 C120 200 260 235 700 250 L700 280 L20 280 Z" fill="#DCE8F1"/><path d="M20 10 L20 280 L700 280" fill="none" stroke="#46566B" stroke-width="3"/><path d="M20 20 C120 200 260 235 700 250" fill="none" stroke="#C8451B" stroke-width="6"/><circle cx="20" cy="20" r="10" fill="#C8451B"/><circle cx="700" cy="250" r="10" fill="#2B6799"/></svg>
+<p class="note" style="left:1130px;top:284px;width:500px;color:#C8451B;font-weight:600">Start: random weights, gibberish</p>
+<p class="note" style="left:1272px;top:428px;width:520px;color:#2B6799;font-weight:600;text-align:right">End: fluent text, learned facts</p>
+<p class="note" style="left:1080px;top:580px;width:712px;text-align:right">More training text</p>
+<div class="terms"><div><h3>Loss</h3><p>A score for how wrong a prediction was; training lowers it</p></div><div><h3>Backpropagation</h3><p>Passes the error back through the layers to find each weight’s share of it [10]</p></div><div><h3>Gradient</h3><p>The direction in which to nudge a weight so the error falls</p></div><div><h3>Fine-tuning</h3><p>Later training, often on human feedback, that makes the model a helpful assistant [11]</p></div></div>
+<p class="inn"><b>Arrives:</b> a network whose weights are still random</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> a trained network with fixed weights</p>
+<p class="src">Sources: [10] Rumelhart et al., 1986. [11] Ouyang et al., 2022. The 0.01% figure is an example.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-20" role="group" aria-label="Slide 20"><div class="frame"><div class="stage"><section data-id="intelligence" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="done">4 Calculate</p><p class="done">5 Pick</p><p class="done">6 Show</p><p class="on">Training 2/2</p></div>
+<h2>Same program, new weights: that is the intelligence</h2>
+<p class="lab" style="left:128px;top:212px;width:900px;">Before training: random weights</p>
+<p class="cell hot" style="left:128px;top:278px;width:390px;">… has its capital in</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M522 304L557.8 304.0" stroke="#16233B" stroke-width="4"/><path d="M568 304L555.2 309.4L555.2 298.6Z" fill="#16233B"/></svg>
+<p class="cell " style="left:572px;top:278px;width:290px;">multiply, add, decide</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M866 304L911.8 304.0" stroke="#16233B" stroke-width="4"/><path d="M922 304L909.2 309.4L909.2 298.6Z" fill="#16233B"/></svg>
+<svg width="312" height="104" viewBox="0 0 312 104" aria-label="Grid of colored squares standing for weights" style="position:absolute;left:932px;top:252px"><rect x="0" y="0" width="24" height="24" fill="#885F5E"/><rect x="26" y="0" width="24" height="24" fill="#436D95"/><rect x="52" y="0" width="24" height="24" fill="#F68964"/><rect x="78" y="0" width="24" height="24" fill="#5D97C5"/><rect x="104" y="0" width="24" height="24" fill="#304C70"/><rect x="130" y="0" width="24" height="24" fill="#95635F"/><rect x="156" y="0" width="24" height="24" fill="#588EBB"/><rect x="182" y="0" width="24" height="24" fill="#263B5C"/><rect x="208" y="0" width="24" height="24" fill="#68AADB"/><rect x="234" y="0" width="24" height="24" fill="#6E545D"/><rect x="260" y="0" width="24" height="24" fill="#98645F"/><rect x="286" y="0" width="24" height="24" fill="#44445B"/><rect x="0" y="26" width="24" height="24" fill="#C87761"/><rect x="26" y="26" width="24" height="24" fill="#40668E"/><rect x="52" y="26" width="24" height="24" fill="#7A595D"/><rect x="78" y="26" width="24" height="24" fill="#4D485B"/><rect x="104" y="26" width="24" height="24" fill="#47455B"/><rect x="130" y="26" width="24" height="24" fill="#2A4365"/><rect x="156" y="26" width="24" height="24" fill="#B97160"/><rect x="182" y="26" width="24" height="24" fill="#E78363"/><rect x="208" y="26" width="24" height="24" fill="#283E60"/><rect x="234" y="26" width="24" height="24" fill="#6C545D"/><rect x="260" y="26" width="24" height="24" fill="#65A5D5"/><rect x="286" y="26" width="24" height="24" fill="#7C5A5D"/><rect x="0" y="52" width="24" height="24" fill="#64515C"/><rect x="26" y="52" width="24" height="24" fill="#FC8B64"/><rect x="52" y="52" width="24" height="24" fill="#B16E60"/><rect x="78" y="52" width="24" height="24" fill="#446D96"/><rect x="104" y="52" width="24" height="24" fill="#355479"/><rect x="130" y="52" width="24" height="24" fill="#6E545D"/><rect x="156" y="52" width="24" height="24" fill="#6BAEE0"/><rect x="182" y="52" width="24" height="24" fill="#2A4164"/><rect x="208" y="52" width="24" height="24" fill="#558AB7"/><rect x="234" y="52" width="24" height="24" fill="#5D97C5"/><rect x="260" y="52" width="24" height="24" fill="#65A5D5"/><rect x="286" y="52" width="24" height="24" fill="#99655F"/><rect x="0" y="78" width="24" height="24" fill="#5B94C2"/><rect x="26" y="78" width="24" height="24" fill="#4977A0"/><rect x="52" y="78" width="24" height="24" fill="#345378"/><rect x="78" y="78" width="24" height="24" fill="#C77661"/><rect x="104" y="78" width="24" height="24" fill="#62A0CF"/><rect x="130" y="78" width="24" height="24" fill="#2C4567"/><rect x="156" y="78" width="24" height="24" fill="#3A405A"/><rect x="182" y="78" width="24" height="24" fill="#CC7861"/><rect x="208" y="78" width="24" height="24" fill="#B06E60"/><rect x="234" y="78" width="24" height="24" fill="#C37561"/><rect x="260" y="78" width="24" height="24" fill="#456F97"/><rect x="286" y="78" width="24" height="24" fill="#314D71"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1252 304L1297.8 304.0" stroke="#16233B" stroke-width="4"/><path d="M1308 304L1295.2 309.4L1295.2 298.6Z" fill="#16233B"/></svg>
+<p class="cell " style="left:1312px;top:278px;width:480px;">“… table green of seven”</p>
+<p class="lab" style="left:128px;top:386px;width:900px;">After training: same program, new weights</p>
+<p class="cell hot" style="left:128px;top:452px;width:390px;">… has its capital in</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M522 478L557.8 478.0" stroke="#16233B" stroke-width="4"/><path d="M568 478L555.2 483.4L555.2 472.6Z" fill="#16233B"/></svg>
+<p class="cell " style="left:572px;top:452px;width:290px;">multiply, add, decide</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M866 478L911.8 478.0" stroke="#16233B" stroke-width="4"/><path d="M922 478L909.2 483.4L909.2 472.6Z" fill="#16233B"/></svg>
+<svg width="312" height="104" viewBox="0 0 312 104" aria-label="Grid of colored squares standing for weights" style="position:absolute;left:932px;top:426px"><rect x="0" y="0" width="24" height="24" fill="#426A92"/><rect x="26" y="0" width="24" height="24" fill="#3E638A"/><rect x="52" y="0" width="24" height="24" fill="#324F73"/><rect x="78" y="0" width="24" height="24" fill="#273D5E"/><rect x="104" y="0" width="24" height="24" fill="#243859"/><rect x="130" y="0" width="24" height="24" fill="#2C4669"/><rect x="156" y="0" width="24" height="24" fill="#3A5D84"/><rect x="182" y="0" width="24" height="24" fill="#467099"/><rect x="208" y="0" width="24" height="24" fill="#457098"/><rect x="234" y="0" width="24" height="24" fill="#355479"/><rect x="260" y="0" width="24" height="24" fill="#4A465B"/><rect x="286" y="0" width="24" height="24" fill="#AC6C60"/><rect x="0" y="26" width="24" height="24" fill="#65A4D4"/><rect x="26" y="26" width="24" height="24" fill="#609DCB"/><rect x="52" y="26" width="24" height="24" fill="#4B79A2"/><rect x="78" y="26" width="24" height="24" fill="#2F4A6E"/><rect x="104" y="26" width="24" height="24" fill="#45455B"/><rect x="130" y="26" width="24" height="24" fill="#62505C"/><rect x="156" y="26" width="24" height="24" fill="#584C5C"/><rect x="182" y="26" width="24" height="24" fill="#39405A"/><rect x="208" y="26" width="24" height="24" fill="#263B5C"/><rect x="234" y="26" width="24" height="24" fill="#253A5B"/><rect x="260" y="26" width="24" height="24" fill="#42445B"/><rect x="286" y="26" width="24" height="24" fill="#76575D"/><rect x="0" y="52" width="24" height="24" fill="#6EB4E6"/><rect x="26" y="52" width="24" height="24" fill="#6DB2E4"/><rect x="52" y="52" width="24" height="24" fill="#4D7CA7"/><rect x="78" y="52" width="24" height="24" fill="#263959"/><rect x="104" y="52" width="24" height="24" fill="#90625E"/><rect x="130" y="52" width="24" height="24" fill="#CA7861"/><rect x="156" y="52" width="24" height="24" fill="#C77761"/><rect x="182" y="52" width="24" height="24" fill="#94635F"/><rect x="208" y="52" width="24" height="24" fill="#4F485B"/><rect x="234" y="52" width="24" height="24" fill="#294062"/><rect x="260" y="52" width="24" height="24" fill="#314D71"/><rect x="286" y="52" width="24" height="24" fill="#2D476A"/><rect x="0" y="78" width="24" height="24" fill="#6EB4E6"/><rect x="26" y="78" width="24" height="24" fill="#629FCE"/><rect x="52" y="78" width="24" height="24" fill="#3C6187"/><rect x="78" y="78" width="24" height="24" fill="#64515C"/><rect x="104" y="78" width="24" height="24" fill="#D97D62"/><rect x="130" y="78" width="24" height="24" fill="#FF8C64"/><rect x="156" y="78" width="24" height="24" fill="#FF8C64"/><rect x="182" y="78" width="24" height="24" fill="#B16E60"/><rect x="208" y="78" width="24" height="24" fill="#40435A"/><rect x="234" y="78" width="24" height="24" fill="#3E638A"/><rect x="260" y="78" width="24" height="24" fill="#5386B2"/><rect x="286" y="78" width="24" height="24" fill="#5589B6"/></svg>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M1252 478L1297.8 478.0" stroke="#16233B" stroke-width="4"/><path d="M1308 478L1295.2 483.4L1295.2 472.6Z" fill="#16233B"/></svg>
+<p class="cell solid" style="left:1312px;top:452px;width:480px;">“… Austin”</p>
+<div class="box " style="left:128px;top:550px;width:534px;height:106px;padding:12px 24px"><h3>Weights hold patterns</h3><p>learned from training text</p></div>
+<div class="box " style="left:693px;top:550px;width:534px;height:106px;padding:12px 24px"><h3>Your input selects</h3><p>which neurons respond</p></div>
+<div class="box " style="left:1258px;top:550px;width:534px;height:106px;padding:12px 24px"><h3>Layers combine</h3><p>small results into one answer</p></div>
+<div class="terms"><div><h3>Learned, not programmed</h3><p>Nobody writes “Dallas is in Texas” into the code; training shapes weights that produce it</p></div><div><h3>Activation</h3><p>The numbers flowing through; different for every input</p></div><div><h3>Generalization</h3><p>Patterns, unlike a stored list, also work on sentences never seen before</p></div><div><h3>Distributed storage</h3><p>A fact is spread over many weights; no single number holds it</p></div></div>
+<p class="inn"><b>Arrives:</b> a trained network with fixed weights</p>
+<svg class="cx" viewBox="0 0 1920 1080" aria-hidden="true"><path d="M934 898L975.8 898.0" stroke="#16233B" stroke-width="4"/><path d="M986 898L973.2 903.4L973.2 892.6Z" fill="#16233B"/></svg>
+<p class="out"><b>Passes on:</b> trained weights, ready for stages 3 to 5</p>
+<p class="src">The “before” reply is an invented example of random output. Weight grids are schematic.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-21" role="group" aria-label="Slide 21"><div class="frame"><div class="stage"><section data-id="recap" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="done">4 Calculate</p><p class="done">5 Pick</p><p class="done">6 Show</p><p class="done">Training</p></div>
+<h2>The full journey of one question</h2>
+<table class="full" style="font-size:26px;margin-bottom:-16px"><tr style="background:#16233B"><th style="width:14%">Stage</th><th style="width:31%">What happens</th><th style="width:32%">What the data looks like</th><th style="width:23%">Weights used</th></tr><tr><td><b>1 Receive</b></td><td>The server takes in your question</td><td>Plain text</td><td>None</td></tr><tr><td><b>2 Cut</b></td><td>The tokenizer splits the text</td><td>8 IDs: 464, 1181, 7268, 8533 …</td><td>None, only a fixed list</td></tr><tr><td><b>3 Look up</b></td><td>Each ID fetches its row</td><td>8 vectors of 12,288 numbers</td><td>Embedding table</td></tr><tr style="background:#DCE8F1"><td><b>4 Calculate</b></td><td>Attention: words share context</td><td>Same size, context added</td><td>Attention tables</td></tr><tr style="background:#DCE8F1"><td><b>4 Calculate</b></td><td>Neurons: facts added; 96 layers</td><td>Last vector points to “Austin”</td><td>Neuron tables</td></tr><tr><td><b>5 Pick</b></td><td>Scores, probabilities, choice</td><td>50,257 scores, then 1 ID</td><td>Embedding table again</td></tr><tr><td><b>6 Show</b></td><td>The ID becomes text</td><td>“Austin”</td><td>None</td></tr></table>
+<p style="font-size:30px;font-weight:600;color:#C8451B;margin-bottom:-32px">Stages 3 to 5 repeat for every new token.</p>
+<p style="font-size:28px">Training filled the weights in advance. While you chat they stay fixed; only the vectors change.</p>
+<p class="src">Sizes are those of GPT-3 [1]. In stage 4, attention and neurons take turns inside every layer.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-22" role="group" aria-label="Slide 22"><div class="frame"><div class="stage"><section data-id="limits" class="s">
+<div class="nav"><p class="done">1 Receive</p><p class="done">2 Cut</p><p class="done">3 Look up</p><p class="done">4 Calculate</p><p class="done">5 Pick</p><p class="done">6 Show</p><p class="done">Training</p></div>
+<h2>Limits: fluent text is not proof of truth</h2>
+<div class="cards">
+<div><h3>It can be confidently wrong</h3><p>A <b>hallucination</b> is a plausible but false statement. Training and testing tend to reward a guess over “I don’t know” [12].</p><p class="why">Where it arises: stage 5 ranks likely words, not verified facts.</p></div>
+<div><h3>We understand it only in part</h3><p><b>Interpretability</b> research traces a model’s inner steps. One leading method gave satisfying insight for about a quarter of the prompts tried [8].</p><p class="why">Where it arises: in stage 4, billions of weights act at once.</p></div>
+<div><h3>“Understanding” is debated</h3><p>Models build and use internal representations of meaning. Whether that equals human understanding is an open question.</p><p class="why">Where it arises: training learns meaning mostly from text.</p></div>
+</div>
+<p class="src">Sources: [8] Lindsey et al., 2025. [12] Kalai et al., 2025.</p>
+</section>
+</div></div></div>
+<div class="scroller" id="slide-23" role="group" aria-label="Slide 23"><div class="frame"><div class="stage"><section data-id="references">
+<h2>References</h2>
+<div class="reflist">
+<p>[1] Brown et al. (2020). <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2005.14165">Language Models are Few-Shot Learners</a>. arXiv:2005.14165.</p>
+<p>[2] Sennrich, Haddow, Birch (2016). <a target="_blank" rel="noopener" href="https://aclanthology.org/P16-1162/">Neural Machine Translation of Rare Words with Subword Units</a>. ACL, 1715–1725.</p>
+<p>[3] Mikolov, Yih, Zweig (2013). <a target="_blank" rel="noopener" href="https://aclanthology.org/N13-1090/">Linguistic Regularities in Continuous Space Word Representations</a>. NAACL-HLT, 746–751.</p>
+<p>[4] Vaswani et al. (2017). <a target="_blank" rel="noopener" href="https://arxiv.org/abs/1706.03762">Attention Is All You Need</a>. arXiv:1706.03762.</p>
+<p>[5] LeCun, Bengio, Hinton (2015). <a target="_blank" rel="noopener" href="https://doi.org/10.1038/nature14539">Deep learning</a>. Nature 521, 436–444.</p>
+<p>[6] Geva et al. (2021). <a target="_blank" rel="noopener" href="https://aclanthology.org/2021.emnlp-main.446">Transformer Feed-Forward Layers Are Key-Value Memories</a>. EMNLP, 5484–5495.</p>
+<p>[7] He et al. (2015). <a target="_blank" rel="noopener" href="https://arxiv.org/abs/1512.03385">Deep Residual Learning for Image Recognition</a>. arXiv:1512.03385.</p>
+<p>[8] Lindsey et al. (2025). <a target="_blank" rel="noopener" href="https://transformer-circuits.pub/2025/attribution-graphs/biology.html">On the Biology of a Large Language Model</a>. Transformer Circuits Thread.</p>
+<p>[9] Wei et al. (2022). <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2201.11903">Chain-of-Thought Prompting Elicits Reasoning in Large Language Models</a>. arXiv:2201.11903.</p>
+<p>[10] Rumelhart, Hinton, Williams (1986). <a target="_blank" rel="noopener" href="https://doi.org/10.1038/323533a0">Learning representations by back-propagating errors</a>. Nature 323, 533–536.</p>
+<p>[11] Ouyang et al. (2022). <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2203.02155">Training language models to follow instructions with human feedback</a>. arXiv:2203.02155.</p>
+<p>[12] Kalai et al. (2025). <a target="_blank" rel="noopener" href="https://arxiv.org/abs/2509.04664">Why Language Models Hallucinate</a>. arXiv:2509.04664.</p>
+</div>
+</section>
+</div></div></div>
+<div class="bar"><button type="button" id="pv" aria-label="Previous slide">←</button><span id="ct" aria-live="polite"></span><button type="button" id="nx" aria-label="Next slide">→</button><button type="button" id="cl" aria-label="Close">✕</button></div>
+</main>
+<footer><div class="wrap">
+<p>Educational presentation, simplified on purpose; examples and invented values are marked on the slides. Prepared with the help of artificial intelligence tools, based on the publicly available sources listed on the last slide.</p>
+<p><a href="/">mariusz-rogowski.pl</a> · © 2026 Mariusz Rogowski</p>
+</div></footer>
+<script>
+(function(){
+var F=[].slice.call(document.querySelectorAll('.scroller')),B=document.body,cur=0,on=false,x0=null;
+function fit(){F.forEach(function(s){var f=s.firstElementChild,w=f.clientWidth;if(w)f.style.setProperty('--k',w/1920)})}
+fit();addEventListener('resize',fit);
+function show(n){cur=Math.max(0,Math.min(F.length-1,n));F.forEach(function(s,i){s.classList.toggle('cur',i===cur)});document.getElementById('ct').textContent=(cur+1)+' / '+F.length;fit()}
+function open(){var y=innerHeight/2,b=0,d=1e9;F.forEach(function(s,i){var r=s.getBoundingClientRect(),q=Math.abs((r.top+r.bottom)/2-y);if(q<d){d=q;b=i}});if(scrollY<200)b=0;on=true;B.classList.add('present');show(b);var e=document.documentElement;if(e.requestFullscreen)e.requestFullscreen().catch(function(){});document.getElementById('nx').focus({preventScroll:true})}
+function close(){if(!on)return;on=false;B.classList.remove('present');if(document.fullscreenElement)document.exitFullscreen().catch(function(){});fit();F[cur].scrollIntoView({behavior:'instant',block:'center'})}
+document.getElementById('go').onclick=open;document.getElementById('cl').onclick=close;
+document.getElementById('pv').onclick=function(){show(cur-1)};document.getElementById('nx').onclick=function(){show(cur+1)};
+document.addEventListener('fullscreenchange',function(){if(!document.fullscreenElement)close();else fit()});
+addEventListener('keydown',function(e){if(!on)return;var k=e.key;if(k==='Escape')close();else if(k==='ArrowRight'||k==='PageDown'||(k===' '&&e.target.tagName!=='BUTTON')){e.preventDefault();show(cur+1)}else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();show(cur-1)}else if(k==='Home')show(0);else if(k==='End')show(F.length-1)});
+var D=document.getElementById('deck');
+D.addEventListener('touchstart',function(e){x0=on&&e.touches.length===1?e.touches[0].clientX:null},{passive:true});
+D.addEventListener('touchend',function(e){if(x0===null)return;var d=e.changedTouches[0].clientX-x0;x0=null;if(Math.abs(d)>50)show(cur+(d<0?1:-1))});
+var A=[].slice.call(document.querySelectorAll('nav.chapters a'));
+if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting||on)return;var n=F.indexOf(e.target)+1,a=null;A.forEach(function(l){if(+l.hash.slice(7)<=n)a=l;l.classList.remove('on')});if(a){a.classList.add('on');var w=a.parentNode;w.scrollLeft=a.offsetLeft-(w.clientWidth-a.offsetWidth)/2}})},{rootMargin:'-45% 0px -50% 0px'});F.forEach(function(s){io.observe(s)})}
+})();
+</script>
+<script data-goatcounter="https://mariusz-rogowski.goatcounter.com/count"
+        async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>
